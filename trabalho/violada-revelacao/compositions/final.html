@@ -42,11 +42,23 @@
     #f-date em { display: block; font-style: normal; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 3px; color: #e8384a; margin-bottom: 8px; }
     #f-date b { display: block; font-size: 120px; color: #fff; }
     #f-date span { display: block; font-size: 84px; color: #c99ae6; }
+    #f-arts { left: 0; top: 0; width: 1080px; height: 1920px; -webkit-mask-image: linear-gradient(transparent 38%, #000 46%); mask-image: linear-gradient(transparent 38%, #000 46%); }
+    #f-arts img { filter: drop-shadow(0 0 16px #b25caa66); -webkit-mask-image: linear-gradient(#000 55%, transparent 85%); mask-image: linear-gradient(#000 55%, transparent 85%); }
+    #fa-ant { left: -60px; top: 800px; width: 360px; }
+    #fa-th { left: 150px; top: 760px; width: 460px; }
+    #fa-vi { left: 600px; top: 780px; width: 260px; }
+    #fa-lin { left: 770px; top: 810px; width: 360px; }
   </style>
   <div id="root" data-composition-id="final" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
     <video id="f-clip" class="a clip" src="assets/clipe.mp4" data-start="0" data-duration="20" data-media-start="2.145" data-track-index="0" muted playsinline></video>
     <div id="f-shade" class="a"></div>
         <div id="f-date" class="a"><em>SÁBADO</em><b>26</b><span>DEZ</span></div>
+    <div id="f-arts" class="a">
+      <img id="fa-ant" class="a" src="assets/f_antony.png" alt="DJ Antony" />
+      <img id="fa-lin" class="a" src="assets/f_lino.png" alt="DJ Lino" />
+      <img id="fa-th" class="a" src="assets/f_thiago.png" alt="Thiago" />
+      <img id="fa-vi" class="a" src="assets/f_vini.png" alt="Vinicius" />
+    </div>
     <div id="f-info" class="a">
       <img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" />
       <div class="sn">SHOW NACIONAL</div>
@@ -67,10 +79,13 @@
       tl.fromTo("#f-glitch", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0.05);
       tl.fromTo("#f-reveal", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 1.6);
       tl.to("#f-reveal", { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, 4.2);
-      tl.set(["#f-shade", "#f-info", "#f-date"], { opacity: 0 }, 0);
+      tl.set(["#f-shade", "#f-info", "#f-date", "#f-arts"], { opacity: 0 }, 0);
       tl.to("#f-shade", { opacity: 1, duration: 0.3 }, 0);
       tl.fromTo("#f-info", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 4.5);
       tl.fromTo("#f-date", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 4.7);
+      tl.set("#f-arts", { opacity: 1 }, 4.9);
+      tl.fromTo(["#fa-ant", "#fa-lin"], { y: 400 }, { y: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 }, 4.9);
+      tl.fromTo(["#fa-th", "#fa-vi"], { y: 400 }, { y: 0, duration: 0.8, ease: "power3.out", stagger: 0.1 }, 5.1);
       window.__timelines["final"] = tl;
     })();
   </script>
