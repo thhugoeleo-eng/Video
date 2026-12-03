@@ -11,10 +11,20 @@
     #i2 .t span { color: #d9a8ff; }
     #i2 .h { margin-top: 30px; display: inline-block; background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 50px; letter-spacing: 8px; padding: 8px 34px 8px 42px; border-radius: 60px; }
     #i1 .sn { display: inline-block; background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 44px; letter-spacing: 8px; padding: 6px 30px 6px 38px; border-radius: 50px; }
+    .beat { left: 0; top: 0; width: 1080px; height: 1920px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; padding-bottom: 120px; }
+    .k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 6px; color: #ece0f6; }
+    .big { font-weight: 700; font-size: 200px; line-height: .95; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
+    .mid { font-weight: 700; font-size: 90px; line-height: 1; color: #d9a8ff; }
+    .sub { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; margin-top: 12px; }
+    .sub b { color: #e8384a; }
+    .nm { font-weight: 700; font-size: 76px; line-height: 1.1; }
+    .nm.alt { color: #d9a8ff; }
   </style>
   <div id="root" data-composition-id="pistas" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
     <div id="i1" class="a"><div class="t">ÚLTIMA VIOLADA DO ANO</div><img id="i1-logo" src="assets/logo_b.png" alt="Violada T&amp;V" /><div class="sn">SHOW NACIONAL</div></div>
     <div id="i2" class="a"><div><div class="t">ESTÃO<br /><span>PREPARADOS?</span></div></div></div>
+    <div id="b2" class="a beat"><div class="k">MAIS DE</div><div class="big"><span id="n2">0</span></div><div class="mid">MILHÕES</div><div class="sub">de visualizações no <b>YouTube</b></div></div>
+    <div id="b4" class="a beat"><div class="k">COMPOSITORES DE SUCESSOS DE</div><div class="nm" id="m1">MARÍLIA MENDONÇA</div><div class="nm alt" id="m2">GUSTTAVO LIMA</div><div class="nm" id="m3">SIMONE &amp; SIMARIA</div><div class="nm alt" id="m4">ZÉ NETO &amp; CRISTIANO</div></div>
   </div>
   <script>
     (function () {
@@ -26,6 +36,14 @@
       tl.fromTo("#i2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 3.15);
       tl.to("#i2 .t", { scale: 1.06, duration: 1.2, ease: "none" }, 3.45);
       tl.fromTo("#i1 .sn", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
+      tl.to("#i2", { opacity: 0, duration: 0.15 }, 4.5);
+      tl.fromTo("#b2", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }, 4.65);
+      const c = { v: 0 };
+      tl.to(c, { v: 98, duration: 1.1, ease: "power2.out", onUpdate: () => { document.getElementById("n2").textContent = Math.round(c.v); } }, 4.7);
+      tl.to("#b2", { opacity: 0, duration: 0.15 }, 6.5);
+      tl.fromTo("#b4 .k", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.65); tl.set("#b4", { opacity: 1 }, 6.65);
+      ["#m1","#m2","#m3","#m4"].forEach((m,i) => tl.fromTo(m, { opacity: 0, x: i%2 ? 60 : -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 6.75 + i*0.2));
+      tl.to("#b4", { opacity: 0, duration: 0.2 }, 8.4);
       window.__timelines["pistas"] = tl;
     })();
   </script>
