@@ -45,8 +45,8 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#f-flash", { opacity: 0.95 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
-      tl.fromTo("#f-clip", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0);
-      tl.fromTo("#f-reveal", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 1.2);
+      tl.fromTo("#f-clip", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo("#f-reveal", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 1.6);
       tl.to("#f-reveal", { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, 4.2);
       tl.fromTo("#f-tag", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4 }, 4.5);
       tl.fromTo("#f-bar", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 4.6);
