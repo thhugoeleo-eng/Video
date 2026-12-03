@@ -23,10 +23,14 @@
     #i1 #i1-ad { width: 130px; margin-top: 10px; }
     .t5 { font-weight: 700; font-size: 140px; line-height: .98; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
     .t5 span { color: #d9a8ff; }
+    #inf { left: 0; top: 1650px; width: 1080px; text-align: center; opacity: 0; }
+    #inf .tel { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 38px; color: #ece0f6; }
+    #inf .tel b { color: #fff; font-weight: 800; }
+    #inf .cg { margin-top: 14px; font-weight: 500; font-size: 30px; letter-spacing: 8px; padding-left: 8px; color: #e9ddf5; }
   </style>
   <div id="root" data-composition-id="pistas" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
-    <div id="i1" class="a"><div class="t">ÚLTIMA VIOLADA DO ANO</div><img id="i1-logo" src="assets/logo_b.png" alt="Violada T&amp;V" /><div class="sn">SHOW NACIONAL</div><img id="i1-ad" src="assets/adega_w.png" alt="Adega Nº1" /></div>
-    <div id="i2" class="a"><div><div class="t">ESTÃO<br /><span>PREPARADOS?</span></div></div></div>
+    <div id="i1" class="a"><svg class="tt" width="860" height="150" viewBox="0 0 860 150"><text x="430" y="100" font-family="Rye" font-size="42" fill="#ece0f6" text-anchor="middle">ÚLTIMA VIOLADA DO ANO</text><line x1="160" y1="124" x2="700" y2="124" stroke="#b25caa" stroke-width="4"/><text x="138" y="136" font-size="34" fill="#b25caa" text-anchor="middle">★</text><text x="722" y="136" font-size="34" fill="#b25caa" text-anchor="middle">★</text></svg><img id="i1-logo" src="assets/logo_b.png" alt="Violada T&amp;V" /><div class="sn">SHOW NACIONAL</div><img id="i1-ad" src="assets/adega_w.png" alt="Adega Nº1" /></div>
+    <div id="i2" class="a"><div><div class="t">CONHECE<br /><span>ESSE HIT?</span></div></div></div>
     <div id="b2" class="a beat"><div class="k">MAIS DE</div><div class="big"><span id="n2">0</span></div><div class="mid">MILHÕES</div><div class="sub">de visualizações no <b>YouTube</b></div></div>
     <div id="b4" class="a beat"><div class="k">COMPOSITORES DE SUCESSOS DE</div><div class="nm" id="m1">MARÍLIA MENDONÇA</div><div class="nm alt" id="m2">GUSTTAVO LIMA</div><div class="nm" id="m3">SIMONE &amp; SIMARIA</div><div class="nm alt" id="m4">ZÉ NETO &amp; CRISTIANO</div></div>
     <div id="b5" class="a beat"><div class="t5">JÁ SABE<br /><span>QUEM É?</span></div></div>
@@ -34,7 +38,7 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#i1 .t", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#i1 .tt", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
       tl.fromTo("#i1-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.35);
       tl.fromTo("#i1-ad", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.2);
       tl.to("#i1", { scale: 1.06, duration: 2.2, ease: "none" }, 0.9);
