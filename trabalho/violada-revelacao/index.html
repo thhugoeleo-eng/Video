@@ -19,6 +19,7 @@
       #barra .dt .d { font-size: 50px; color: #fff; }
       #barra .dt .m { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 70px; color: #d9a8ff; line-height: .95; }
       #barra .ad { height: 120px; }
+      #adega-fixa { position: absolute; z-index: 30; right: 60px; bottom: 60px; width: 110px; opacity: 0; filter: drop-shadow(0 3px 10px #12061d); }
     </style>
   </head>
   <body>
@@ -36,6 +37,7 @@
       <audio id="sx-tw" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.45" data-duration="0.57" data-track-index="13" data-volume="0.55"></audio>
       <audio id="sx-5" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="9.60" data-duration="2.00" data-track-index="11" data-volume="0.5"></audio>
       <div id="barra"><img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" /><div class="dt"><div class="s">SÁBADO</div><div class="d">26 DE</div><div class="m">DEZEMBRO</div></div><img class="ad" src="assets/adega_w.png" alt="Adega Nº1" /></div>
+      <img id="adega-fixa" src="assets/adega_w.png" alt="Adega Nº1" />
       <div id="pistas" data-composition-id="pistas" data-composition-src="compositions/pistas.html" data-start="0" data-duration="9.6"
         data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="final" data-composition-id="final" data-composition-src="compositions/final.html" data-start="9.6" data-duration="20"
@@ -53,6 +55,7 @@
       tl.fromTo("#bg-tree", { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 0.3, duration: 2, ease: "power2.out" }, 0);
       tl.set("#barra", { opacity: 0 }, 0);
       
+      tl.fromTo("#adega-fixa", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 3.2);
       window.__timelines["main"] = tl;
     </script>
   </body>
