@@ -22,3 +22,4 @@ final/work-*/
 *.MP4
 *.M4V
 !trabalho/*/assets/*.mp4
+final/*previa*.mp4
