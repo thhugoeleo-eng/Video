@@ -1,36 +1,28 @@
 <template>
   <style>
+    @font-face { font-family: "Rye"; src: url("assets/fonts/rye.woff2") format("woff2"); }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Oswald", sans-serif; color: #fff; }
     #root .a { position: absolute; }
-    .beat { left: 0; top: 0; width: 1080px; height: 1920px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; padding-bottom: 160px; }
-    .k { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 46px; letter-spacing: 6px; color: #ece0f6; }
-    .big { font-weight: 700; font-size: 250px; line-height: .95; text-shadow: 0 10px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
-    .mid { font-weight: 700; font-size: 110px; line-height: 1; color: #d9a8ff; }
-    .sub { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; margin-top: 14px; }
-    .sub b { color: #e8384a; }
-    #b0 .t { font-weight: 700; font-size: 150px; line-height: .98; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
-    #b0 .t span { color: #d9a8ff; }
-    .nm { font-weight: 700; font-size: 84px; line-height: 1.08; }
-    .nm.alt { color: #d9a8ff; }
+    #i1 { left: 0; top: 0; width: 1080px; height: 1920px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding-bottom: 120px; }
+    #i1 .t { font-family: "Rye"; font-size: 64px; color: #ece0f6; text-align: center; line-height: 1.2; }
+    #i1 img { width: 640px; }
+    #i2 { left: 0; top: 0; width: 1080px; height: 1920px; display: flex; align-items: center; justify-content: center; text-align: center; padding-bottom: 120px; opacity: 0; }
+    #i2 .t { font-weight: 700; font-size: 170px; line-height: .98; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
+    #i2 .t span { color: #d9a8ff; }
   </style>
   <div id="root" data-composition-id="pistas" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
-    <div id="b0" class="a beat"><div class="t">ESTÃO<br />PREPARADOS<br /><span>PARA ESSE<br />EVENTO?</span></div></div>
-    <div id="b2" class="a beat"><div class="k">MAIS DE</div><div class="big"><span id="n2">0</span></div><div class="mid">MILHÕES</div><div class="sub">de visualizações no <b>YouTube</b></div></div>
-    <div id="b4" class="a beat"><div class="k">COMPÔS SUCESSOS DE</div><div class="nm">MARÍLIA MENDONÇA</div><div class="nm alt">GUSTTAVO LIMA</div><div class="nm">SIMONE &amp; SIMARIA</div><div class="nm alt">ZÉ NETO &amp; CRISTIANO</div></div>
+    <div id="i1" class="a"><div class="t">ÚLTIMA VIOLADA<br />DO ANO</div><img id="i1-logo" src="assets/logo_b.png" alt="Violada T&amp;V" /></div>
+    <div id="i2" class="a"><div class="t">ESTÃO<br /><span>PREPARADOS?</span></div></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#b0", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 0.1);
-      tl.to("#b0 .t", { scale: 1.06, duration: 1.6, ease: "none" }, 0.45);
-      tl.to("#b0", { opacity: 0, duration: 0.12 }, 2.05);
-      tl.fromTo("#b2", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power3.out" }, 2.2);
-      const c = { v: 0 };
-      tl.to(c, { v: 98, duration: 0.6, ease: "power2.out", onUpdate: () => { document.getElementById("n2").textContent = Math.round(c.v); } }, 2.25);
-      tl.to("#b2", { opacity: 0, duration: 0.1 }, 3.25);
-      tl.fromTo("#b4", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power3.out" }, 3.4);
-      tl.to("#b4", { opacity: 0, duration: 0.1 }, 4.5);
-      tl.set("#b0,#b2,#b4", { opacity: 0, visibility: "hidden" }, 4.6);
+      tl.fromTo("#i1 .t", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#i1-logo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.35);
+      tl.to("#i1", { scale: 1.06, duration: 2.2, ease: "none" }, 0.9);
+      tl.to("#i1", { opacity: 0, duration: 0.15 }, 3.0);
+      tl.fromTo("#i2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 3.15);
+      tl.to("#i2 .t", { scale: 1.06, duration: 1.2, ease: "none" }, 3.45);
       window.__timelines["pistas"] = tl;
     })();
   </script>
