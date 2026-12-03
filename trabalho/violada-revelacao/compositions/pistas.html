@@ -7,13 +7,14 @@
     #i1 .t { font-family: "Rye"; font-size: 58px; white-space: nowrap; color: #ece0f6; text-align: center; line-height: 1.2; }
     #i1 img { width: 640px; }
     #i2 { left: 0; top: 0; width: 1080px; height: 1920px; display: flex; align-items: center; justify-content: center; text-align: center; padding-bottom: 120px; opacity: 0; }
-    #i2 .t { font-weight: 700; font-size: 170px; line-height: .98; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
+    #i2 .t { font-weight: 700; font-size: 110px; line-height: .98; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
     #i2 .t span { color: #d9a8ff; }
     #i2 .h { margin-top: 30px; display: inline-block; background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 50px; letter-spacing: 8px; padding: 8px 34px 8px 42px; border-radius: 60px; }
+    #i1 .sn { display: inline-block; background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 44px; letter-spacing: 8px; padding: 6px 30px 6px 38px; border-radius: 50px; }
   </style>
   <div id="root" data-composition-id="pistas" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
-    <div id="i1" class="a"><div class="t">ÚLTIMA VIOLADA DO ANO</div><img id="i1-logo" src="assets/logo_b.png" alt="Violada T&amp;V" /></div>
-    <div id="i2" class="a"><div><div class="t">ESTÃO<br /><span>PREPARADOS?</span></div><div class="h">COM HIT NACIONAL</div></div></div>
+    <div id="i1" class="a"><div class="t">ÚLTIMA VIOLADA DO ANO</div><img id="i1-logo" src="assets/logo_b.png" alt="Violada T&amp;V" /><div class="sn">SHOW NACIONAL</div></div>
+    <div id="i2" class="a"><div><div class="t">ESTÃO<br /><span>PREPARADOS?</span></div></div></div>
   </div>
   <script>
     (function () {
@@ -24,7 +25,7 @@
       tl.to("#i1", { opacity: 0, duration: 0.15 }, 3.0);
       tl.fromTo("#i2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 3.15);
       tl.to("#i2 .t", { scale: 1.06, duration: 1.2, ease: "none" }, 3.45);
-      tl.fromTo("#i2 .h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 3.6);
+      tl.fromTo("#i1 .sn", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
       window.__timelines["pistas"] = tl;
     })();
   </script>
