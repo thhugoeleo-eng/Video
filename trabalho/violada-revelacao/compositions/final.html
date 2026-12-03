@@ -6,7 +6,7 @@
     #f-ask .t { font-weight: 700; font-size: 170px; line-height: .95; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
     #f-ask .t span { color: #d9a8ff; }
     #f-clip { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-    #f-shade { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(rgba(18,6,29,.6), transparent 22%, transparent 62%, rgba(18,6,29,.92) 88%); }
+    #f-shade { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(rgba(18,6,29,.6), transparent 22%, transparent 45%, rgba(18,6,29,.92) 75%); }
     #f-flash { left: 0; top: 0; width: 1080px; height: 1920px; background: #f3e6ff; opacity: 0; }
     #f-reveal { left: 0; top: 700px; width: 1080px; text-align: center; }
     #f-reveal .sn { display: inline-block; background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 8px; padding: 6px 28px 6px 36px; border-radius: 50px; }
@@ -29,14 +29,28 @@
     #f-hit { left: 0; top: 860px; width: 1080px; text-align: center; }
     #f-hit span { display: inline-block; font-weight: 700; font-size: 110px; letter-spacing: 10px; padding-left: 10px; color: #fff; text-shadow: 0 0 30px #7b2fe0, 0 6px 0 #4a1f6b; }
     #f-glitch { left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(0deg, rgba(185,120,255,0) 0 6px, rgba(185,120,255,.2) 6px 8px); opacity: 0; }
+    #f-info { left: 0; top: 1130px; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 10px; filter: drop-shadow(0 4px 14px #12061d); }
+    #f-info .dt { font-weight: 700; font-size: 52px; color: #fff; }
+    #f-info .dt .s { color: #e8384a; }
+    #f-info .lg { width: 320px; }
+    #f-info .sn { background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 6px; padding: 4px 22px 4px 28px; border-radius: 40px; }
+    #f-info .jm { width: 500px; }
+    #f-info .row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+    #f-info .dot { font-size: 36px; color: #b25caa; font-weight: 700; }
+    #f-info .cid { font-weight: 500; font-size: 28px; letter-spacing: 6px; color: #ece0f6; }
   </style>
   <div id="root" data-composition-id="final" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
     <video id="f-clip" class="a clip" src="assets/clipe.mp4" data-start="0" data-duration="20" data-track-index="0" data-has-audio="true" playsinline></video>
     <div id="f-shade" class="a"></div>
-    <div id="f-tag" class="a"><img src="assets/jmv_logo2.png" alt="Juan Marcus &amp; Vinícius" /></div>
-    <div id="f-stats" class="a"><div class="c"><div><span class="n" id="c1">0</span> <span class="u">MILHÕES</span></div><div class="l">de views no YouTube</div></div><span class="dot">•</span><div class="c"><div><span class="n" id="c2">0</span> <span class="u">MIL</span></div><div class="l">inscritos</div></div><span class="dot">•</span><div class="c"><div><span class="n">4</span> <span class="u">CADEIRAS</span></div><div class="l">no The Voice Brasil</div></div></div>
-    <div id="f-bar" class="a"><img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" /><div class="dt"><div class="s">SÁBADO</div><div class="d">26 DE</div><div class="m">DEZEMBRO</div></div></div>
-        <div id="f-reveal" class="a"><img src="assets/jmv_logo_full.png" alt="Juan Marcus &amp; Vinícius" /></div>
+        <div id="f-info" class="a">
+      <div class="dt"><span class="s">SÁBADO</span> 26 DE DEZEMBRO</div>
+      <img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" />
+      <div class="sn">SHOW NACIONAL</div>
+      <img class="jm" src="assets/jmv_logo2.png" alt="Juan Marcus &amp; Vinícius" />
+      <div class="row"><img style="height:46px" src="assets/f_antony_logo.png" alt="" /><span class="dot">•</span><img style="height:44px" src="assets/f_tv_logo.png" alt="" /><span class="dot">•</span><img style="height:60px" src="assets/f_lino_logo.png" alt="" /></div>
+      <div class="cid">ADEGA Nº1 · CAMPO GRANDE - MS</div>
+    </div>
+    <div id="f-reveal" class="a"><img src="assets/jmv_logo_full.png" alt="Juan Marcus &amp; Vinícius" /></div>
     <div id="f-glitch" class="a" data-layout-ignore></div>
     <div id="f-flash" class="a" data-layout-ignore></div>
   </div>
@@ -49,14 +63,9 @@
       tl.fromTo("#f-glitch", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0.05);
       tl.fromTo("#f-reveal", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 1.6);
       tl.to("#f-reveal", { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, 4.2);
-      tl.fromTo("#f-tag", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4 }, 4.5);
-      tl.fromTo("#f-bar", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 4.6);
-      tl.set(["#f-shade", "#f-tag", "#f-bar", "#f-stats"], { opacity: 0 }, 0);
+      tl.set(["#f-shade", "#f-info"], { opacity: 0 }, 0);
       tl.to("#f-shade", { opacity: 1, duration: 0.3 }, 0);
-      tl.fromTo("#f-stats", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.8);
-      const a = { v: 0 }, b = { v: 0 };
-      tl.to(a, { v: 98, duration: 1.4, ease: "power2.out", onUpdate: () => { document.getElementById("c1").textContent = Math.round(a.v); } }, 4.9);
-      tl.to(b, { v: 300, duration: 1.4, ease: "power2.out", onUpdate: () => { document.getElementById("c2").textContent = Math.round(b.v); } }, 5.0);
+      tl.fromTo("#f-info", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 4.5);
       window.__timelines["final"] = tl;
     })();
   </script>
