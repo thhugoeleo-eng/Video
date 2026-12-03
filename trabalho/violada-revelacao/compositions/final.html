@@ -38,12 +38,16 @@
     #f-info .row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
     #f-info .dot { font-size: 36px; color: #b25caa; font-weight: 700; }
     #f-info .cid { font-weight: 500; font-size: 28px; letter-spacing: 6px; color: #ece0f6; }
+    #f-date { left: 70px; top: 250px; text-align: center; font-weight: 700; line-height: .9; filter: drop-shadow(0 3px 12px #12061d); }
+    #f-date em { display: block; font-style: normal; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 3px; color: #e8384a; margin-bottom: 8px; }
+    #f-date b { display: block; font-size: 120px; color: #fff; }
+    #f-date span { display: block; font-size: 84px; color: #c99ae6; }
   </style>
   <div id="root" data-composition-id="final" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
     <video id="f-clip" class="a clip" src="assets/clipe.mp4" data-start="0" data-duration="20" data-track-index="0" data-has-audio="true" playsinline></video>
     <div id="f-shade" class="a"></div>
-        <div id="f-info" class="a">
-      <div class="dt"><span class="s">SÁBADO</span> 26 DE DEZEMBRO</div>
+        <div id="f-date" class="a"><em>SÁBADO</em><b>26</b><span>DEZ</span></div>
+    <div id="f-info" class="a">
       <img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" />
       <div class="sn">SHOW NACIONAL</div>
       <img class="jm" src="assets/jmv_logo2.png" alt="Juan Marcus &amp; Vinícius" />
@@ -63,9 +67,10 @@
       tl.fromTo("#f-glitch", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0.05);
       tl.fromTo("#f-reveal", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 1.6);
       tl.to("#f-reveal", { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, 4.2);
-      tl.set(["#f-shade", "#f-info"], { opacity: 0 }, 0);
+      tl.set(["#f-shade", "#f-info", "#f-date"], { opacity: 0 }, 0);
       tl.to("#f-shade", { opacity: 1, duration: 0.3 }, 0);
       tl.fromTo("#f-info", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 4.5);
+      tl.fromTo("#f-date", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 4.7);
       window.__timelines["final"] = tl;
     })();
   </script>
