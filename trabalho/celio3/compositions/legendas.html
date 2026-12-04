@@ -1,0 +1,374 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "League Gothic", "Oswald", sans-serif; }
+    .grupo.baixa { top: 1530px; }
+    .grupo { position: absolute; left: 0; top: 1150px; width: 1080px; height: 200px; display: flex; align-items: center; justify-content: center; }
+    .caixa { display: flex; align-items: center; gap: 30px; padding: 0 30px; font-size: 116px; line-height: 1; letter-spacing: 2px; color: #ffffff; white-space: nowrap;
+      -webkit-text-stroke: 14px #000; paint-order: stroke fill; text-shadow: 0 8px 0 #000; }
+    .caixa span { display: inline-block; }
+    .caixa span.ativa { color: #ffd84a; transform: scale(1.1); }
+    .caixa .emo { font-family: "Noto Color Emoji", sans-serif; font-size: 104px; -webkit-text-stroke: 0; text-shadow: 0 6px 14px rgba(0,0,0,.6); }
+    #faixa { position: absolute; left: 30px; top: 1400px; width: 1020px; height: 400px; border-radius: 26px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(122,15,31,.94), rgba(70,6,16,.96)); box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 0 0 3px rgba(233,207,143,.9); }
+    #faixa .brilho { position: absolute; top: 0; left: -300px; width: 260px; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,240,200,.35), transparent); }
+    #faixa .logo { position: absolute; left: 34px; top: 92px; width: 300px; height: 124px;
+      -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
+      background: linear-gradient(180deg, #fff6dc, #e9cf8f 45%, #b88a3a); }
+    #faixa .div { position: absolute; left: 362px; top: 40px; width: 3px; height: 250px; background: linear-gradient(transparent, #e9cf8f, transparent); }
+    #faixa .info { position: absolute; left: 395px; top: 34px; width: 610px; }
+    #faixa .nome { font-size: 96px; line-height: .95; color: #f3d58f; letter-spacing: 2px; text-shadow: 0 4px 0 #2a0309; }
+    #faixa .end { font-family: "Oswald"; font-weight: 600; font-size: 31px; color: #fff8ee; letter-spacing: 1.5px; margin-top: 8px; line-height: 1.25; }
+    #faixa .data { display: inline-block; margin-top: 14px; padding: 6px 18px 4px; border-radius: 10px; background: #e9cf8f; color: #4a0711; font-size: 48px; letter-spacing: 2px; }
+    #faixa .artistas { position: absolute; left: 30px; right: 30px; bottom: 22px; height: 52px; border-top: 2px solid rgba(233,207,143,.45);
+      display: flex; align-items: flex-end; justify-content: center; gap: 18px; font-size: 44px; letter-spacing: 2px; color: #fff8ee; white-space: nowrap; }
+    #faixa .artistas i { font-style: normal; font-size: 24px; color: #e9cf8f; padding-bottom: 10px; }
+    #faixa .artistas b { color: #f3d58f; font-weight: 400; }
+    #faixa svg { width: 20px; height: 26px; vertical-align: -3px; margin-right: 8px; }
+    #fim { position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; }
+    #fim .t { font-size: 230px; line-height: .9; color: #f3d58f; letter-spacing: 4px; text-shadow: 0 10px 0 #5a0b18, 0 0 40px rgba(200,32,47,.8), 0 0 90px rgba(200,32,47,.5); }
+    #flash { position: absolute; inset: 0; background: #fff4e8; mix-blend-mode: screen; }
+    #vinho { position: absolute; inset: 0; mix-blend-mode: multiply; background: radial-gradient(75% 60% at 50% 45%, rgba(255,255,255,1) 55%, rgba(150,40,55,1) 100%); opacity: .5; }
+  </style>
+  <div id="root" data-composition-id="legendas" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="vinho" data-layout-ignore></div>
+    <div id="g0" class="clip grupo baixa" data-start="0.09" data-duration="1.12" data-track-index="2"><div class="caixa" id="cx0"><span id="w0_0">Ô</span> <span id="w0_1">VIADO</span></div></div>
+    <div id="g1" class="clip grupo baixa" data-start="1.21" data-duration="0.60" data-track-index="2"><div class="caixa" id="cx1"><span id="w1_0">E</span> <span id="w1_1">AÍ</span></div></div>
+    <div id="g2" class="clip grupo baixa" data-start="1.81" data-duration="0.32" data-track-index="2"><div class="caixa" id="cx2"><span id="w2_0">ONDE</span> <span id="w2_1">QUE</span> <span id="w2_2">VAI</span></div></div>
+    <div id="g3" class="clip grupo baixa" data-start="2.13" data-duration="2.08" data-track-index="2"><div class="caixa" id="cx3"><span id="w3_0">SER</span> <span id="w3_1">O</span> <span id="w3_2">PRÓXIMO</span></div></div>
+    <div id="g4" class="clip grupo baixa" data-start="4.21" data-duration="0.70" data-track-index="2"><div class="caixa" id="cx4"><span id="w4_0">FINCAPÉ</span></div></div>
+    <div id="g5" class="clip grupo baixa" data-start="4.91" data-duration="0.20" data-track-index="2"><div class="caixa" id="cx5"><span id="w5_0">HEIN</span></div></div>
+    <div id="g6" class="clip grupo baixa" data-start="5.11" data-duration="0.40" data-track-index="2"><div class="caixa" id="cx6"><span id="w6_0">O</span> <span id="w6_1">QUE</span> <span id="w6_2">QUE</span> <span id="w6_3">VOCÊ</span></div></div>
+    <div id="g7" class="clip grupo baixa" data-start="5.51" data-duration="0.24" data-track-index="2"><div class="caixa" id="cx7"><span id="w7_0">ACHA</span></div></div>
+    <div id="g8" class="clip grupo baixa" data-start="5.75" data-duration="1.00" data-track-index="2"><div class="caixa" id="cx8"><span id="w8_0">ONDE</span> <span id="w8_1">VAI</span> <span id="w8_2">SER</span></div></div>
+    <div id="g9" class="clip grupo baixa" data-start="6.75" data-duration="0.46" data-track-index="2"><div class="caixa" id="cx9"><span id="w9_0">TINHA</span> <span id="w9_1">QUE</span> <span id="w9_2">ACHAR</span></div></div>
+    <div id="g10" class="clip grupo baixa" data-start="7.21" data-duration="0.58" data-track-index="2"><div class="caixa" id="cx10"><span id="w10_0">UM</span> <span id="w10_1">BAR COM</span> <span id="w10_2">ESSA</span></div></div>
+    <div id="g11" class="clip grupo baixa" data-start="7.79" data-duration="0.70" data-track-index="2"><div class="caixa" id="cx11"><span id="w11_0">PLACA</span> <span class="emo" id="ew11_0">👀</span> <span id="w11_1">OS</span> <span id="w11_2">GURI</span></div></div>
+    <div id="g12" class="clip grupo baixa" data-start="8.49" data-duration="0.50" data-track-index="2"><div class="caixa" id="cx12"><span id="w12_0">FALARAM</span> <span id="w12_1">QUE</span> <span id="w12_2">TAVA</span></div></div>
+    <div id="g13" class="clip grupo baixa" data-start="8.99" data-duration="0.88" data-track-index="2"><div class="caixa" id="cx13"><span id="w13_0">NUM</span> <span id="w13_1">BOTECO</span> <span class="emo" id="ew13_1">🍺</span> <span id="w13_2">AÍ</span></div></div>
+    <div id="g14" class="clip grupo baixa" data-start="9.87" data-duration="1.54" data-track-index="2"><div class="caixa" id="cx14"><span id="w14_0">VIADO</span> <span id="w14_1">ACHO</span> <span id="w14_2">QUE</span> <span id="w14_3">É</span></div></div>
+    <div id="g15" class="clip grupo baixa" data-start="11.41" data-duration="1.42" data-track-index="2"><div class="caixa" id="cx15"><span id="w15_0">ALI</span> <span id="w15_1">HEIN</span> <span id="w15_2">SERÁ</span></div></div>
+    <div id="g16" class="clip grupo baixa" data-start="12.83" data-duration="0.30" data-track-index="2"><div class="caixa" id="cx16"><span id="w16_0">ACHO</span> <span id="w16_1">QUE</span> <span id="w16_2">É</span></div></div>
+    <div id="g17" class="clip grupo baixa" data-start="13.13" data-duration="0.68" data-track-index="2"><div class="caixa" id="cx17"><span id="w17_0">ALI</span> <span id="w17_1">O</span> <span id="w17_2">BOTECO</span></div></div>
+    <div id="g18" class="clip grupo baixa" data-start="13.81" data-duration="0.86" data-track-index="2"><div class="caixa" id="cx18"><span id="w18_0">HEIN</span> <span id="w18_1">ALI</span> <span id="w18_2">NÉ</span></div></div>
+    <div id="g19" class="clip grupo baixa" data-start="14.67" data-duration="0.30" data-track-index="2"><div class="caixa" id="cx19"><span id="w19_0">ESSE</span> <span id="w19_1">AQUI</span></div></div>
+    <div id="g20" class="clip grupo baixa" data-start="14.97" data-duration="0.46" data-track-index="2"><div class="caixa" id="cx20"><span id="w20_0">É</span> <span id="w20_1">AÍ</span> <span id="w20_2">MESMO</span></div></div>
+    <div id="g21" class="clip grupo baixa" data-start="15.43" data-duration="0.58" data-track-index="2"><div class="caixa" id="cx21"><span id="w21_0">SERÁ</span> <span id="w21_1">QUE</span> <span id="w21_2">OS</span> <span id="w21_3">GURIS</span> <span class="emo" id="ew21_3">🤠</span></div></div>
+    <div id="g22" class="clip grupo baixa" data-start="16.01" data-duration="0.92" data-track-index="2"><div class="caixa" id="cx22"><span id="w22_0">ESTÃO</span> <span id="w22_1">AÍ</span></div></div>
+    <div id="g23" class="clip grupo baixa" data-start="16.93" data-duration="0.44" data-track-index="2"><div class="caixa" id="cx23"><span id="w23_0">RAPAZ</span></div></div>
+    <div id="g24" class="clip grupo baixa" data-start="17.37" data-duration="0.34" data-track-index="2"><div class="caixa" id="cx24"><span id="w24_0">VAMOS</span> <span id="w24_1">VER</span> <span id="w24_2">SE</span></div></div>
+    <div id="g25" class="clip grupo baixa" data-start="17.71" data-duration="0.44" data-track-index="2"><div class="caixa" id="cx25"><span id="w25_0">OS</span> <span id="w25_1">GURIS</span> <span id="w25_2">ESTÃO</span></div></div>
+    <div id="g26" class="clip grupo baixa" data-start="18.15" data-duration="0.80" data-track-index="2"><div class="caixa" id="cx26"><span id="w26_0">AÍ</span> <span id="w26_1">OLHA</span> <span id="w26_2">LÁ</span></div></div>
+    <div id="g27" class="clip grupo baixa" data-start="18.95" data-duration="1.76" data-track-index="2"><div class="caixa" id="cx27"><span id="w27_0">OLHA</span> <span id="w27_1">LÁ</span> <span id="w27_2">AE</span></div></div>
+    <div id="g28" class="clip grupo baixa" data-start="20.71" data-duration="1.34" data-track-index="2"><div class="caixa" id="cx28"><span id="w28_0">GURISADA</span> <span class="emo" id="ew28_0">🙌</span> <span id="w28_1">CADÊ</span> <span id="w28_2">ESSE</span></div></div>
+    <div id="g29" class="clip grupo baixa" data-start="22.05" data-duration="1.02" data-track-index="2"><div class="caixa" id="cx29"><span id="w29_0">ESPERA</span> <span id="w29_1">AÍ</span> <span id="w29_2">RAPAZ</span></div></div>
+    <div id="g30" class="clip grupo baixa" data-start="23.07" data-duration="0.42" data-track-index="2"><div class="caixa" id="cx30"><span id="w30_0">ESPERA</span> <span id="w30_1">AÍ</span></div></div>
+    <div id="g31" class="clip grupo baixa" data-start="23.49" data-duration="2.04" data-track-index="2"><div class="caixa" id="cx31"><span id="w31_0">CALMA</span> <span id="w31_1">AÍ</span> <span id="w31_2">É</span></div></div>
+    <div id="g32" class="clip grupo baixa" data-start="25.53" data-duration="0.48" data-track-index="2"><div class="caixa" id="cx32"><span id="w32_0">AQUI</span> <span id="w32_1">MESMO</span></div></div>
+    <div id="g33" class="clip grupo" data-start="26.01" data-duration="0.66" data-track-index="2"><div class="caixa" id="cx33"><span id="w33_0">GURIZADA</span></div></div>
+    <div id="g34" class="clip grupo" data-start="26.67" data-duration="0.16" data-track-index="2"><div class="caixa" id="cx34"><span id="w34_0">AQUI</span></div></div>
+    <div id="g35" class="clip grupo" data-start="26.83" data-duration="1.16" data-track-index="2"><div class="caixa" id="cx35"><span id="w35_0">Ó</span> <span id="w35_1">JÁ</span> <span id="w35_2">ESTAMOS</span></div></div>
+    <div id="g36" class="clip grupo" data-start="27.99" data-duration="0.60" data-track-index="2"><div class="caixa" id="cx36"><span id="w36_0">AQUI</span> <span class="emo" id="ew36_0">📍</span></div></div>
+    <div id="g37" class="clip grupo" data-start="28.59" data-duration="0.66" data-track-index="2"><div class="caixa" id="cx37"><span id="w37_0">MOÇO</span> <span id="w37_1">Ó</span></div></div>
+    <div id="g38" class="clip grupo" data-start="29.25" data-duration="0.38" data-track-index="2"><div class="caixa" id="cx38"><span id="w38_0">FICA</span> <span id="w38_1">BEM</span> <span id="w38_2">VAI</span></div></div>
+    <div id="g39" class="clip grupo" data-start="29.63" data-duration="0.28" data-track-index="2"><div class="caixa" id="cx39"><span id="w39_0">SER</span> <span id="w39_1">AQUI</span></div></div>
+    <div id="g40" class="clip grupo" data-start="29.91" data-duration="0.36" data-track-index="2"><div class="caixa" id="cx40"><span id="w40_0">NÉ</span></div></div>
+    <div id="g41" class="clip grupo" data-start="30.27" data-duration="1.08" data-track-index="2"><div class="caixa" id="cx41"><span id="w41_0">DIA</span> <span class="emo" id="ew41_0">🎉</span> <span id="w41_1">12</span> <span id="w41_2">DE</span> <span id="w41_3">DEZEMBRO</span></div></div>
+    <div id="g42" class="clip grupo" data-start="31.35" data-duration="0.36" data-track-index="2"><div class="caixa" id="cx42"><span id="w42_0">AQUI</span> <span id="w42_1">NO</span> <span id="w42_2">BAR</span></div></div>
+    <div id="g43" class="clip grupo" data-start="31.71" data-duration="0.46" data-track-index="2"><div class="caixa" id="cx43"><span id="w43_0">DO</span> <span id="w43_1">CÉLIO</span></div></div>
+    <div id="g44" class="clip grupo" data-start="32.17" data-duration="0.72" data-track-index="2"><div class="caixa" id="cx44"><span id="w44_0">MOSTRA</span> <span id="w44_1">PRA</span> <span id="w44_2">TODO</span></div></div>
+    <div id="g45" class="clip grupo" data-start="32.89" data-duration="1.28" data-track-index="2"><div class="caixa" id="cx45"><span id="w45_0">MUNDO</span> <span id="w45_1">ÔÔÔÔ</span></div></div>
+    <div id="g46" class="clip grupo" data-start="34.17" data-duration="1.38" data-track-index="2"><div class="caixa" id="cx46"><span id="w46_0">BAR</span> <span id="w46_1">DO</span> <span id="w46_2">CÉLIO</span> <span class="emo" id="ew46_2">🍻</span></div></div>
+    <div id="g47" class="clip grupo" data-start="35.55" data-duration="2.70" data-track-index="2"><div class="caixa" id="cx47"><span id="w47_0">DIA</span> <span id="w47_1">12</span> <span id="w47_2">BORA</span> <span class="emo" id="ew47_2">🔥</span></div></div>
+    <div id="faixa">
+      <div class="logo"></div><div class="div"></div>
+      <div class="info">
+        <div class="nome">BAR DO CÉLIO</div>
+        <div class="end" id="end"><svg viewBox="0 0 24 32"><path fill="#e9cf8f" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 32 12 32s12-11.5 12-20.3C24 5.2 18.6 0 12 0zm0 16.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>AV. SÃO NICOLAU, 172 – SANTA LUZIA<br>CAMPO GRANDE - MS</div>
+        <div class="data" id="data">SÁBADO 12/12 · A PARTIR DAS 14H</div>
+      </div>
+      <div class="brilho" id="brilho"></div>
+      <div class="artistas">PAULO FIAPO <i>✦</i> JOÃO PAULO <i>✦</i> THIAGO <b>&amp;</b> VINICIUS</div>
+    </div>
+    <div id="fim"><div class="t" id="fim-t">BORA!</div></div>
+    <div id="flash" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#flash", "#fim"], { opacity: 0 });
+      gsap.set("#faixa", { opacity: 0 });
+      tl.fromTo("#faixa", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 26.0);
+      tl.fromTo("#brilho", { x: 0 }, { x: 1500, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 26.4);
+      tl.fromTo("#end", { scale: 1 }, { scale: 1.06, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, 31.95);
+      tl.fromTo("#brilho", { x: 0 }, { x: 1500, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 32.05);
+      tl.to("#flash", { opacity: 0.7, duration: 0.05 }, 30.22);
+      tl.to("#flash", { opacity: 0, duration: 0.3 }, 30.27);
+      tl.fromTo("#data", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, 30.67);
+      tl.fromTo("#brilho", { x: 0 }, { x: 1500, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 30.67);
+      tl.to("#flash", { opacity: 0.8, duration: 0.05 }, 37.28);
+      tl.to("#flash", { opacity: 0, duration: 0.35 }, 37.33);
+      tl.fromTo("#fim", { opacity: 0, scale: 1.6, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 37.33);
+      tl.fromTo("#cx0", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 0.09);
+      tl.set("#w0_0", { className: "ativa" }, 0.09);
+      tl.set("#w0_0", { className: "" }, 0.49);
+      tl.set("#w0_1", { className: "ativa" }, 0.49);
+      tl.fromTo("#cx1", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 1.21);
+      tl.set("#w1_0", { className: "ativa" }, 1.21);
+      tl.set("#w1_0", { className: "" }, 1.33);
+      tl.set("#w1_1", { className: "ativa" }, 1.33);
+      tl.fromTo("#cx2", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 1.81);
+      tl.set("#w2_0", { className: "ativa" }, 1.81);
+      tl.set("#w2_0", { className: "" }, 1.91);
+      tl.set("#w2_1", { className: "ativa" }, 1.91);
+      tl.set("#w2_1", { className: "" }, 2.01);
+      tl.set("#w2_2", { className: "ativa" }, 2.01);
+      tl.fromTo("#cx3", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 2.13);
+      tl.set("#w3_0", { className: "ativa" }, 2.13);
+      tl.set("#w3_0", { className: "" }, 2.37);
+      tl.set("#w3_1", { className: "ativa" }, 2.37);
+      tl.set("#w3_1", { className: "" }, 3.83);
+      tl.set("#w3_2", { className: "ativa" }, 3.83);
+      tl.fromTo("#cx4", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 4.21);
+      tl.set("#w4_0", { className: "ativa" }, 4.21);
+      tl.fromTo("#cx5", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 4.91);
+      tl.set("#w5_0", { className: "ativa" }, 4.91);
+      tl.fromTo("#cx6", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 5.11);
+      tl.set("#w6_0", { className: "ativa" }, 5.11);
+      tl.set("#w6_0", { className: "" }, 5.17);
+      tl.set("#w6_1", { className: "ativa" }, 5.17);
+      tl.set("#w6_1", { className: "" }, 5.25);
+      tl.set("#w6_2", { className: "ativa" }, 5.25);
+      tl.set("#w6_2", { className: "" }, 5.35);
+      tl.set("#w6_3", { className: "ativa" }, 5.35);
+      tl.fromTo("#cx7", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 5.51);
+      tl.set("#w7_0", { className: "ativa" }, 5.51);
+      tl.fromTo("#cx8", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 5.75);
+      tl.set("#w8_0", { className: "ativa" }, 5.75);
+      tl.set("#w8_0", { className: "" }, 6.03);
+      tl.set("#w8_1", { className: "ativa" }, 6.03);
+      tl.set("#w8_1", { className: "" }, 6.23);
+      tl.set("#w8_2", { className: "ativa" }, 6.23);
+      tl.fromTo("#cx9", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 6.75);
+      tl.set("#w9_0", { className: "ativa" }, 6.75);
+      tl.set("#w9_0", { className: "" }, 6.97);
+      tl.set("#w9_1", { className: "ativa" }, 6.97);
+      tl.set("#w9_1", { className: "" }, 7.01);
+      tl.set("#w9_2", { className: "ativa" }, 7.01);
+      tl.fromTo("#cx10", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 7.21);
+      tl.set("#w10_0", { className: "ativa" }, 7.21);
+      tl.set("#w10_0", { className: "" }, 7.35);
+      tl.set("#w10_1", { className: "ativa" }, 7.35);
+      tl.set("#w10_1", { className: "" }, 7.59);
+      tl.set("#w10_2", { className: "ativa" }, 7.59);
+      tl.fromTo("#cx11", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 7.79);
+      tl.set("#w11_0", { className: "ativa" }, 7.79);
+      tl.set("#w11_0", { className: "" }, 8.13);
+      tl.set("#w11_1", { className: "ativa" }, 8.13);
+      tl.set("#w11_1", { className: "" }, 8.43);
+      tl.set("#w11_2", { className: "ativa" }, 8.43);
+      tl.fromTo("#cx12", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 8.49);
+      tl.set("#w12_0", { className: "ativa" }, 8.49);
+      tl.set("#w12_0", { className: "" }, 8.71);
+      tl.set("#w12_1", { className: "ativa" }, 8.71);
+      tl.set("#w12_1", { className: "" }, 8.77);
+      tl.set("#w12_2", { className: "ativa" }, 8.77);
+      tl.fromTo("#cx13", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 8.99);
+      tl.set("#w13_0", { className: "ativa" }, 8.99);
+      tl.set("#w13_0", { className: "" }, 9.37);
+      tl.set("#w13_1", { className: "ativa" }, 9.37);
+      tl.set("#w13_1", { className: "" }, 9.75);
+      tl.set("#w13_2", { className: "ativa" }, 9.75);
+      tl.fromTo("#cx14", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 9.87);
+      tl.set("#w14_0", { className: "ativa" }, 9.87);
+      tl.set("#w14_0", { className: "" }, 10.39);
+      tl.set("#w14_1", { className: "ativa" }, 10.39);
+      tl.set("#w14_1", { className: "" }, 11.17);
+      tl.set("#w14_2", { className: "ativa" }, 11.17);
+      tl.set("#w14_2", { className: "" }, 11.37);
+      tl.set("#w14_3", { className: "ativa" }, 11.37);
+      tl.fromTo("#cx15", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 11.41);
+      tl.set("#w15_0", { className: "ativa" }, 11.41);
+      tl.set("#w15_0", { className: "" }, 11.67);
+      tl.set("#w15_1", { className: "ativa" }, 11.67);
+      tl.set("#w15_1", { className: "" }, 12.07);
+      tl.set("#w15_2", { className: "ativa" }, 12.07);
+      tl.fromTo("#cx16", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 12.83);
+      tl.set("#w16_0", { className: "ativa" }, 12.83);
+      tl.set("#w16_0", { className: "" }, 12.93);
+      tl.set("#w16_1", { className: "ativa" }, 12.93);
+      tl.set("#w16_1", { className: "" }, 13.09);
+      tl.set("#w16_2", { className: "ativa" }, 13.09);
+      tl.fromTo("#cx17", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 13.13);
+      tl.set("#w17_0", { className: "ativa" }, 13.13);
+      tl.set("#w17_0", { className: "" }, 13.23);
+      tl.set("#w17_1", { className: "ativa" }, 13.23);
+      tl.set("#w17_1", { className: "" }, 13.31);
+      tl.set("#w17_2", { className: "ativa" }, 13.31);
+      tl.fromTo("#cx18", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 13.81);
+      tl.set("#w18_0", { className: "ativa" }, 13.81);
+      tl.set("#w18_0", { className: "" }, 14.05);
+      tl.set("#w18_1", { className: "ativa" }, 14.05);
+      tl.set("#w18_1", { className: "" }, 14.25);
+      tl.set("#w18_2", { className: "ativa" }, 14.25);
+      tl.fromTo("#cx19", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 14.67);
+      tl.set("#w19_0", { className: "ativa" }, 14.67);
+      tl.set("#w19_0", { className: "" }, 14.83);
+      tl.set("#w19_1", { className: "ativa" }, 14.83);
+      tl.fromTo("#cx20", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 14.97);
+      tl.set("#w20_0", { className: "ativa" }, 14.97);
+      tl.set("#w20_0", { className: "" }, 14.97);
+      tl.set("#w20_1", { className: "ativa" }, 14.97);
+      tl.set("#w20_1", { className: "" }, 15.15);
+      tl.set("#w20_2", { className: "ativa" }, 15.15);
+      tl.fromTo("#cx21", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 15.43);
+      tl.set("#w21_0", { className: "ativa" }, 15.43);
+      tl.set("#w21_0", { className: "" }, 15.61);
+      tl.set("#w21_1", { className: "ativa" }, 15.61);
+      tl.set("#w21_1", { className: "" }, 15.73);
+      tl.set("#w21_2", { className: "ativa" }, 15.73);
+      tl.set("#w21_2", { className: "" }, 15.87);
+      tl.set("#w21_3", { className: "ativa" }, 15.87);
+      tl.fromTo("#cx22", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 16.01);
+      tl.set("#w22_0", { className: "ativa" }, 16.01);
+      tl.set("#w22_0", { className: "" }, 16.13);
+      tl.set("#w22_1", { className: "ativa" }, 16.13);
+      tl.fromTo("#cx23", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 16.93);
+      tl.set("#w23_0", { className: "ativa" }, 16.93);
+      tl.fromTo("#cx24", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 17.37);
+      tl.set("#w24_0", { className: "ativa" }, 17.37);
+      tl.set("#w24_0", { className: "" }, 17.45);
+      tl.set("#w24_1", { className: "ativa" }, 17.45);
+      tl.set("#w24_1", { className: "" }, 17.59);
+      tl.set("#w24_2", { className: "ativa" }, 17.59);
+      tl.fromTo("#cx25", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 17.71);
+      tl.set("#w25_0", { className: "ativa" }, 17.71);
+      tl.set("#w25_0", { className: "" }, 17.77);
+      tl.set("#w25_1", { className: "ativa" }, 17.77);
+      tl.set("#w25_1", { className: "" }, 18.07);
+      tl.set("#w25_2", { className: "ativa" }, 18.07);
+      tl.fromTo("#cx26", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 18.15);
+      tl.set("#w26_0", { className: "ativa" }, 18.15);
+      tl.set("#w26_0", { className: "" }, 18.39);
+      tl.set("#w26_1", { className: "ativa" }, 18.39);
+      tl.set("#w26_1", { className: "" }, 18.71);
+      tl.set("#w26_2", { className: "ativa" }, 18.71);
+      tl.fromTo("#cx27", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 18.95);
+      tl.set("#w27_0", { className: "ativa" }, 18.95);
+      tl.set("#w27_0", { className: "" }, 19.07);
+      tl.set("#w27_1", { className: "ativa" }, 19.07);
+      tl.set("#w27_1", { className: "" }, 20.31);
+      tl.set("#w27_2", { className: "ativa" }, 20.31);
+      tl.fromTo("#cx28", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 20.71);
+      tl.set("#w28_0", { className: "ativa" }, 20.71);
+      tl.set("#w28_0", { className: "" }, 21.11);
+      tl.set("#w28_1", { className: "ativa" }, 21.11);
+      tl.set("#w28_1", { className: "" }, 21.63);
+      tl.set("#w28_2", { className: "ativa" }, 21.63);
+      tl.fromTo("#cx29", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 22.05);
+      tl.set("#w29_0", { className: "ativa" }, 22.05);
+      tl.set("#w29_0", { className: "" }, 22.45);
+      tl.set("#w29_1", { className: "ativa" }, 22.45);
+      tl.set("#w29_1", { className: "" }, 22.59);
+      tl.set("#w29_2", { className: "ativa" }, 22.59);
+      tl.fromTo("#cx30", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 23.07);
+      tl.set("#w30_0", { className: "ativa" }, 23.07);
+      tl.set("#w30_0", { className: "" }, 23.35);
+      tl.set("#w30_1", { className: "ativa" }, 23.35);
+      tl.fromTo("#cx31", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 23.49);
+      tl.set("#w31_0", { className: "ativa" }, 23.49);
+      tl.set("#w31_0", { className: "" }, 23.67);
+      tl.set("#w31_1", { className: "ativa" }, 23.67);
+      tl.set("#w31_1", { className: "" }, 25.11);
+      tl.set("#w31_2", { className: "ativa" }, 25.11);
+      tl.fromTo("#cx32", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 25.53);
+      tl.set("#w32_0", { className: "ativa" }, 25.53);
+      tl.set("#w32_0", { className: "" }, 25.77);
+      tl.set("#w32_1", { className: "ativa" }, 25.77);
+      tl.fromTo("#cx33", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 26.01);
+      tl.set("#w33_0", { className: "ativa" }, 26.01);
+      tl.fromTo("#cx34", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 26.67);
+      tl.set("#w34_0", { className: "ativa" }, 26.67);
+      tl.fromTo("#cx35", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 26.83);
+      tl.set("#w35_0", { className: "ativa" }, 26.83);
+      tl.set("#w35_0", { className: "" }, 27.41);
+      tl.set("#w35_1", { className: "ativa" }, 27.41);
+      tl.set("#w35_1", { className: "" }, 27.73);
+      tl.set("#w35_2", { className: "ativa" }, 27.73);
+      tl.fromTo("#cx36", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 27.99);
+      tl.set("#w36_0", { className: "ativa" }, 27.99);
+      tl.fromTo("#cx37", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 28.59);
+      tl.set("#w37_0", { className: "ativa" }, 28.59);
+      tl.set("#w37_0", { className: "" }, 28.85);
+      tl.set("#w37_1", { className: "ativa" }, 28.85);
+      tl.fromTo("#cx38", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 29.25);
+      tl.set("#w38_0", { className: "ativa" }, 29.25);
+      tl.set("#w38_0", { className: "" }, 29.31);
+      tl.set("#w38_1", { className: "ativa" }, 29.31);
+      tl.set("#w38_1", { className: "" }, 29.47);
+      tl.set("#w38_2", { className: "ativa" }, 29.47);
+      tl.fromTo("#cx39", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 29.63);
+      tl.set("#w39_0", { className: "ativa" }, 29.63);
+      tl.set("#w39_0", { className: "" }, 29.75);
+      tl.set("#w39_1", { className: "ativa" }, 29.75);
+      tl.fromTo("#cx40", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 29.91);
+      tl.set("#w40_0", { className: "ativa" }, 29.91);
+      tl.fromTo("#cx41", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 30.27);
+      tl.set("#w41_0", { className: "ativa" }, 30.27);
+      tl.set("#w41_0", { className: "" }, 30.45);
+      tl.set("#w41_1", { className: "ativa" }, 30.45);
+      tl.set("#w41_1", { className: "" }, 30.71);
+      tl.set("#w41_2", { className: "ativa" }, 30.71);
+      tl.set("#w41_2", { className: "" }, 30.97);
+      tl.set("#w41_3", { className: "ativa" }, 30.97);
+      tl.fromTo("#cx42", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 31.35);
+      tl.set("#w42_0", { className: "ativa" }, 31.35);
+      tl.set("#w42_0", { className: "" }, 31.43);
+      tl.set("#w42_1", { className: "ativa" }, 31.43);
+      tl.set("#w42_1", { className: "" }, 31.59);
+      tl.set("#w42_2", { className: "ativa" }, 31.59);
+      tl.fromTo("#cx43", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 31.71);
+      tl.set("#w43_0", { className: "ativa" }, 31.71);
+      tl.set("#w43_0", { className: "" }, 31.95);
+      tl.set("#w43_1", { className: "ativa" }, 31.95);
+      tl.fromTo("#cx44", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 32.17);
+      tl.set("#w44_0", { className: "ativa" }, 32.17);
+      tl.set("#w44_0", { className: "" }, 32.47);
+      tl.set("#w44_1", { className: "ativa" }, 32.47);
+      tl.set("#w44_1", { className: "" }, 32.69);
+      tl.set("#w44_2", { className: "ativa" }, 32.69);
+      tl.fromTo("#cx45", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 32.89);
+      tl.set("#w45_0", { className: "ativa" }, 32.89);
+      tl.set("#w45_0", { className: "" }, 33.71);
+      tl.set("#w45_1", { className: "ativa" }, 33.71);
+      tl.fromTo("#cx46", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 34.17);
+      tl.set("#w46_0", { className: "ativa" }, 34.17);
+      tl.set("#w46_0", { className: "" }, 34.35);
+      tl.set("#w46_1", { className: "ativa" }, 34.35);
+      tl.set("#w46_1", { className: "" }, 34.59);
+      tl.set("#w46_2", { className: "ativa" }, 34.59);
+      tl.fromTo("#cx47", { scale: 0.82, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 35.55);
+      tl.set("#w47_0", { className: "ativa" }, 35.55);
+      tl.set("#w47_0", { className: "" }, 36.25);
+      tl.set("#w47_1", { className: "ativa" }, 36.25);
+      tl.set("#w47_1", { className: "" }, 37.33);
+      tl.set("#w47_2", { className: "ativa" }, 37.33);
+      gsap.set("#ew11_0", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew11_0", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 7.79);
+      gsap.set("#ew13_1", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew13_1", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 9.37);
+      gsap.set("#ew21_3", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew21_3", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 15.87);
+      gsap.set("#ew28_0", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew28_0", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 20.71);
+      gsap.set("#ew36_0", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew36_0", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 27.99);
+      gsap.set("#ew41_0", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew41_0", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 30.27);
+      gsap.set("#ew46_2", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew46_2", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 34.59);
+      gsap.set("#ew47_2", { opacity: 0, scale: 0 });
+      tl.fromTo("#ew47_2", { opacity: 0, scale: 0, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 37.33);
+      window.__timelines["legendas"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,802 @@
+{
+  "arquivo": "bruto/celio/video3.mov",
+  "idioma": "pt",
+  "duracao": 49.434,
+  "modelo": "medium",
+  "frases": [
+    {
+      "id": 1,
+      "inicio": 0.94,
+      "fim": 6.56,
+      "texto": "Ô viado, e aí? Onde que vai ser o próximo Tincapé, hein? O que que você acha?",
+      "palavras": [
+        {
+          "inicio": 0.94,
+          "fim": 1.34,
+          "palavra": "Ô"
+        },
+        {
+          "inicio": 1.34,
+          "fim": 1.74,
+          "palavra": "viado,"
+        },
+        {
+          "inicio": 2.06,
+          "fim": 2.18,
+          "palavra": "e"
+        },
+        {
+          "inicio": 2.18,
+          "fim": 2.48,
+          "palavra": "aí?"
+        },
+        {
+          "inicio": 2.66,
+          "fim": 2.76,
+          "palavra": "Onde"
+        },
+        {
+          "inicio": 2.76,
+          "fim": 2.86,
+          "palavra": "que"
+        },
+        {
+          "inicio": 2.86,
+          "fim": 2.98,
+          "palavra": "vai"
+        },
+        {
+          "inicio": 2.98,
+          "fim": 3.22,
+          "palavra": "ser"
+        },
+        {
+          "inicio": 3.22,
+          "fim": 4.68,
+          "palavra": "o"
+        },
+        {
+          "inicio": 4.68,
+          "fim": 5.06,
+          "palavra": "próximo"
+        },
+        {
+          "inicio": 5.06,
+          "fim": 5.56,
+          "palavra": "Tincapé,"
+        },
+        {
+          "inicio": 5.76,
+          "fim": 5.76,
+          "palavra": "hein?"
+        },
+        {
+          "inicio": 5.96,
+          "fim": 6.02,
+          "palavra": "O"
+        },
+        {
+          "inicio": 6.02,
+          "fim": 6.1,
+          "palavra": "que"
+        },
+        {
+          "inicio": 6.1,
+          "fim": 6.2,
+          "palavra": "que"
+        },
+        {
+          "inicio": 6.2,
+          "fim": 6.36,
+          "palavra": "você"
+        },
+        {
+          "inicio": 6.36,
+          "fim": 6.56,
+          "palavra": "acha?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "inicio": 6.6,
+      "fim": 7.48,
+      "texto": "Onde vai ser?",
+      "palavras": [
+        {
+          "inicio": 6.6,
+          "fim": 6.88,
+          "palavra": "Onde"
+        },
+        {
+          "inicio": 6.88,
+          "fim": 7.08,
+          "palavra": "vai"
+        },
+        {
+          "inicio": 7.08,
+          "fim": 7.48,
+          "palavra": "ser?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "inicio": 8.9,
+      "fim": 10.28,
+      "texto": "Tinha que achar um barco essa placa",
+      "palavras": [
+        {
+          "inicio": 8.9,
+          "fim": 9.12,
+          "palavra": "Tinha"
+        },
+        {
+          "inicio": 9.12,
+          "fim": 9.16,
+          "palavra": "que"
+        },
+        {
+          "inicio": 9.16,
+          "fim": 9.36,
+          "palavra": "achar"
+        },
+        {
+          "inicio": 9.36,
+          "fim": 9.5,
+          "palavra": "um"
+        },
+        {
+          "inicio": 9.5,
+          "fim": 9.74,
+          "palavra": "barco"
+        },
+        {
+          "inicio": 9.74,
+          "fim": 9.94,
+          "palavra": "essa"
+        },
+        {
+          "inicio": 9.94,
+          "fim": 10.28,
+          "palavra": "placa"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "inicio": 10.28,
+      "fim": 12.54,
+      "texto": "O Grim falaram que tava num boteca aí viado",
+      "palavras": [
+        {
+          "inicio": 10.28,
+          "fim": 10.58,
+          "palavra": "O"
+        },
+        {
+          "inicio": 10.58,
+          "fim": 10.64,
+          "palavra": "Grim"
+        },
+        {
+          "inicio": 10.64,
+          "fim": 10.86,
+          "palavra": "falaram"
+        },
+        {
+          "inicio": 10.86,
+          "fim": 10.92,
+          "palavra": "que"
+        },
+        {
+          "inicio": 10.92,
+          "fim": 11.14,
+          "palavra": "tava"
+        },
+        {
+          "inicio": 11.14,
+          "fim": 11.52,
+          "palavra": "num"
+        },
+        {
+          "inicio": 11.52,
+          "fim": 11.9,
+          "palavra": "boteca"
+        },
+        {
+          "inicio": 11.9,
+          "fim": 12.02,
+          "palavra": "aí"
+        },
+        {
+          "inicio": 12.02,
+          "fim": 12.54,
+          "palavra": "viado"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "inicio": 12.54,
+      "fim": 14.22,
+      "texto": "Acho que é ali hein",
+      "palavras": [
+        {
+          "inicio": 12.54,
+          "fim": 13.32,
+          "palavra": "Acho"
+        },
+        {
+          "inicio": 13.32,
+          "fim": 13.52,
+          "palavra": "que"
+        },
+        {
+          "inicio": 13.52,
+          "fim": 13.56,
+          "palavra": "é"
+        },
+        {
+          "inicio": 13.56,
+          "fim": 13.82,
+          "palavra": "ali"
+        },
+        {
+          "inicio": 13.82,
+          "fim": 14.22,
+          "palavra": "hein"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "inicio": 14.22,
+      "fim": 14.86,
+      "texto": "Será?",
+      "palavras": [
+        {
+          "inicio": 14.22,
+          "fim": 14.86,
+          "palavra": "Será?"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "inicio": 14.98,
+      "fim": 16.2,
+      "texto": "Acho que é ali o boteca hein",
+      "palavras": [
+        {
+          "inicio": 14.98,
+          "fim": 15.08,
+          "palavra": "Acho"
+        },
+        {
+          "inicio": 15.08,
+          "fim": 15.24,
+          "palavra": "que"
+        },
+        {
+          "inicio": 15.24,
+          "fim": 15.28,
+          "palavra": "é"
+        },
+        {
+          "inicio": 15.28,
+          "fim": 15.38,
+          "palavra": "ali"
+        },
+        {
+          "inicio": 15.38,
+          "fim": 15.46,
+          "palavra": "o"
+        },
+        {
+          "inicio": 15.46,
+          "fim": 15.96,
+          "palavra": "boteca"
+        },
+        {
+          "inicio": 15.96,
+          "fim": 16.2,
+          "palavra": "hein"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "inicio": 16.2,
+      "fim": 17.12,
+      "texto": "Ali né? Esse aqui?",
+      "palavras": [
+        {
+          "inicio": 16.2,
+          "fim": 16.4,
+          "palavra": "Ali"
+        },
+        {
+          "inicio": 16.4,
+          "fim": 16.64,
+          "palavra": "né?"
+        },
+        {
+          "inicio": 16.82,
+          "fim": 16.98,
+          "palavra": "Esse"
+        },
+        {
+          "inicio": 16.98,
+          "fim": 17.12,
+          "palavra": "aqui?"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "inicio": 17.12,
+      "fim": 18.76,
+      "texto": "É aí mesmo, será que os guris estão aí?",
+      "palavras": [
+        {
+          "inicio": 17.12,
+          "fim": 17.12,
+          "palavra": "É"
+        },
+        {
+          "inicio": 17.12,
+          "fim": 17.3,
+          "palavra": "aí"
+        },
+        {
+          "inicio": 17.3,
+          "fim": 17.52,
+          "palavra": "mesmo,"
+        },
+        {
+          "inicio": 17.58,
+          "fim": 17.76,
+          "palavra": "será"
+        },
+        {
+          "inicio": 17.76,
+          "fim": 17.88,
+          "palavra": "que"
+        },
+        {
+          "inicio": 17.88,
+          "fim": 18.02,
+          "palavra": "os"
+        },
+        {
+          "inicio": 18.02,
+          "fim": 18.16,
+          "palavra": "guris"
+        },
+        {
+          "inicio": 18.16,
+          "fim": 18.28,
+          "palavra": "estão"
+        },
+        {
+          "inicio": 18.28,
+          "fim": 18.76,
+          "palavra": "aí?"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "inicio": 19.08,
+      "fim": 20.54,
+      "texto": "Rapaz, vamos ver se os guris estão aí",
+      "palavras": [
+        {
+          "inicio": 19.08,
+          "fim": 19.4,
+          "palavra": "Rapaz,"
+        },
+        {
+          "inicio": 19.52,
+          "fim": 19.6,
+          "palavra": "vamos"
+        },
+        {
+          "inicio": 19.6,
+          "fim": 19.74,
+          "palavra": "ver"
+        },
+        {
+          "inicio": 19.74,
+          "fim": 19.86,
+          "palavra": "se"
+        },
+        {
+          "inicio": 19.86,
+          "fim": 19.92,
+          "palavra": "os"
+        },
+        {
+          "inicio": 19.92,
+          "fim": 20.22,
+          "palavra": "guris"
+        },
+        {
+          "inicio": 20.22,
+          "fim": 20.3,
+          "palavra": "estão"
+        },
+        {
+          "inicio": 20.3,
+          "fim": 20.54,
+          "palavra": "aí"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "inicio": 20.54,
+      "fim": 22.22,
+      "texto": "Olha lá, olha lá",
+      "palavras": [
+        {
+          "inicio": 20.54,
+          "fim": 20.86,
+          "palavra": "Olha"
+        },
+        {
+          "inicio": 20.86,
+          "fim": 20.96,
+          "palavra": "lá,"
+        },
+        {
+          "inicio": 21.1,
+          "fim": 21.22,
+          "palavra": "olha"
+        },
+        {
+          "inicio": 21.22,
+          "fim": 22.22,
+          "palavra": "lá"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "inicio": 24.76,
+      "fim": 25.56,
+      "texto": "Ae, gurisada",
+      "palavras": [
+        {
+          "inicio": 24.76,
+          "fim": 25.16,
+          "palavra": "Ae,"
+        },
+        {
+          "inicio": 25.16,
+          "fim": 25.56,
+          "palavra": "gurisada"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "inicio": 25.56,
+      "fim": 26.34,
+      "texto": "Cadê esse?",
+      "palavras": [
+        {
+          "inicio": 25.56,
+          "fim": 26.08,
+          "palavra": "Cadê"
+        },
+        {
+          "inicio": 26.08,
+          "fim": 26.34,
+          "palavra": "esse?"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "inicio": 28.2,
+      "fim": 29.22,
+      "texto": "Espera aí rapaz",
+      "palavras": [
+        {
+          "inicio": 28.2,
+          "fim": 28.6,
+          "palavra": "Espera"
+        },
+        {
+          "inicio": 28.6,
+          "fim": 28.74,
+          "palavra": "aí"
+        },
+        {
+          "inicio": 28.74,
+          "fim": 29.22,
+          "palavra": "rapaz"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "inicio": 29.22,
+      "fim": 29.9,
+      "texto": "Espera aí, calma aí",
+      "palavras": [
+        {
+          "inicio": 29.22,
+          "fim": 29.5,
+          "palavra": "Espera"
+        },
+        {
+          "inicio": 29.5,
+          "fim": 29.58,
+          "palavra": "aí,"
+        },
+        {
+          "inicio": 29.64,
+          "fim": 29.82,
+          "palavra": "calma"
+        },
+        {
+          "inicio": 29.82,
+          "fim": 29.9,
+          "palavra": "aí"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "inicio": 34.26,
+      "fim": 35.58,
+      "texto": "É aqui mesmo, Guriçara?",
+      "palavras": [
+        {
+          "inicio": 34.26,
+          "fim": 34.68,
+          "palavra": "É"
+        },
+        {
+          "inicio": 34.68,
+          "fim": 34.92,
+          "palavra": "aqui"
+        },
+        {
+          "inicio": 34.92,
+          "fim": 35.14,
+          "palavra": "mesmo,"
+        },
+        {
+          "inicio": 35.16,
+          "fim": 35.58,
+          "palavra": "Guriçara?"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "inicio": 35.82,
+      "fim": 36.56,
+      "texto": "Aqui, ó",
+      "palavras": [
+        {
+          "inicio": 35.82,
+          "fim": 35.96,
+          "palavra": "Aqui,"
+        },
+        {
+          "inicio": 35.98,
+          "fim": 36.56,
+          "palavra": "ó"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "inicio": 36.56,
+      "fim": 38.0,
+      "texto": "Já estamos aqui, moço",
+      "palavras": [
+        {
+          "inicio": 36.56,
+          "fim": 36.88,
+          "palavra": "Já"
+        },
+        {
+          "inicio": 36.88,
+          "fim": 37.14,
+          "palavra": "estamos"
+        },
+        {
+          "inicio": 37.14,
+          "fim": 37.54,
+          "palavra": "aqui,"
+        },
+        {
+          "inicio": 37.74,
+          "fim": 38.0,
+          "palavra": "moço"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "inicio": 38.0,
+      "fim": 39.24,
+      "texto": "Ó, fica bem vai ser aqui, né?",
+      "palavras": [
+        {
+          "inicio": 38.0,
+          "fim": 38.24,
+          "palavra": "Ó,"
+        },
+        {
+          "inicio": 38.4,
+          "fim": 38.46,
+          "palavra": "fica"
+        },
+        {
+          "inicio": 38.46,
+          "fim": 38.62,
+          "palavra": "bem"
+        },
+        {
+          "inicio": 38.62,
+          "fim": 38.78,
+          "palavra": "vai"
+        },
+        {
+          "inicio": 38.78,
+          "fim": 38.9,
+          "palavra": "ser"
+        },
+        {
+          "inicio": 38.9,
+          "fim": 39.06,
+          "palavra": "aqui,"
+        },
+        {
+          "inicio": 39.06,
+          "fim": 39.24,
+          "palavra": "né?"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "inicio": 39.42,
+      "fim": 42.12,
+      "texto": "Dia 12 de dezembro, aqui no bar do Célio, mostra pra todo mundo",
+      "palavras": [
+        {
+          "inicio": 39.42,
+          "fim": 39.6,
+          "palavra": "Dia"
+        },
+        {
+          "inicio": 39.6,
+          "fim": 39.86,
+          "palavra": "12"
+        },
+        {
+          "inicio": 39.86,
+          "fim": 40.12,
+          "palavra": "de"
+        },
+        {
+          "inicio": 40.12,
+          "fim": 40.44,
+          "palavra": "dezembro,"
+        },
+        {
+          "inicio": 40.5,
+          "fim": 40.58,
+          "palavra": "aqui"
+        },
+        {
+          "inicio": 40.58,
+          "fim": 40.74,
+          "palavra": "no"
+        },
+        {
+          "inicio": 40.74,
+          "fim": 40.86,
+          "palavra": "bar"
+        },
+        {
+          "inicio": 40.86,
+          "fim": 41.1,
+          "palavra": "do"
+        },
+        {
+          "inicio": 41.1,
+          "fim": 41.32,
+          "palavra": "Célio,"
+        },
+        {
+          "inicio": 41.32,
+          "fim": 41.62,
+          "palavra": "mostra"
+        },
+        {
+          "inicio": 41.62,
+          "fim": 41.84,
+          "palavra": "pra"
+        },
+        {
+          "inicio": 41.84,
+          "fim": 42.04,
+          "palavra": "todo"
+        },
+        {
+          "inicio": 42.04,
+          "fim": 42.12,
+          "palavra": "mundo"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "inicio": 42.86,
+      "fim": 44.7,
+      "texto": "Ôôôô, bar do Célio",
+      "palavras": [
+        {
+          "inicio": 42.86,
+          "fim": 43.28,
+          "palavra": "Ôôôô,"
+        },
+        {
+          "inicio": 43.32,
+          "fim": 43.5,
+          "palavra": "bar"
+        },
+        {
+          "inicio": 43.5,
+          "fim": 43.74,
+          "palavra": "do"
+        },
+        {
+          "inicio": 43.74,
+          "fim": 44.7,
+          "palavra": "Célio"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "inicio": 44.7,
+      "fim": 45.92,
+      "texto": "Dia 12",
+      "palavras": [
+        {
+          "inicio": 44.7,
+          "fim": 45.4,
+          "palavra": "Dia"
+        },
+        {
+          "inicio": 45.4,
+          "fim": 45.92,
+          "palavra": "12"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "inicio": 46.48,
+      "fim": 46.9,
+      "texto": "Bora",
+      "palavras": [
+        {
+          "inicio": 46.48,
+          "fim": 46.9,
+          "palavra": "Bora"
+        }
+      ]
+    }
+  ]
+}
