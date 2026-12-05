@@ -42,6 +42,9 @@ python3 -m pip install numpy pillow opencv-python-headless scipy "rembg[cpu]"
    - `--excluir="x,y,l,a"` tira uma área do objeto principal (ex.: a mão segurando o bicho);
      use `=` porque o valor pode começar com número negativo.
    - `--recorte x,y,l,a` recorta no fim.
+   - Pele é protegida por padrão (não fica verde/laranja); `--sem-protecao-pele` desliga.
+   - `--forca-fundo 0.6` (padrão) controla quanto da cor da referência vai para o fundo;
+     fundos muito diferentes da referência (parede colorida, tecido rosa) pedem valores baixos.
    - `--lut estilo/fotos/NOME/foto.cube` exporta um LUT 3D do look (cor e tom) para usar em
      vídeo: `ffmpeg -i in.mp4 -vf lut3d=arquivo.cube out.mp4`, ou em Lightroom, DaVinci, CapCut, VN.
    - `--sem-mascara` trata a foto inteira como uma região (paisagens, prints).

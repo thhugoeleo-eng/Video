@@ -355,7 +355,8 @@ def excluir_areas(m, areas, suave=40):
         m = m * (1 - dentro)
     return m
 
-def aplicar(rgb, p, forca=1.0, usar_mascara=True, olhos=None, max_ratio=2.0, log=print, excluir=None):
+def aplicar(rgb, p, forca=1.0, usar_mascara=True, olhos=None, max_ratio=2.0, log=print, excluir=None,
+            proteger_pele=True, forca_fundo=0.6):
     h, w = rgb.shape[:2]
     m = mascara(rgb, usar_mascara and p["objeto"] is not None)
     if excluir:
@@ -365,10 +366,20 @@ def aplicar(rgb, p, forca=1.0, usar_mascara=True, olhos=None, max_ratio=2.0, log
     # 1-2. tons e cor por região
     if tem_fundo:
         lo = aplicar_regiao(lab, m, p["objeto"], forca, max_ratio)
-        lf = aplicar_regiao(lab, 1 - m, p["fundo"], forca, max_ratio)
+        lf = aplicar_regiao(lab, 1 - m, p["fundo"], forca * forca_fundo, max_ratio)
         lab2 = lo * m[..., None] + lf * (1 - m[..., None])
     else:
         lab2 = aplicar_regiao(lab, np.ones_like(m), p["global"], forca, max_ratio)
+    # proteção de pele: tons de pele mantêm a cor original (só ganham a nova luz)
+    if proteger_pele:
+        hue = np.degrees(np.arctan2(lab[..., 2], lab[..., 1]))
+        cro = np.sqrt(lab[..., 1] ** 2 + lab[..., 2] ** 2)
+        pele = np.clip(1 - np.abs(hue - 50) / 25, 0, 1) * np.clip((cro - 10) / 8, 0, 1) * np.clip((lab[..., 0] - 20) / 15, 0, 1)
+        pele = gblur(pele.astype(np.float32), max(2.0, max(h, w) / 300)) * (1 - m * 0.7)
+        for c in (1, 2):
+            lab2[..., c] = lab2[..., c] * (1 - 0.85 * pele) + lab[..., c] * 0.85 * pele
+        if pele.mean() > 0.01:
+            log(f"pele protegida em {pele.mean() * 100:.0f}% da foto")
     # 3. textura (objeto)
     ref_obj = p["objeto"] if tem_fundo else p["global"]
     L = lab2[..., 0]
@@ -516,7 +527,8 @@ def cmd_aplicar(a):
     rgb = carregar(a.foto)
     olhos = [tuple(map(float, o.split(","))) for o in a.olhos.split(";")] if a.olhos else None
     excl = [tuple(map(float, r.split(","))) for r in a.excluir.split(";")] if a.excluir else None
-    out, m = aplicar(rgb, p, a.forca, not a.sem_mascara, olhos, a.max_cor, excluir=excl)
+    out, m = aplicar(rgb, p, a.forca, not a.sem_mascara, olhos, a.max_cor, excluir=excl,
+                     proteger_pele=not a.sem_protecao_pele, forca_fundo=a.forca_fundo)
     if a.salvar_mascara:
         salvar(np.repeat(m[..., None], 3, 2), a.salvar_mascara)
     antes = rgb
@@ -544,6 +556,8 @@ def main():
         s.add_argument("--olhos", help='manter cor original dos olhos: "x,y;x,y" (pixels da foto)')
         s.add_argument("--recorte", help="x,y,largura,altura (aplicado no fim)")
         s.add_argument("--sem-mascara", action="store_true")
+        s.add_argument("--sem-protecao-pele", action="store_true", help="deixa a pele mudar de cor junto")
+        s.add_argument("--forca-fundo", type=float, default=0.6, help="quanto da cor/tom da referência vai para o fundo")
         s.add_argument("--excluir", help='tirar áreas do objeto principal (ex.: uma mão): "x,y,l,a;x,y,l,a"')
         s.add_argument("--salvar-mascara", help="salva a máscara objeto/fundo usada (para conferir)")
         s.add_argument("--max-cor", type=float, default=2.0, help="limite de aumento de variação de cor")
