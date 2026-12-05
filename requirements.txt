@@ -2,3 +2,9 @@
 faster-whisper==1.2.1
 # PyAV 19 quebra o faster-whisper 1.2.1 (erro "metadata_errors")
 av<19
+# Edição de fotos (scripts/foto_estilo.py)
+numpy
+pillow
+opencv-python-headless
+scipy
+rembg[cpu]
