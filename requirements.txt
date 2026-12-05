@@ -8,3 +8,4 @@ pillow
 opencv-python-headless
 scipy
 rembg[cpu]
+pillow-heif

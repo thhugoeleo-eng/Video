@@ -31,9 +31,24 @@ ZONAS = {"sombras": 15.0, "medios": 50.0, "luzes": 85.0}
 
 # ---------------------------------------------------------------- utilitários
 
+try:  # fotos HEIC/HEIF do iPhone
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
+
 def carregar(caminho):
-    im = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
-    return np.asarray(im).astype(np.float32) / 255.0
+    im = ImageOps.exif_transpose(Image.open(caminho))
+    icc = im.info.get("icc_profile")
+    if icc:  # iPhone grava em Display P3: converte para sRGB para as cores saírem certas
+        from PIL import ImageCms
+        import io
+        try:
+            im = ImageCms.profileToProfile(im.convert("RGB"), ImageCms.ImageCmsProfile(io.BytesIO(icc)),
+                                           ImageCms.createProfile("sRGB"), outputMode="RGB")
+        except Exception:
+            pass
+    return np.asarray(im.convert("RGB")).astype(np.float32) / 255.0
 
 def salvar(rgb, caminho, qualidade=95):
     os.makedirs(os.path.dirname(os.path.abspath(caminho)), exist_ok=True)
