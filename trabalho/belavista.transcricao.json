@@ -1,0 +1,703 @@
+{
+  "arquivo": "bruto/belavista/chamada.mov",
+  "idioma": "pt",
+  "duracao": 33.452,
+  "modelo": "medium",
+  "frases": [
+    {
+      "id": 1,
+      "inicio": 0.0,
+      "fim": 1.84,
+      "texto": "1, 2, 3 e...",
+      "palavras": [
+        {
+          "inicio": 0.0,
+          "fim": 0.42,
+          "palavra": "1,"
+        },
+        {
+          "inicio": 0.44,
+          "fim": 0.7,
+          "palavra": "2,"
+        },
+        {
+          "inicio": 0.7,
+          "fim": 1.14,
+          "palavra": "3"
+        },
+        {
+          "inicio": 1.14,
+          "fim": 1.84,
+          "palavra": "e..."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "inicio": 1.84,
+      "fim": 2.62,
+      "texto": "Fala, galera!",
+      "palavras": [
+        {
+          "inicio": 1.84,
+          "fim": 1.94,
+          "palavra": "Fala,"
+        },
+        {
+          "inicio": 2.02,
+          "fim": 2.62,
+          "palavra": "galera!"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "inicio": 2.94,
+      "fim": 5.52,
+      "texto": "Alô, moçada de Bela Vista e toda a região,",
+      "palavras": [
+        {
+          "inicio": 2.94,
+          "fim": 3.16,
+          "palavra": "Alô,"
+        },
+        {
+          "inicio": 3.22,
+          "fim": 3.66,
+          "palavra": "moçada"
+        },
+        {
+          "inicio": 3.66,
+          "fim": 4.0,
+          "palavra": "de"
+        },
+        {
+          "inicio": 4.0,
+          "fim": 4.3,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 4.3,
+          "fim": 4.64,
+          "palavra": "Vista"
+        },
+        {
+          "inicio": 4.64,
+          "fim": 4.88,
+          "palavra": "e"
+        },
+        {
+          "inicio": 4.88,
+          "fim": 5.04,
+          "palavra": "toda"
+        },
+        {
+          "inicio": 5.04,
+          "fim": 5.2,
+          "palavra": "a"
+        },
+        {
+          "inicio": 5.2,
+          "fim": 5.52,
+          "palavra": "região,"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "inicio": 5.6,
+      "fim": 7.38,
+      "texto": "nós estamos passando aqui para dizer",
+      "palavras": [
+        {
+          "inicio": 5.6,
+          "fim": 5.76,
+          "palavra": "nós"
+        },
+        {
+          "inicio": 5.76,
+          "fim": 5.88,
+          "palavra": "estamos"
+        },
+        {
+          "inicio": 5.88,
+          "fim": 6.36,
+          "palavra": "passando"
+        },
+        {
+          "inicio": 6.36,
+          "fim": 6.6,
+          "palavra": "aqui"
+        },
+        {
+          "inicio": 6.6,
+          "fim": 6.8,
+          "palavra": "para"
+        },
+        {
+          "inicio": 6.8,
+          "fim": 7.38,
+          "palavra": "dizer"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "inicio": 7.38,
+      "fim": 9.94,
+      "texto": "que é dia 20 e o Finca Pé está chegando aí, né, não?",
+      "palavras": [
+        {
+          "inicio": 7.38,
+          "fim": 7.66,
+          "palavra": "que"
+        },
+        {
+          "inicio": 7.66,
+          "fim": 7.78,
+          "palavra": "é"
+        },
+        {
+          "inicio": 7.78,
+          "fim": 8.02,
+          "palavra": "dia"
+        },
+        {
+          "inicio": 8.02,
+          "fim": 8.38,
+          "palavra": "20"
+        },
+        {
+          "inicio": 8.38,
+          "fim": 8.54,
+          "palavra": "e"
+        },
+        {
+          "inicio": 8.54,
+          "fim": 8.66,
+          "palavra": "o"
+        },
+        {
+          "inicio": 8.66,
+          "fim": 8.94,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 8.94,
+          "fim": 9.0,
+          "palavra": "Pé"
+        },
+        {
+          "inicio": 9.0,
+          "fim": 9.2,
+          "palavra": "está"
+        },
+        {
+          "inicio": 9.2,
+          "fim": 9.56,
+          "palavra": "chegando"
+        },
+        {
+          "inicio": 9.56,
+          "fim": 9.74,
+          "palavra": "aí,"
+        },
+        {
+          "inicio": 9.74,
+          "fim": 9.82,
+          "palavra": "né,"
+        },
+        {
+          "inicio": 9.88,
+          "fim": 9.94,
+          "palavra": "não?"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "inicio": 9.96,
+      "fim": 11.62,
+      "texto": "Isso aí, primeiro o Finca Pé em Bela Vista,",
+      "palavras": [
+        {
+          "inicio": 9.96,
+          "fim": 10.1,
+          "palavra": "Isso"
+        },
+        {
+          "inicio": 10.1,
+          "fim": 10.22,
+          "palavra": "aí,"
+        },
+        {
+          "inicio": 10.38,
+          "fim": 10.6,
+          "palavra": "primeiro"
+        },
+        {
+          "inicio": 10.6,
+          "fim": 10.62,
+          "palavra": "o"
+        },
+        {
+          "inicio": 10.62,
+          "fim": 10.96,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 10.96,
+          "fim": 11.02,
+          "palavra": "Pé"
+        },
+        {
+          "inicio": 11.02,
+          "fim": 11.1,
+          "palavra": "em"
+        },
+        {
+          "inicio": 11.1,
+          "fim": 11.42,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 11.42,
+          "fim": 11.62,
+          "palavra": "Vista,"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "inicio": 11.7,
+      "fim": 14.76,
+      "texto": "uma realização Romulo Barros e Finca Pé.",
+      "palavras": [
+        {
+          "inicio": 11.7,
+          "fim": 11.86,
+          "palavra": "uma"
+        },
+        {
+          "inicio": 11.86,
+          "fim": 12.74,
+          "palavra": "realização"
+        },
+        {
+          "inicio": 12.74,
+          "fim": 13.3,
+          "palavra": "Romulo"
+        },
+        {
+          "inicio": 13.3,
+          "fim": 13.82,
+          "palavra": "Barros"
+        },
+        {
+          "inicio": 13.82,
+          "fim": 14.16,
+          "palavra": "e"
+        },
+        {
+          "inicio": 14.16,
+          "fim": 14.62,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 14.62,
+          "fim": 14.76,
+          "palavra": "Pé."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "inicio": 14.9,
+      "fim": 17.08,
+      "texto": "É isso aí, você que fala, mas eu já vou avisar,",
+      "palavras": [
+        {
+          "inicio": 14.9,
+          "fim": 15.0,
+          "palavra": "É"
+        },
+        {
+          "inicio": 15.0,
+          "fim": 15.24,
+          "palavra": "isso"
+        },
+        {
+          "inicio": 15.24,
+          "fim": 15.4,
+          "palavra": "aí,"
+        },
+        {
+          "inicio": 15.44,
+          "fim": 15.78,
+          "palavra": "você"
+        },
+        {
+          "inicio": 15.78,
+          "fim": 16.0,
+          "palavra": "que"
+        },
+        {
+          "inicio": 16.0,
+          "fim": 16.12,
+          "palavra": "fala,"
+        },
+        {
+          "inicio": 16.14,
+          "fim": 16.34,
+          "palavra": "mas"
+        },
+        {
+          "inicio": 16.34,
+          "fim": 16.54,
+          "palavra": "eu"
+        },
+        {
+          "inicio": 16.54,
+          "fim": 16.54,
+          "palavra": "já"
+        },
+        {
+          "inicio": 16.54,
+          "fim": 16.7,
+          "palavra": "vou"
+        },
+        {
+          "inicio": 16.7,
+          "fim": 17.08,
+          "palavra": "avisar,"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "inicio": 17.12,
+      "fim": 19.96,
+      "texto": "é cinco horas de moda no Bela Vista, companheiro.",
+      "palavras": [
+        {
+          "inicio": 17.12,
+          "fim": 17.34,
+          "palavra": "é"
+        },
+        {
+          "inicio": 17.34,
+          "fim": 17.72,
+          "palavra": "cinco"
+        },
+        {
+          "inicio": 17.72,
+          "fim": 17.98,
+          "palavra": "horas"
+        },
+        {
+          "inicio": 17.98,
+          "fim": 18.28,
+          "palavra": "de"
+        },
+        {
+          "inicio": 18.28,
+          "fim": 18.5,
+          "palavra": "moda"
+        },
+        {
+          "inicio": 18.5,
+          "fim": 18.66,
+          "palavra": "no"
+        },
+        {
+          "inicio": 18.66,
+          "fim": 18.98,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 18.98,
+          "fim": 19.3,
+          "palavra": "Vista,"
+        },
+        {
+          "inicio": 19.52,
+          "fim": 19.96,
+          "palavra": "companheiro."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "inicio": 20.42,
+      "fim": 22.4,
+      "texto": "Vai ser lá um tartar sal, parque de exposições,",
+      "palavras": [
+        {
+          "inicio": 20.42,
+          "fim": 20.56,
+          "palavra": "Vai"
+        },
+        {
+          "inicio": 20.56,
+          "fim": 20.76,
+          "palavra": "ser"
+        },
+        {
+          "inicio": 20.76,
+          "fim": 20.84,
+          "palavra": "lá"
+        },
+        {
+          "inicio": 20.84,
+          "fim": 20.96,
+          "palavra": "um"
+        },
+        {
+          "inicio": 20.96,
+          "fim": 21.3,
+          "palavra": "tartar"
+        },
+        {
+          "inicio": 21.3,
+          "fim": 21.6,
+          "palavra": "sal,"
+        },
+        {
+          "inicio": 21.72,
+          "fim": 21.92,
+          "palavra": "parque"
+        },
+        {
+          "inicio": 21.92,
+          "fim": 21.92,
+          "palavra": "de"
+        },
+        {
+          "inicio": 21.92,
+          "fim": 22.4,
+          "palavra": "exposições,"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "inicio": 22.48,
+      "fim": 24.66,
+      "texto": "Finca Pé, alô, Bela Vista, estamos chegando, viu?",
+      "palavras": [
+        {
+          "inicio": 22.48,
+          "fim": 22.9,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 22.9,
+          "fim": 23.24,
+          "palavra": "Pé,"
+        },
+        {
+          "inicio": 23.34,
+          "fim": 23.5,
+          "palavra": "alô,"
+        },
+        {
+          "inicio": 23.5,
+          "fim": 23.72,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 23.72,
+          "fim": 23.82,
+          "palavra": "Vista,"
+        },
+        {
+          "inicio": 23.88,
+          "fim": 24.04,
+          "palavra": "estamos"
+        },
+        {
+          "inicio": 24.04,
+          "fim": 24.44,
+          "palavra": "chegando,"
+        },
+        {
+          "inicio": 24.46,
+          "fim": 24.66,
+          "palavra": "viu?"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "inicio": 24.84,
+      "fim": 27.12,
+      "texto": "Lembrando que vai ter muitas participações também,",
+      "palavras": [
+        {
+          "inicio": 24.84,
+          "fim": 25.24,
+          "palavra": "Lembrando"
+        },
+        {
+          "inicio": 25.24,
+          "fim": 25.34,
+          "palavra": "que"
+        },
+        {
+          "inicio": 25.34,
+          "fim": 25.5,
+          "palavra": "vai"
+        },
+        {
+          "inicio": 25.5,
+          "fim": 25.68,
+          "palavra": "ter"
+        },
+        {
+          "inicio": 25.68,
+          "fim": 26.08,
+          "palavra": "muitas"
+        },
+        {
+          "inicio": 26.08,
+          "fim": 26.8,
+          "palavra": "participações"
+        },
+        {
+          "inicio": 26.8,
+          "fim": 27.12,
+          "palavra": "também,"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "inicio": 27.12,
+      "fim": 28.94,
+      "texto": "agorizada de Bela Vista e toda a região,",
+      "palavras": [
+        {
+          "inicio": 27.12,
+          "fim": 27.58,
+          "palavra": "agorizada"
+        },
+        {
+          "inicio": 27.58,
+          "fim": 27.74,
+          "palavra": "de"
+        },
+        {
+          "inicio": 27.74,
+          "fim": 27.98,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 27.98,
+          "fim": 28.24,
+          "palavra": "Vista"
+        },
+        {
+          "inicio": 28.24,
+          "fim": 28.42,
+          "palavra": "e"
+        },
+        {
+          "inicio": 28.42,
+          "fim": 28.56,
+          "palavra": "toda"
+        },
+        {
+          "inicio": 28.56,
+          "fim": 28.74,
+          "palavra": "a"
+        },
+        {
+          "inicio": 28.74,
+          "fim": 28.94,
+          "palavra": "região,"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "inicio": 28.94,
+      "fim": 31.78,
+      "texto": "Todo mundo convidado, dia 20, o fim capeta chega no sábado!",
+      "palavras": [
+        {
+          "inicio": 28.94,
+          "fim": 29.22,
+          "palavra": "Todo"
+        },
+        {
+          "inicio": 29.22,
+          "fim": 29.4,
+          "palavra": "mundo"
+        },
+        {
+          "inicio": 29.4,
+          "fim": 29.88,
+          "palavra": "convidado,"
+        },
+        {
+          "inicio": 29.98,
+          "fim": 30.06,
+          "palavra": "dia"
+        },
+        {
+          "inicio": 30.06,
+          "fim": 30.28,
+          "palavra": "20,"
+        },
+        {
+          "inicio": 30.38,
+          "fim": 30.44,
+          "palavra": "o"
+        },
+        {
+          "inicio": 30.44,
+          "fim": 30.54,
+          "palavra": "fim"
+        },
+        {
+          "inicio": 30.54,
+          "fim": 30.9,
+          "palavra": "capeta"
+        },
+        {
+          "inicio": 30.9,
+          "fim": 31.12,
+          "palavra": "chega"
+        },
+        {
+          "inicio": 31.12,
+          "fim": 31.44,
+          "palavra": "no"
+        },
+        {
+          "inicio": 31.44,
+          "fim": 31.78,
+          "palavra": "sábado!"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "inicio": 31.96,
+      "fim": 32.44,
+      "texto": "Vamos embora!",
+      "palavras": [
+        {
+          "inicio": 31.96,
+          "fim": 32.18,
+          "palavra": "Vamos"
+        },
+        {
+          "inicio": 32.18,
+          "fim": 32.44,
+          "palavra": "embora!"
+        }
+      ]
+    }
+  ]
+}
