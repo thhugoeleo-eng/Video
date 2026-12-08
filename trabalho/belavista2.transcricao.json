@@ -1,0 +1,540 @@
+{
+  "arquivo": "bruto/belavista/chamada2.mov",
+  "idioma": "pt",
+  "duracao": 28.631,
+  "modelo": "medium",
+  "frases": [
+    {
+      "id": 1,
+      "inicio": 1.98,
+      "fim": 7.04,
+      "texto": "Alô, moçada de Bela Vista em região, estamos chegando, o Finca Pé dia 20, FIAPERA, o que",
+      "palavras": [
+        {
+          "inicio": 1.98,
+          "fim": 2.38,
+          "palavra": "Alô,"
+        },
+        {
+          "inicio": 2.38,
+          "fim": 2.78,
+          "palavra": "moçada"
+        },
+        {
+          "inicio": 2.78,
+          "fim": 2.98,
+          "palavra": "de"
+        },
+        {
+          "inicio": 2.98,
+          "fim": 3.18,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 3.18,
+          "fim": 3.38,
+          "palavra": "Vista"
+        },
+        {
+          "inicio": 3.38,
+          "fim": 3.52,
+          "palavra": "em"
+        },
+        {
+          "inicio": 3.52,
+          "fim": 3.78,
+          "palavra": "região,"
+        },
+        {
+          "inicio": 3.9,
+          "fim": 4.02,
+          "palavra": "estamos"
+        },
+        {
+          "inicio": 4.02,
+          "fim": 4.6,
+          "palavra": "chegando,"
+        },
+        {
+          "inicio": 4.7,
+          "fim": 4.78,
+          "palavra": "o"
+        },
+        {
+          "inicio": 4.78,
+          "fim": 5.02,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 5.02,
+          "fim": 5.12,
+          "palavra": "Pé"
+        },
+        {
+          "inicio": 5.12,
+          "fim": 5.34,
+          "palavra": "dia"
+        },
+        {
+          "inicio": 5.34,
+          "fim": 5.9,
+          "palavra": "20,"
+        },
+        {
+          "inicio": 6.38,
+          "fim": 6.82,
+          "palavra": "FIAPERA,"
+        },
+        {
+          "inicio": 6.84,
+          "fim": 6.92,
+          "palavra": "o"
+        },
+        {
+          "inicio": 6.92,
+          "fim": 7.04,
+          "palavra": "que"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "inicio": 7.04,
+      "fim": 9.16,
+      "texto": "que não pode faltar no Finca Pé, lá em Bela Vista?",
+      "palavras": [
+        {
+          "inicio": 7.04,
+          "fim": 7.14,
+          "palavra": "que"
+        },
+        {
+          "inicio": 7.14,
+          "fim": 7.32,
+          "palavra": "não"
+        },
+        {
+          "inicio": 7.32,
+          "fim": 7.54,
+          "palavra": "pode"
+        },
+        {
+          "inicio": 7.54,
+          "fim": 7.88,
+          "palavra": "faltar"
+        },
+        {
+          "inicio": 7.88,
+          "fim": 8.0,
+          "palavra": "no"
+        },
+        {
+          "inicio": 8.0,
+          "fim": 8.26,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 8.26,
+          "fim": 8.4,
+          "palavra": "Pé,"
+        },
+        {
+          "inicio": 8.44,
+          "fim": 8.54,
+          "palavra": "lá"
+        },
+        {
+          "inicio": 8.54,
+          "fim": 8.66,
+          "palavra": "em"
+        },
+        {
+          "inicio": 8.66,
+          "fim": 8.86,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 8.86,
+          "fim": 9.16,
+          "palavra": "Vista?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "inicio": 9.36,
+      "fim": 11.96,
+      "texto": "Finca Pé não pode faltar, a moeda é bonita e a cerveja é gelada.",
+      "palavras": [
+        {
+          "inicio": 9.36,
+          "fim": 9.66,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 9.66,
+          "fim": 9.76,
+          "palavra": "Pé"
+        },
+        {
+          "inicio": 9.76,
+          "fim": 9.9,
+          "palavra": "não"
+        },
+        {
+          "inicio": 9.9,
+          "fim": 10.08,
+          "palavra": "pode"
+        },
+        {
+          "inicio": 10.08,
+          "fim": 10.46,
+          "palavra": "faltar,"
+        },
+        {
+          "inicio": 10.46,
+          "fim": 10.6,
+          "palavra": "a"
+        },
+        {
+          "inicio": 10.6,
+          "fim": 10.68,
+          "palavra": "moeda"
+        },
+        {
+          "inicio": 10.68,
+          "fim": 10.82,
+          "palavra": "é"
+        },
+        {
+          "inicio": 10.82,
+          "fim": 11.02,
+          "palavra": "bonita"
+        },
+        {
+          "inicio": 11.02,
+          "fim": 11.1,
+          "palavra": "e"
+        },
+        {
+          "inicio": 11.1,
+          "fim": 11.24,
+          "palavra": "a"
+        },
+        {
+          "inicio": 11.24,
+          "fim": 11.34,
+          "palavra": "cerveja"
+        },
+        {
+          "inicio": 11.34,
+          "fim": 11.36,
+          "palavra": "é"
+        },
+        {
+          "inicio": 11.36,
+          "fim": 11.96,
+          "palavra": "gelada."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "inicio": 12.32,
+      "fim": 17.24,
+      "texto": "Nem que não pode faltar, nunca falta, rapaz, a cerveja é gelada, a moeda é bonita e muita",
+      "palavras": [
+        {
+          "inicio": 12.32,
+          "fim": 12.52,
+          "palavra": "Nem"
+        },
+        {
+          "inicio": 12.52,
+          "fim": 12.72,
+          "palavra": "que"
+        },
+        {
+          "inicio": 12.72,
+          "fim": 12.96,
+          "palavra": "não"
+        },
+        {
+          "inicio": 12.96,
+          "fim": 13.24,
+          "palavra": "pode"
+        },
+        {
+          "inicio": 13.24,
+          "fim": 13.68,
+          "palavra": "faltar,"
+        },
+        {
+          "inicio": 13.68,
+          "fim": 14.02,
+          "palavra": "nunca"
+        },
+        {
+          "inicio": 14.02,
+          "fim": 14.52,
+          "palavra": "falta,"
+        },
+        {
+          "inicio": 14.74,
+          "fim": 14.94,
+          "palavra": "rapaz,"
+        },
+        {
+          "inicio": 15.08,
+          "fim": 15.12,
+          "palavra": "a"
+        },
+        {
+          "inicio": 15.12,
+          "fim": 15.6,
+          "palavra": "cerveja"
+        },
+        {
+          "inicio": 15.6,
+          "fim": 15.76,
+          "palavra": "é"
+        },
+        {
+          "inicio": 15.76,
+          "fim": 16.04,
+          "palavra": "gelada,"
+        },
+        {
+          "inicio": 16.12,
+          "fim": 16.26,
+          "palavra": "a"
+        },
+        {
+          "inicio": 16.26,
+          "fim": 16.32,
+          "palavra": "moeda"
+        },
+        {
+          "inicio": 16.32,
+          "fim": 16.46,
+          "palavra": "é"
+        },
+        {
+          "inicio": 16.46,
+          "fim": 16.7,
+          "palavra": "bonita"
+        },
+        {
+          "inicio": 16.7,
+          "fim": 16.88,
+          "palavra": "e"
+        },
+        {
+          "inicio": 16.88,
+          "fim": 17.24,
+          "palavra": "muita"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "inicio": 17.24,
+      "fim": 18.08,
+      "texto": "moda, rapaz.",
+      "palavras": [
+        {
+          "inicio": 17.24,
+          "fim": 17.64,
+          "palavra": "moda,"
+        },
+        {
+          "inicio": 17.64,
+          "fim": 18.08,
+          "palavra": "rapaz."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "inicio": 18.14,
+      "fim": 19.52,
+      "texto": "É 5 horas de moda, não é, FIAPERA?",
+      "palavras": [
+        {
+          "inicio": 18.14,
+          "fim": 18.3,
+          "palavra": "É"
+        },
+        {
+          "inicio": 18.3,
+          "fim": 18.54,
+          "palavra": "5"
+        },
+        {
+          "inicio": 18.54,
+          "fim": 18.74,
+          "palavra": "horas"
+        },
+        {
+          "inicio": 18.74,
+          "fim": 18.9,
+          "palavra": "de"
+        },
+        {
+          "inicio": 18.9,
+          "fim": 19.04,
+          "palavra": "moda,"
+        },
+        {
+          "inicio": 19.14,
+          "fim": 19.2,
+          "palavra": "não"
+        },
+        {
+          "inicio": 19.2,
+          "fim": 19.3,
+          "palavra": "é,"
+        },
+        {
+          "inicio": 19.32,
+          "fim": 19.52,
+          "palavra": "FIAPERA?"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "inicio": 19.58,
+      "fim": 21.68,
+      "texto": "É 5 horas de moda, sem frochar.",
+      "palavras": [
+        {
+          "inicio": 19.58,
+          "fim": 19.92,
+          "palavra": "É"
+        },
+        {
+          "inicio": 19.92,
+          "fim": 20.24,
+          "palavra": "5"
+        },
+        {
+          "inicio": 20.24,
+          "fim": 20.46,
+          "palavra": "horas"
+        },
+        {
+          "inicio": 20.46,
+          "fim": 20.7,
+          "palavra": "de"
+        },
+        {
+          "inicio": 20.7,
+          "fim": 20.96,
+          "palavra": "moda,"
+        },
+        {
+          "inicio": 21.04,
+          "fim": 21.22,
+          "palavra": "sem"
+        },
+        {
+          "inicio": 21.22,
+          "fim": 21.68,
+          "palavra": "frochar."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "inicio": 21.92,
+      "fim": 26.98,
+      "texto": "Sem frochar, estamos chegando, Bela Vista dia 20, Finca Pé, mais Rômulo Barros.",
+      "palavras": [
+        {
+          "inicio": 21.92,
+          "fim": 22.2,
+          "palavra": "Sem"
+        },
+        {
+          "inicio": 22.2,
+          "fim": 22.86,
+          "palavra": "frochar,"
+        },
+        {
+          "inicio": 22.98,
+          "fim": 23.14,
+          "palavra": "estamos"
+        },
+        {
+          "inicio": 23.14,
+          "fim": 23.48,
+          "palavra": "chegando,"
+        },
+        {
+          "inicio": 23.54,
+          "fim": 23.78,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 23.78,
+          "fim": 24.06,
+          "palavra": "Vista"
+        },
+        {
+          "inicio": 24.06,
+          "fim": 24.26,
+          "palavra": "dia"
+        },
+        {
+          "inicio": 24.26,
+          "fim": 24.74,
+          "palavra": "20,"
+        },
+        {
+          "inicio": 25.24,
+          "fim": 25.64,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 25.64,
+          "fim": 25.76,
+          "palavra": "Pé,"
+        },
+        {
+          "inicio": 25.86,
+          "fim": 26.04,
+          "palavra": "mais"
+        },
+        {
+          "inicio": 26.04,
+          "fim": 26.46,
+          "palavra": "Rômulo"
+        },
+        {
+          "inicio": 26.46,
+          "fim": 26.98,
+          "palavra": "Barros."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "inicio": 27.16,
+      "fim": 27.68,
+      "texto": "Tamo junto!",
+      "palavras": [
+        {
+          "inicio": 27.16,
+          "fim": 27.4,
+          "palavra": "Tamo"
+        },
+        {
+          "inicio": 27.4,
+          "fim": 27.68,
+          "palavra": "junto!"
+        }
+      ]
+    }
+  ]
+}
