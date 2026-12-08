@@ -6,14 +6,18 @@
       text-shadow: 0 6px 0 #2a1004, 0 0 14px rgba(0,0,0,.85), 0 0 34px rgba(0,0,0,.6); }
     .caixa span { display: inline-block; }
     .caixa span.ativa { color: #ffc24a; transform: scale(1.08); text-shadow: 0 6px 0 #4a1c03, 0 0 22px rgba(255,138,18,.85), 0 0 40px rgba(255,138,18,.5); }
-    #faixa { position: absolute; left: 30px; top: 110px; width: 1020px; height: 400px; border-radius: 26px; overflow: hidden;
+    #faixa { position: absolute; left: 60px; top: 330px; width: 960px; height: 350px; border-radius: 26px; overflow: hidden;
       background: linear-gradient(180deg, rgba(58,24,6,.95), rgba(24,10,3,.97)); box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 0 0 3px rgba(233,207,143,.9); }
     #faixa .brilho { position: absolute; top: 0; left: -300px; width: 260px; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,240,200,.35), transparent); }
     #faixa .logo { position: absolute; left: 34px; top: 92px; width: 300px; height: 124px;
       -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
       background: linear-gradient(180deg, #fff6dc, #f1c470 45%, #b88a3a); }
+    #faixa .logo, #faixa .div { display: none; }
+    #logoTopo { position: absolute; left: 270px; top: 120px; width: 540px; height: 200px;
+      -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
+      background: linear-gradient(180deg, #fff6dc, #ffc24a 45%, #b8862f); filter: drop-shadow(0 5px 0 #2a1004) drop-shadow(0 0 18px rgba(0,0,0,.6)); }
     #faixa .div { position: absolute; left: 362px; top: 40px; width: 3px; height: 250px; background: linear-gradient(transparent, #f1c470, transparent); }
-    #faixa .info { position: absolute; left: 395px; top: 34px; width: 610px; }
+    #faixa .info { position: absolute; left: 0; top: 30px; width: 960px; text-align: center; }
     #faixa .nome { font-size: 96px; line-height: .95; color: #ffc24a; letter-spacing: 2px; text-shadow: 0 4px 0 #2a1004; }
     #faixa .end { font-family: "Oswald"; font-weight: 600; font-size: 31px; color: #fff8ee; letter-spacing: 1.5px; margin-top: 8px; line-height: 1.25; }
     #faixa .data { display: inline-block; margin-top: 14px; padding: 6px 18px 4px; border-radius: 10px; background: #f1c470; color: #3a1503; font-size: 48px; letter-spacing: 2px; }
@@ -75,6 +79,7 @@
     <div id="g43" class="clip grupo" data-start="28.19" data-duration="0.62" data-track-index="2"><div class="caixa" id="cx43"><span id="w43_0">O</span> <span id="w43_1">FINCAPÉ</span> <span id="w43_2">TÁ</span></div></div>
     <div id="g44" class="clip grupo" data-start="28.81" data-duration="0.96" data-track-index="2"><div class="caixa" id="cx44"><span id="w44_0">CHEGANDO</span></div></div>
     <div id="g45" class="clip grupo" data-start="29.77" data-duration="0.66" data-track-index="2"><div class="caixa" id="cx45"><span id="w45_0">VAMOS</span> <span id="w45_1">EMBORA</span></div></div>
+    <div id="logoTopo"></div>
     <div id="faixa">
       <div class="logo"></div><div class="div"></div>
       <div class="info">
@@ -92,6 +97,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       gsap.set(["#flash", "#fim"], { opacity: 0 });
+      tl.fromTo("#logoTopo", { scale: 0.6, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.1);
       tl.fromTo("#faixa", { y: -420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.15);
       tl.fromTo("#brilho", { x: 0 }, { x: 1500, duration: 0.9, ease: "power2.inOut" }, 0.5);
       tl.fromTo("#end", { scale: 1 }, { scale: 1.06, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, 18.77);
