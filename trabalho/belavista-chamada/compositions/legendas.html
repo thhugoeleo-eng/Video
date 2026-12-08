@@ -13,7 +13,11 @@
       -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
       background: linear-gradient(180deg, #fff6dc, #f1c470 45%, #b88a3a); }
     #faixa .logo, #faixa .div { display: none; }
-    #logoTopo { position: absolute; left: 270px; top: 120px; width: 540px; height: 200px;
+    #realiz { position: absolute; left: 0; top: 165px; width: 1080px; text-align: center; }
+    #realiz span { display: inline-block; padding: 8px 26px 6px; border-radius: 40px; background: rgba(20,8,2,.62); font-family: "Oswald"; font-weight: 600; font-size: 34px;
+      letter-spacing: 4px; color: #fff8ee; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+    #realiz b { color: #ffc24a; font-weight: 700; }
+    #logoTopo { position: absolute; left: 110px; top: 250px; width: 860px; height: 340px;
       -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
       background: linear-gradient(180deg, #fff6dc, #ffc24a 45%, #b8862f); filter: drop-shadow(0 5px 0 #2a1004) drop-shadow(0 0 18px rgba(0,0,0,.6)); }
     #faixa .div { position: absolute; left: 362px; top: 40px; width: 3px; height: 250px; background: linear-gradient(transparent, #f1c470, transparent); }
@@ -26,7 +30,7 @@
     #faixa .artistas i { font-style: normal; font-size: 24px; color: #f1c470; padding-bottom: 10px; }
     #faixa .artistas b { color: #ffc24a; font-weight: 400; }
     #faixa svg { width: 20px; height: 26px; vertical-align: -3px; margin-right: 8px; }
-    #fim { position: absolute; left: 0; top: 380px; width: 1080px; text-align: center; }
+    #fim { position: absolute; left: 0; top: 640px; width: 1080px; text-align: center; }
     #fim .t { font-size: 170px; line-height: .9; color: #ffc24a; letter-spacing: 4px; text-shadow: 0 10px 0 #4a1c03, 0 0 40px rgba(255,138,18,.8), 0 0 90px rgba(255,138,18,.5); }
     #flash { position: absolute; inset: 0; background: #fff4e8; mix-blend-mode: screen; }
     #vinho { position: absolute; inset: 0; mix-blend-mode: multiply; background: radial-gradient(75% 60% at 50% 45%, rgba(255,255,255,1) 55%, rgba(150,70,20,1) 100%); opacity: .5; }
@@ -79,6 +83,7 @@
     <div id="g43" class="clip grupo" data-start="28.19" data-duration="0.62" data-track-index="2"><div class="caixa" id="cx43"><span id="w43_0">O</span> <span id="w43_1">FINCAPÉ</span> <span id="w43_2">TÁ</span></div></div>
     <div id="g44" class="clip grupo" data-start="28.81" data-duration="0.96" data-track-index="2"><div class="caixa" id="cx44"><span id="w44_0">CHEGANDO</span></div></div>
     <div id="g45" class="clip grupo" data-start="29.77" data-duration="0.66" data-track-index="2"><div class="caixa" id="cx45"><span id="w45_0">VAMOS</span> <span id="w45_1">EMBORA</span></div></div>
+    <div id="realiz"><span>REALIZAÇÃO: <b>RÔMULO BARROS</b> + <b>FINCAPÉ</b></span></div>
     <div id="logoTopo"></div>
     <div id="faixa">
       <div class="logo"></div><div class="div"></div>
@@ -97,6 +102,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       gsap.set(["#flash", "#fim"], { opacity: 0 });
+      tl.fromTo("#realiz", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3);
       tl.fromTo("#logoTopo", { scale: 0.6, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.1);
       tl.fromTo("#faixa", { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0.15);
       tl.fromTo("#brilho", { x: 0 }, { x: 1500, duration: 0.9, ease: "power2.inOut" }, 0.5);
