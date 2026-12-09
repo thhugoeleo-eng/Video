@@ -1,0 +1,355 @@
+{
+ "duracao": 38.8,
+ "palavras": [
+  {
+   "palavra": "Moçada",
+   "inicio": 0.16,
+   "fim": 0.68
+  },
+  {
+   "palavra": "de",
+   "inicio": 0.68,
+   "fim": 0.9
+  },
+  {
+   "palavra": "Bela",
+   "inicio": 0.9,
+   "fim": 1.16
+  },
+  {
+   "palavra": "Vista",
+   "inicio": 1.16,
+   "fim": 1.44
+  },
+  {
+   "palavra": "e",
+   "inicio": 1.44,
+   "fim": 1.6
+  },
+  {
+   "palavra": "toda",
+   "inicio": 1.6,
+   "fim": 1.74
+  },
+  {
+   "palavra": "a",
+   "inicio": 1.74,
+   "fim": 1.82
+  },
+  {
+   "palavra": "região,",
+   "inicio": 1.82,
+   "fim": 2.24
+  },
+  {
+   "palavra": "estamos",
+   "inicio": 2.26,
+   "fim": 2.74
+  },
+  {
+   "palavra": "chegando",
+   "inicio": 2.74,
+   "fim": 3.22
+  },
+  {
+   "palavra": "no",
+   "inicio": 3.22,
+   "fim": 3.32
+  },
+  {
+   "palavra": "FINCAPÉ,",
+   "inicio": 3.32,
+   "fim": 3.8
+  },
+  {
+   "palavra": "dia",
+   "inicio": 3.82,
+   "fim": 4.0
+  },
+  {
+   "palavra": "20",
+   "inicio": 4.0,
+   "fim": 4.34
+  },
+  {
+   "palavra": "aí,",
+   "inicio": 4.34,
+   "fim": 4.86
+  },
+  {
+   "palavra": "Fiapera.",
+   "inicio": 4.86,
+   "fim": 5.46
+  },
+  {
+   "palavra": "Thiago",
+   "inicio": 5.74,
+   "fim": 5.88
+  },
+  {
+   "palavra": "e",
+   "inicio": 5.88,
+   "fim": 5.98
+  },
+  {
+   "palavra": "Vinicius,",
+   "inicio": 5.98,
+   "fim": 6.22
+  },
+  {
+   "palavra": "o",
+   "inicio": 6.28,
+   "fim": 6.34
+  },
+  {
+   "palavra": "que",
+   "inicio": 6.34,
+   "fim": 6.44
+  },
+  {
+   "palavra": "não",
+   "inicio": 6.44,
+   "fim": 6.58
+  },
+  {
+   "palavra": "pode",
+   "inicio": 6.58,
+   "fim": 6.72
+  },
+  {
+   "palavra": "faltar",
+   "inicio": 6.72,
+   "fim": 7.02
+  },
+  {
+   "palavra": "no",
+   "inicio": 7.02,
+   "fim": 7.16
+  },
+  {
+   "palavra": "FINCAPÉ?",
+   "inicio": 7.16,
+   "fim": 7.78
+  },
+  {
+   "palavra": "Não",
+   "inicio": 7.96,
+   "fim": 8.14
+  },
+  {
+   "palavra": "pode",
+   "inicio": 8.14,
+   "fim": 8.32
+  },
+  {
+   "palavra": "faltar",
+   "inicio": 8.32,
+   "fim": 8.68
+  },
+  {
+   "palavra": "um",
+   "inicio": 8.68,
+   "fim": 8.9
+  },
+  {
+   "palavra": "Miros",
+   "inicio": 8.9,
+   "fim": 9.24
+  },
+  {
+   "palavra": "Maco,",
+   "inicio": 9.24,
+   "fim": 9.76
+  },
+  {
+   "palavra": "companheiro,",
+   "inicio": 9.9,
+   "fim": 10.06
+  },
+  {
+   "palavra": "essa",
+   "inicio": 10.1,
+   "fim": 10.42
+  },
+  {
+   "palavra": "aqui",
+   "inicio": 10.42,
+   "fim": 10.68
+  },
+  {
+   "palavra": "ó.",
+   "inicio": 10.68,
+   "fim": 11.06
+  },
+  {
+   "palavra": "Chama",
+   "inicio": 11.08,
+   "fim": 11.38
+  },
+  {
+   "palavra": "na",
+   "inicio": 11.38,
+   "fim": 11.56
+  },
+  {
+   "palavra": "moda.",
+   "inicio": 11.56,
+   "fim": 12.16
+  },
+  {
+   "palavra": "Na",
+   "inicio": 15.06,
+   "fim": 15.58
+  },
+  {
+   "palavra": "madrugada,",
+   "inicio": 15.58,
+   "fim": 16.1
+  },
+  {
+   "palavra": "um",
+   "inicio": 16.54,
+   "fim": 16.68
+  },
+  {
+   "palavra": "jantar",
+   "inicio": 16.68,
+   "fim": 17.16
+  },
+  {
+   "palavra": "a",
+   "inicio": 17.16,
+   "fim": 17.34
+  },
+  {
+   "palavra": "luz",
+   "inicio": 17.34,
+   "fim": 17.5
+  },
+  {
+   "palavra": "de",
+   "inicio": 17.5,
+   "fim": 17.78
+  },
+  {
+   "palavra": "velas",
+   "inicio": 17.78,
+   "fim": 18.12
+  },
+  {
+   "palavra": "depois",
+   "inicio": 18.12,
+   "fim": 18.64
+  },
+  {
+   "palavra": "do",
+   "inicio": 18.64,
+   "fim": 18.84
+  },
+  {
+   "palavra": "amor,",
+   "inicio": 18.84,
+   "fim": 19.82
+  },
+  {
+   "palavra": "fala",
+   "inicio": 20.44,
+   "fim": 21.06
+  },
+  {
+   "palavra": "por",
+   "inicio": 21.06,
+   "fim": 21.62
+  },
+  {
+   "palavra": "nós.",
+   "inicio": 21.62,
+   "fim": 22.86
+  },
+  {
+   "palavra": "Iêêê!",
+   "inicio": 25.32,
+   "fim": 25.86
+  },
+  {
+   "palavra": "Chove",
+   "inicio": 26.58,
+   "fim": 27.66
+  },
+  {
+   "palavra": "lá",
+   "inicio": 27.66,
+   "fim": 28.2
+  },
+  {
+   "palavra": "fora",
+   "inicio": 28.2,
+   "fim": 29.3
+  },
+  {
+   "palavra": "Aqui",
+   "inicio": 29.3,
+   "fim": 29.84
+  },
+  {
+   "palavra": "dentro",
+   "inicio": 29.84,
+   "fim": 30.24
+  },
+  {
+   "palavra": "o",
+   "inicio": 30.24,
+   "fim": 30.36
+  },
+  {
+   "palavra": "sol",
+   "inicio": 30.36,
+   "fim": 30.48
+  },
+  {
+   "palavra": "brilha",
+   "inicio": 30.48,
+   "fim": 31.02
+  },
+  {
+   "palavra": "demais",
+   "inicio": 31.02,
+   "fim": 33.98
+  },
+  {
+   "palavra": "É",
+   "inicio": 33.98,
+   "fim": 34.8
+  },
+  {
+   "palavra": "dia",
+   "inicio": 34.8,
+   "fim": 35.0
+  },
+  {
+   "palavra": "20,",
+   "inicio": 35.0,
+   "fim": 35.24
+  },
+  {
+   "palavra": "estamos",
+   "inicio": 35.34,
+   "fim": 35.48
+  },
+  {
+   "palavra": "chegando",
+   "inicio": 35.48,
+   "fim": 36.22
+  },
+  {
+   "palavra": "Bela",
+   "inicio": 36.22,
+   "fim": 36.96
+  },
+  {
+   "palavra": "Vista!",
+   "inicio": 36.96,
+   "fim": 38.4
+  }
+ ]
+}
