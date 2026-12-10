@@ -101,8 +101,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.set(["#f-shade", "#f-date", "#f-arts", "#f-tit", "#f-inf", "#f-ad"], { opacity: 0 }, 0);
-      tl.set(["#h-th", "#h-vi", "#h-ant", "#h-lin", "#fc-j", "#fc-v"], { opacity: 0 }, 0);
-      tl.fromTo("#f-flash", { opacity: 0.95 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
+            tl.fromTo("#f-flash", { opacity: 0.95 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
       tl.fromTo("#f-glitch", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0.05);
       tl.to("#f-shade", { opacity: 1, duration: 0.3 }, 0);
       tl.fromTo("#f-date", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.1);
@@ -110,12 +109,10 @@
       tl.fromTo(["#fl-logo", "#fl-l1", "#fl-lu"], { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.1 }, 0.1);
       tl.fromTo("#f-tit", { opacity: 0 }, { opacity: 1, duration: 0.6, immediateRender: false }, 0.2);
       tl.fromTo(["#f-inf", "#f-ad"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.3);
-      tl.fromTo("#h-jm", { y: 700 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.7);
-      tl.to(["#fc-j", "#fc-v"], { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 1.8);
-      tl.to(["#fs-j", "#fs-v"], { opacity: 0, duration: 0.6 }, 2.5);
-      tl.to("#f-dark", { opacity: 1, duration: 0.8, ease: "power2.out" }, 2.9);
-      tl.fromTo(["#h-th", "#h-vi"], { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12, immediateRender: false }, 3.1);
-      tl.fromTo(["#h-ant", "#h-lin"], { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12, immediateRender: false }, 3.6);
+      tl.set(["#fs-j", "#fs-v"], { opacity: 0 }, 0);
+      tl.to("#f-dark", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.2);
+      tl.set(["#h-jm", "#h-th", "#h-vi", "#h-ant", "#h-lin"], { opacity: 1 }, 0);
+      tl.fromTo(["#fc-j", "#fc-v", "#fa-th", "#fa-vi", "#fa-ant", "#fa-lin"], { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.3 }, 0.5);
       window.__timelines["fim"] = tl;
     })();
   </script>
