@@ -14,31 +14,31 @@
       #bg-bokeh { left: 0; top: 0; }
       #bg-tree { left: -110px; top: 260px; width: 1300px; opacity: .32; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
       .vl { top: 250px; width: 3px; height: 1200px; background: linear-gradient(#b77ad600, #b77ad6 15%, #b77ad6 85%, #b77ad600); opacity: .7; }
-      #hdr { z-index: 5; left: 0; top: 95px; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 18px; filter: drop-shadow(0 4px 16px #12061d); }
+      #hdr { z-index: 5; left: 0; top: 1270px; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 0; filter: drop-shadow(0 4px 16px #12061d); }
       #hdr .pill { background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; letter-spacing: 8px; padding: 6px 26px 6px 34px; border-radius: 50px; }
-      #hdr img { width: 720px; }
+      #hdr img { width: 840px; margin-top: 128px; }
       #card { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
       #mus { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      #card-shade { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(rgba(18,6,29,.85), rgba(18,6,29,.35) 22%, transparent 35%, transparent 58%, rgba(18,6,29,.75) 72%, rgba(18,6,29,.95) 88%); }
+      #card-shade { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(rgba(18,6,29,.85), rgba(18,6,29,.3) 18%, transparent 28%, transparent 55%, rgba(18,6,29,.75) 68%, rgba(18,6,29,.96) 85%); }
       #flash { left: 0; top: 0; width: 1080px; height: 1920px; background: #f3e6ff; opacity: 0; }
       #glitch { left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(0deg, rgba(185,120,255,0) 0 6px, rgba(185,120,255,.25) 6px 8px); opacity: 0; }
-      .tt { left: 0; top: 1385px; width: 1080px; text-align: center; opacity: 0; }
+      .tt { z-index: 6; left: 0; top: 1338px; width: 1080px; text-align: center; opacity: 0; }
       .tt .n { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 6px; color: #e8384a; margin-bottom: 4px; }
       .tt .t { display: block; font-weight: 700; font-size: 76px; line-height: 1; letter-spacing: 2px; text-shadow: 0 6px 0 #4a1f6b, 0 0 30px rgba(123,47,224,.7); }
       .tt .t span { color: #d9a8ff; }
-      #barra { left: 0; top: 1560px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 30px; filter: drop-shadow(0 3px 12px #12061d); }
-      #barra .lg { height: 150px; }
+      #barra { z-index: 5; left: 0; top: 80px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 30px; filter: drop-shadow(0 3px 12px #12061d); }
+      #barra .lg { height: 190px; }
       #barra .dt { text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; line-height: 1.05; }
       #barra .dt .s { font-size: 26px; letter-spacing: 8px; padding-left: 8px; color: #e8384a; }
       #barra .dt .d { font-size: 42px; }
       #barra .dt .m { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 60px; color: #d9a8ff; line-height: .95; }
       #barra .ad { height: 100px; }
-      #inf { left: 0; top: 1780px; width: 1080px; text-align: center; text-shadow: 0 2px 12px #12061d; }
+      #inf { z-index: 5; left: 0; top: 1800px; width: 1080px; text-align: center; text-shadow: 0 2px 12px #12061d; }
       #inf .tel { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #ece0f6; }
       #inf .tel b { color: #fff; font-weight: 800; }
       #inf .cg { margin-top: 8px; font-weight: 500; font-size: 22px; letter-spacing: 7px; padding-left: 7px; color: #e9ddf5; }
-      #flyer { left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
-      #bigflash { left: 0; top: 0; width: 1080px; height: 1920px; background: #f3e6ff; opacity: 0; }
+      #flyer { z-index: 20; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+      #bigflash { z-index: 21; left: 0; top: 0; width: 1080px; height: 1920px; background: #f3e6ff; opacity: 0; }
     </style>
   </head>
   <body>
@@ -75,7 +75,7 @@
       const NM = ["STATUS QUE EU NÃO QUERIA", "REGIME FECHADO", "RESPEITA NOSSO FIM", "PÁ PUM", "INTENÇÃO", "NEM DE GRAÇA", "SUPERAÇÃO DIGITAL", "ALGUNS DEFEITOS"];
       const box = document.getElementById("titles");
       NM.forEach((n, i) => { const d = document.createElement("div"); d.className = "a tt"; d.id = "tt" + i;
-        d.innerHTML = '<div class="n">COMPOSIÇÃO ' + String(i + 1).padStart(2, "0") + ' / 08</div><span class="t"><span>♪</span> ' + n + '</span>'; box.appendChild(d); });
+        d.innerHTML = '<span class="t">' + n + '</span>'; box.appendChild(d); });
       const c = document.getElementById("bg-bokeh").getContext("2d");
       let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
       const cols = ["120,60,150", "90,50,140", "140,80,170", "100,40,120"];
