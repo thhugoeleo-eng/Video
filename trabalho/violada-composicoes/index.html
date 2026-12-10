@@ -27,13 +27,13 @@
       @font-face { font-family: "Rye"; src: url("assets/fonts/rye.woff2") format("woff2"); }
       .tt .t { display: block; font-family: "Rye", serif; font-weight: 400; font-size: 58px; line-height: 1.1; letter-spacing: 1px; color: #e6c8ff; text-shadow: 0 4px 0 #4a1f6b, 0 0 26px rgba(123,47,224,.8); }
       .tt .t span { color: #d9a8ff; }
-      #barra { z-index: 5; left: 0; top: 80px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 30px; filter: drop-shadow(0 3px 12px #12061d); }
-      #barra .lg { height: 190px; }
-      #barra .dt { text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; line-height: 1.05; }
-      #barra .dt .s { font-size: 26px; letter-spacing: 8px; padding-left: 8px; color: #e8384a; }
-      #barra .dt .d { font-size: 42px; }
-      #barra .dt .m { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 60px; color: #d9a8ff; line-height: .95; }
-      #barra .ad { height: 100px; }
+      #barra { z-index: 5; left: 0; top: 60px; width: 1080px; height: 260px; filter: drop-shadow(0 3px 12px #12061d); }
+      #barra .lg { position: absolute; left: 50%; top: 0; height: 260px; transform: translateX(-50%); }
+      #barra .dt { position: absolute; left: 70px; top: 40px; width: 170px; height: 170px; text-align: center; font-weight: 700; line-height: .9; }
+      #barra .dt em { display: block; font-style: normal; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 3px; color: #e8384a; margin-bottom: 4px; }
+      #barra .dt b { display: block; font-size: 88px; color: #fff; }
+      #barra .dt span { display: block; font-size: 58px; color: #d9a8ff; }
+      #barra .ad { position: absolute; right: 70px; top: 40px; height: 170px; }
       #inf { z-index: 5; left: 0; top: 1800px; width: 1080px; text-align: center; text-shadow: 0 2px 12px #12061d; }
       #inf .tel { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; color: #ece0f6; }
       #inf .tel b { color: #fff; font-weight: 800; }
@@ -55,7 +55,7 @@
         <div id="flash" class="a" data-layout-ignore></div>
       </div>
       <div id="titles"></div>
-      <div id="barra" class="a"><img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" /><div class="dt"><div class="s">SÁBADO</div><div class="d">26 DE</div><div class="m">DEZEMBRO</div></div><img class="ad" src="assets/adega_w.png" alt="Adega Nº1" /></div>
+      <div id="barra" class="a"><div class="dt"><em>SÁBADO</em><b>26</b><span>DEZ</span></div><img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" /><img class="ad" src="assets/adega_w.png" alt="Adega Nº1" /></div>
       <div id="inf" class="a"><div class="tel">INFORMAÇÕES: <b>(67) 99690-1001</b></div><div class="cg">CAMPO GRANDE - MS</div></div>
       <img id="flyer" class="a" src="assets/flyer.png" alt="" />
       <div id="bigflash" class="a" data-layout-ignore></div>
