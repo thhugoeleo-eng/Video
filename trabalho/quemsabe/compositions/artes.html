@@ -25,23 +25,6 @@
     /* logo pequena fixa */
     #adg-s { position: absolute; left: 872px; top: 135px; width: 160px; opacity: 0; filter: drop-shadow(0 3px 10px rgba(0,0,0,.85)); }
 
-    /* 1. título */
-    #p-tit { top: 520px; } #p-tit .t { width: 900px; } #p-tit .u { width: 520px; margin-top: 4px; transform: rotate(-2deg); }
-    /* 2. Adega */
-    #p-adg { top: 560px; } #p-adg img { width: 560px; }
-    #p-adg .k { margin-top: 30px; font-weight: 600; font-size: 50px; letter-spacing: 14px; padding-left: 14px; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.8); }
-    /* 3. data */
-    #p-dat { top: 470px; }
-    #p-dat .s { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 60px; letter-spacing: 18px; padding-left: 18px; color: #ff9a1f; }
-    #p-dat .n { font-weight: 700; font-size: 400px; line-height: .9; color: #fff; text-shadow: 0 12px 0 #8a3a00, 0 0 40px rgba(255,140,20,.5); }
-    #p-dat .m { font-weight: 700; font-size: 120px; line-height: 1; color: #ffb042; letter-spacing: 4px; }
-    #p-dat .h { margin-top: 26px; }
-    /* 4. atrações */
-    #p-nom { top: 480px; }
-    #p-nom .fv { width: 600px; } #p-nom .pa { width: 470px; margin-top: 60px; }
-    #p-nom .row { margin-top: 70px; display: flex; justify-content: center; align-items: center; gap: 70px; }
-    #p-nom .row img { height: 92px; }
-    #p-nom .e { width: 100%; text-align: center; color: #e8d6c0; font-size: 34px; letter-spacing: 6px; margin-top: 18px; }
   </style>
 
   <div id="root" data-composition-id="artes" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
@@ -56,55 +39,13 @@
       <div class="c" id="i-inf"><img src="assets/info.png" alt="Informações 67 99690-1001" /></div>
     </div>
 
-    <div class="scrim" id="s1" data-layout-ignore></div>
-    <div class="c" id="p-tit"><img class="t sh" src="assets/titulo.png" alt="" /><br /><img class="u" src="assets/ultimo.png" alt="" /></div>
-
-    <div class="scrim" id="s2" data-layout-ignore></div>
-    <div class="c" id="p-adg"><img class="sh" src="assets/adega.png" alt="" /><div class="k">CAMPO GRANDE</div></div>
-
-    <div class="scrim" id="s3" data-layout-ignore></div>
-    <div class="flash" id="f3" data-layout-ignore></div>
-    <div class="c" id="p-dat"><div class="s">SÁBADO</div><div class="n">19</div><div class="m">DE DEZEMBRO</div><div class="h"><span class="tag">A PARTIR DAS <b>19H</b></span></div></div>
-
-    <div class="scrim" id="s4" data-layout-ignore></div>
-    <div class="c" id="p-nom">
-      <img class="fv sh" src="assets/n_fv.png" alt="Fred &amp; Victor" /><br />
-      <img class="pa sh" src="assets/n_pa.png" alt="Patrícia &amp; Adriana" />
-      <div class="row"><img src="assets/n_alan.png" alt="Alan &amp; Ozeias" /><img src="assets/n_marcola.png" alt="DJ Marcola" /></div>
-    </div>
   </div>
 
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      const pop = (s, el, a, b, from) => {
-        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, a);
-        tl.fromTo(el, Object.assign({ opacity: 0 }, from), { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, a + 0.03);
-        tl.to(el, { scale: 1.05, duration: b - a - 0.6, ease: "none" }, a + 0.48);
-        tl.to([el, s], { opacity: 0, duration: 0.15, ease: "power2.in" }, b - 0.15);
-      };
-      // faixa fixa e logo pequena
       tl.fromTo("#info", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.25);
       tl.fromTo("#adg-s", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.15);
-      for (const [a, b] of [[1.45, 3.45], [4.55, 5.65], [7.55, 8.55], [10.4, 12.15]]) {
-        tl.to(["#info", "#adg-s"], { opacity: 0, duration: 0.15, ease: "power2.in" }, a - 0.1);
-        tl.to(["#info", "#adg-s"], { opacity: 1, duration: 0.3, ease: "power2.out" }, b);
-      }
-      // 1. "último Quem Sabe Faz Acústico do ano"
-      pop("#s1", "#p-tit", 1.5, 3.45, { scale: 0.7 });
-      // 2. "na Adega número 1"
-      pop("#s2", "#p-adg", 4.6, 5.65, { scale: 0.5, rotation: -20 });
-      // 3. "dia 19/12" (com flash)
-      tl.fromTo("#f3", { opacity: 0 }, { opacity: 0.85, duration: 0.05 }, 7.6);
-      tl.to("#f3", { opacity: 0, duration: 0.3, ease: "power2.out" }, 7.65);
-      pop("#s3", "#p-dat", 7.62, 8.55, { scale: 1.4 });
-      // 4. "Fred e Victor e Patrícia e Adriana"
-      tl.fromTo("#s4", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 10.45);
-      tl.set("#p-nom", { opacity: 1 }, 10.45);
-      tl.fromTo("#p-nom .fv", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 10.5);
-      tl.fromTo("#p-nom .pa", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 11.15);
-      tl.fromTo("#p-nom .row", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 11.5);
-      tl.to(["#p-nom", "#s4"], { opacity: 0, duration: 0.15, ease: "power2.in" }, 12.0);
       window.__timelines["artes"] = tl;
     })();
   </script>
