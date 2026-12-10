@@ -1,0 +1,17 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140a04; }
+    #fl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <img id="fl" src="assets/flyer.png" alt="Flyer Quem Sabe Faz Acústico" />
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fl", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.to("#fl", { scale: 1.04, duration: 2.9, ease: "none" }, 0.6);
+      window.__timelines["final"] = tl;
+    })();
+  </script>
+</template>
