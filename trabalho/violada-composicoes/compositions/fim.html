@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Oswald", sans-serif; color: #fff; }
+    #root .a { position: absolute; }
+    #f-ask { left: 0; top: 0; width: 1080px; height: 1920px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-bottom: 120px; background: rgba(18,6,29,.85); }
+    #f-ask .t { font-weight: 700; font-size: 170px; line-height: .95; text-shadow: 0 8px 0 #4a1f6b, 0 0 40px rgba(123,47,224,.6); }
+    #f-ask .t span { color: #d9a8ff; }
+    #f-clip { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #f-shade { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(rgba(18,6,29,.6), transparent 22%, transparent 45%, rgba(18,6,29,.92) 75%); }
+    #f-flash { left: 0; top: 0; width: 1080px; height: 1920px; background: #f3e6ff; opacity: 0; }
+    #f-reveal { left: 0; top: 700px; width: 1080px; text-align: center; }
+    #f-reveal .sn { display: inline-block; background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 8px; padding: 6px 28px 6px 36px; border-radius: 50px; }
+    #f-reveal img { display: block; margin: 20px auto 0; width: 900px; filter: drop-shadow(0 6px 20px #12061d); }
+    #f-tag { left: 0; top: 230px; width: 1080px; text-align: center; }
+    #f-tag img { width: 520px; filter: drop-shadow(0 4px 14px #12061d); }
+    #f-bar { left: 0; top: 1570px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 30px; }
+    #f-bar .lg { height: 160px; }
+    #f-bar .dt { text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; line-height: 1.05; text-shadow: 0 3px 12px #12061d; }
+    #f-bar .dt .s { font-size: 30px; letter-spacing: 8px; color: #e8384a; }
+    #f-bar .dt .d { font-size: 50px; }
+    #f-bar .dt .m { font-family: "Oswald"; font-weight: 700; font-size: 70px; color: #d9a8ff; line-height: .95; }
+    #f-bar .ad { height: 105px; }
+    #f-stats { left: 0; top: 1430px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 26px; text-shadow: 0 3px 14px #12061d; }
+    #f-stats .n { font-weight: 700; font-size: 84px; line-height: 1; }
+    #f-stats .u { font-weight: 700; font-size: 44px; color: #d9a8ff; line-height: 1; }
+    #f-stats .l { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 1px; }
+    #f-stats .c { display: flex; flex-direction: column; align-items: center; }
+    #f-stats .dot { font-size: 40px; color: #b25caa; font-weight: 700; }
+    #f-hit { left: 0; top: 860px; width: 1080px; text-align: center; }
+    #f-hit span { display: inline-block; font-weight: 700; font-size: 110px; letter-spacing: 10px; padding-left: 10px; color: #fff; text-shadow: 0 0 30px #7b2fe0, 0 6px 0 #4a1f6b; }
+    #f-glitch { left: 0; top: 0; width: 1080px; height: 1920px; background: repeating-linear-gradient(0deg, rgba(185,120,255,0) 0 6px, rgba(185,120,255,.2) 6px 8px); opacity: 0; }
+    #f-info { left: 0; top: 1130px; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 10px; filter: drop-shadow(0 4px 14px #12061d); }
+    #f-info .dt { font-weight: 700; font-size: 52px; color: #fff; }
+    #f-info .dt .s { color: #e8384a; }
+    #f-info .lg { width: 320px; }
+    #f-info .sn { background: #8a3f8c; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 6px; padding: 4px 22px 4px 28px; border-radius: 40px; }
+    #f-info .jm { width: 500px; }
+    #f-info .row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+    #f-info .dot { font-size: 36px; color: #b25caa; font-weight: 700; }
+    #f-info .cid { font-weight: 500; font-size: 28px; letter-spacing: 6px; color: #ece0f6; }
+    #f-date { z-index: 6; left: 70px; top: 248px; text-align: center; font-weight: 700; line-height: .9; filter: drop-shadow(0 3px 12px #12061d); }
+    #f-date em { display: block; font-style: normal; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 3px; color: #e8384a; margin-bottom: 8px; }
+    #f-date b { display: block; font-size: 120px; color: #fff; }
+    #f-date span { display: block; font-size: 84px; color: #c99ae6; }
+    #f-arts { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 230px; transform: translateY(2px) scale(.765); }
+    #fx-grp { left: -400px; top: 0; width: 1880px; height: 1460px; -webkit-mask-image: linear-gradient(#000 90%, transparent 100%); mask-image: linear-gradient(#000 90%, transparent 100%); }
+    #f-arts .bk { -webkit-mask-image: linear-gradient(#000 85%, transparent 100%); mask-image: linear-gradient(#000 85%, transparent 100%); }
+    #h-th, #h-vi, #h-jm, #h-ant, #h-lin { left: 0; top: 0; width: 1880px; height: 1920px; }
+    #fa-th { left: 240px; top: 230px; width: 940px; }
+    #fa-vi { left: 920px; top: 262px; width: 510px; }
+    #fs-j, #fc-j { left: 360px; top: 695px; width: 680px; }
+    #fs-v, #fc-v { left: 840px; top: 701px; width: 690px; }
+    #f-arts .sil { filter: drop-shadow(0 0 4px #b77ad6) drop-shadow(0 0 26px #7b2fe0); }
+    #f-arts .dj { filter: drop-shadow(0 0 18px #b25caa55); -webkit-mask-image: linear-gradient(#000 84%, transparent 100%); mask-image: linear-gradient(#000 84%, transparent 100%); }
+    #fa-ant { left: -180px; top: 1185px; width: 490px; }
+    #fa-lin { left: 755px; top: 1215px; width: 500px; }
+    #f-dark { left: 0; top: 0; width: 1080px; height: 1920px; background: linear-gradient(rgba(18,6,29,.55), rgba(18,6,29,.88) 35%, rgba(18,6,29,.96) 60%); opacity: 0; }
+    #f-cg { z-index: 6; left: 0; top: 1760px; width: 1080px; text-align: center; font-weight: 500; font-size: 34px; letter-spacing: 8px; padding-left: 8px; color: #ece0f6; text-shadow: 0 2px 12px #12061d; opacity: 0; }
+    @font-face { font-family: "Rye"; src: url("assets/fonts/rye.woff2") format("woff2"); }
+    #f-info { display: none; }
+    #fl-logo { left: 180px; top: 1130px; width: 720px; z-index: 5; opacity: 0; }
+    #fl-l1 { left: 0; width: 1080px; top: 1822px; display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 6; opacity: 0; }
+    #fl-l1 .snt { background: #8a3f8c; color: #fff; font-weight: 700; border-radius: 30px; padding: 5px 28px; font-size: 42px; letter-spacing: 7px; }
+    #fl-l1 img { width: 700px; }
+    #fl-lu { left: -160px; width: 1400px; top: 2108px; display: flex; align-items: center; justify-content: center; gap: 16px; z-index: 6; opacity: 0; }
+    #fl-lu .dot { font-size: 46px; color: #b25caa; font-weight: 700; }
+    #f-tit { z-index: 7; left: 110px; top: 60px; }
+    #f-cg2 { z-index: 6; left: 0; top: 1786px; width: 1080px; text-align: center; font-weight: 500; font-size: 30px; letter-spacing: 8px; padding-left: 8px; color: #e9ddf5; }
+      #f-inf { z-index: 6; left: 0; top: 1770px; width: 1080px; text-align: center; text-shadow: 0 2px 12px #12061d; }
+    #f-inf .tel { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 30px; color: #ece0f6; }
+    #f-inf .tel b { color: #fff; font-weight: 800; }
+    #f-inf .cg { margin-top: 10px; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 24px; letter-spacing: 7px; padding-left: 7px; color: #e9ddf5; }
+    #f-ad { z-index: 6; right: 60px; bottom: 60px; width: 110px; filter: drop-shadow(0 3px 10px #12061d); }
+  </style>
+  <div id="root" data-composition-id="fim" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="f-shade" class="a"></div>
+        <div id="f-date" class="a"><em>SÁBADO</em><b>26</b><span>DEZ</span></div>
+    <div id="f-dark" class="a"></div>
+    <div id="f-arts" class="a">
+      <div id="fx-grp" class="a">
+        <div id="h-th" class="a"><img id="fa-th" class="a bk" src="assets/f_thiago.png" alt="Thiago" /></div>
+        <div id="h-vi" class="a"><img id="fa-vi" class="a bk" src="assets/f_vini.png" alt="Vinicius" /></div>
+        <div id="h-jm" class="a">
+          <img id="fs-v" class="a sil" src="assets/f_silv.png" alt="" /><img id="fs-j" class="a sil" src="assets/f_silj.png" alt="" />
+          <img id="fc-v" class="a" src="assets/c_vin2.png" alt="Vinícius" /><img id="fc-j" class="a" src="assets/c_juan.png" alt="Juan Marcus" />
+        </div>
+      </div>
+      <div id="h-ant" class="a"><img id="fa-ant" class="a dj" src="assets/f_antony.png" alt="DJ Antony" /></div>
+      <div id="h-lin" class="a"><img id="fa-lin" class="a dj" src="assets/f_lino.png" alt="DJ Lino" /></div>
+      <img id="fl-logo" class="a" src="assets/logo_b.png" alt="Violada T&amp;V" />
+      <div id="fl-l1" class="a"><span class="snt">SHOW NACIONAL</span><img src="assets/jmv_logo2.png" alt="Juan Marcus &amp; Vinícius" /></div>
+      <div id="fl-lu" class="a"><img style="height:62px" src="assets/f_antony_logo.png" alt="" /><span class="dot">•</span><img style="height:60px" src="assets/f_tv_logo.png" alt="" /><span class="dot">•</span><img style="height:80px" src="assets/f_lino_logo.png" alt="" /></div>
+    </div>
+    <svg id="f-tit" class="a" width="860" height="150" viewBox="0 0 860 150"><text x="430" y="100" font-family="Rye" font-size="42" fill="#ece0f6" text-anchor="middle">ÚLTIMA VIOLADA DO ANO</text><line x1="160" y1="124" x2="700" y2="124" stroke="#b25caa" stroke-width="4"/><text x="138" y="136" font-size="34" fill="#b25caa" text-anchor="middle">★</text><text x="722" y="136" font-size="34" fill="#b25caa" text-anchor="middle">★</text></svg>
+    <div id="f-inf" class="a"><div class="tel">INFORMAÇÕES: <b>(67) 99690-1001</b></div><div class="cg">CAMPO GRANDE - MS</div></div>
+    <img id="f-ad" class="a" src="assets/adega_w.png" alt="Adega Nº1" />
+    <div id="f-glitch" class="a" data-layout-ignore></div>
+    <div id="f-flash" class="a" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set(["#f-shade", "#f-date", "#f-arts", "#f-tit", "#f-inf", "#f-ad"], { opacity: 0 }, 0);
+      tl.set(["#h-th", "#h-vi", "#h-ant", "#h-lin", "#fc-j", "#fc-v"], { opacity: 0 }, 0);
+      tl.fromTo("#f-flash", { opacity: 0.95 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo("#f-glitch", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0.05);
+      tl.to("#f-shade", { opacity: 1, duration: 0.3 }, 0);
+      tl.fromTo("#f-date", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.1);
+      tl.set("#f-arts", { opacity: 1 }, 0);
+      tl.fromTo(["#fl-logo", "#fl-l1", "#fl-lu"], { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.1 }, 0.1);
+      tl.fromTo("#f-tit", { opacity: 0 }, { opacity: 1, duration: 0.6, immediateRender: false }, 0.2);
+      tl.fromTo(["#f-inf", "#f-ad"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 0.3);
+      tl.fromTo("#h-jm", { y: 700 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.7);
+      tl.to(["#fc-j", "#fc-v"], { opacity: 1, duration: 1.0, ease: "power1.inOut" }, 1.8);
+      tl.to(["#fs-j", "#fs-v"], { opacity: 0, duration: 0.6 }, 2.5);
+      tl.to("#f-dark", { opacity: 1, duration: 0.8, ease: "power2.out" }, 2.9);
+      tl.fromTo(["#h-th", "#h-vi"], { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12, immediateRender: false }, 3.1);
+      tl.fromTo(["#h-ant", "#h-lin"], { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12, immediateRender: false }, 3.6);
+      window.__timelines["fim"] = tl;
+    })();
+  </script>
+</template>
