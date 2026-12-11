@@ -49,6 +49,30 @@ for (x0, y0) in [(dst[0][0] + 90, dst[0][1] + 12), (dst[1][0] - 90, dst[1][1] + 
         y = y0 - 14 - k * 16
         d.ellipse([x0 - 6, y - 9, x0 + 6, y + 9], outline=(60, 56, 50), width=4)
 out.paste(warp, (0, 0), mask)
+# pés de metal (cano quadrado com ferrugem), passando atrás das pessoas
+PES = [380, 1552]          # centro de cada pé (x na foto)
+TOPO, CHAO, LARG = 812, 1385, 40
+pes = np.zeros((foto.size[1], foto.size[0], 4), np.float32)
+rng = np.random.default_rng(3)
+for cx in PES:
+    x0 = cx - LARG // 2
+    perfil = np.linspace(0, 1, LARG)
+    tom = 70 + 110 * np.exp(-((perfil - 0.35) ** 2) / 0.03) + 25 * perfil  # reflexo do metal
+    for i, t in enumerate(tom):
+        pes[TOPO:CHAO, x0 + i, :3] = [t * 0.98, t * 0.96, t * 0.93]
+    ferr = rng.random((CHAO - TOPO, LARG)) < 0.05
+    pes[TOPO:CHAO, x0:x0 + LARG][ferr] = [120, 70, 40, 0]
+    pes[TOPO:CHAO, x0:x0 + LARG, 3] = 255
+    # chapa de fixação no topo e sapata no chão
+    pes[TOPO:TOPO + 22, x0 - 16:x0 + LARG + 16, :3] = 55; pes[TOPO:TOPO + 22, x0 - 16:x0 + LARG + 16, 3] = 255
+    pes[CHAO - 16:CHAO, x0 - 22:x0 + LARG + 22, :3] = 45; pes[CHAO - 16:CHAO, x0 - 22:x0 + LARG + 22, 3] = 255
+# travessa entre os pés
+pes[930:952, PES[0]:PES[1], :3] = np.linspace(150, 90, 22)[:, None, None]; pes[930:952, PES[0]:PES[1], 3] = 255
+frente = np.asarray(Image.open(f'{D}/assets/frente-mask.png').convert('L'), np.float32) / 255.0
+alfa = pes[..., 3] / 255.0 * (1 - frente)
+o = np.asarray(out, np.float32)
+o = o * (1 - alfa[..., None]) + pes[..., :3] * alfa[..., None]
+out = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))
 # feed 4:5 (corta um pouco de baixo)
 fw, fh = out.size; ch = int(fw * 5 / 4)
 feed = out.crop((0, 0, fw, ch)).resize((1080, 1350), Image.LANCZOS)
