@@ -4,7 +4,7 @@ Uso: python3 gerar.py  -> final/fincape-agenda-placa-feed.png"""
 import subprocess, os, numpy as np
 from PIL import Image, ImageFilter, ImageEnhance
 D = os.path.dirname(os.path.abspath(__file__))
-js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:800}}}});
+js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:880}}}});
 await p.goto('http://127.0.0.1:8765/placa.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
 await p.locator('#placa').screenshot({{path:'{D}/placa.png'}});await b.close();}})();"""
 srv = subprocess.Popen(['python3', '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', D], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -16,7 +16,7 @@ finally:
 foto = Image.open(f'{D}/assets/foto.jpg').convert('RGB')
 placa = Image.open(f'{D}/placa.png').convert('RGB')
 W, H = placa.size
-dst = [(400, 150), (1700, 113), (1700, 748), (400, 784)]  # TL TR BR BL na foto (placa grande)
+dst = [(300, 70), (1800, 28), (1800, 800), (300, 842)]  # TL TR BR BL na foto (placa grande)
 src = [(0, 0), (W, 0), (W, H), (0, H)]
 def coeffs(pa, pb):
     A = []

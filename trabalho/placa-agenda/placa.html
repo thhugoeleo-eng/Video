@@ -6,7 +6,7 @@
   @font-face { font-family: "Oswald"; src: url("assets/600-normal-80787391b94b.woff2"); font-weight: 600; }
   @font-face { font-family: "Oswald"; src: url("assets/700-normal-80787391b94b.woff2"); font-weight: 700; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  #placa { position: relative; width: 1640px; height: 800px; overflow: hidden; font-family: "Slab";
+  #placa { position: relative; width: 1640px; height: 880px; overflow: hidden; font-family: "Slab";
     background: radial-gradient(90% 120% at 50% 40%, #f6ecd2 0%, #ecdcb4 70%, #d9c493 100%); }
   /* faixa vermelha do topo */
   .topo { position: absolute; left: 0; top: 0; width: 100%; height: 250px; background: linear-gradient(180deg, #c8231e, #a5150f);
@@ -29,6 +29,10 @@
   .loc { display: inline-block; margin-top: 12px; padding: 6px 18px 4px; background: #1b1410; color: #f6ecd2; font-family: "Oswald"; font-weight: 600;
     font-size: 30px; letter-spacing: 3px; border-radius: 4px; }
   /* moldura, parafusos e desgaste */
+  .nomes { position: absolute; left: 0; bottom: 0; width: 100%; height: 118px; background: linear-gradient(180deg, #c8231e, #a5150f);
+    border-top: 10px solid #1b1410; display: flex; align-items: center; justify-content: center; gap: 30px;
+    font-family: "Anton"; font-size: 60px; letter-spacing: 3px; color: #fff8e6; text-shadow: 3px 3px 0 #1b1410; }
+  .nomes i { font-style: normal; color: #f2c14e; font-size: 40px; }
   .moldura { position: absolute; inset: 0; border: 14px solid #1b1410; box-shadow: inset 0 0 0 5px #c8231e; }
   .paraf { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e8e2d4, #8a8070 60%, #4a4236); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
   .desgaste { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .55; }
@@ -43,7 +47,8 @@
     <div class="col"><div class="data">19/12</div><div class="sem">SÁBADO · 20H</div><div class="cid">RIO VERDE</div><div class="loc">PONTO DOS AMIGOS</div></div>
     <div class="col"><div class="data">20/12</div><div class="sem">DOMINGO · 14H</div><div class="cid">BELA VISTA</div><div class="loc">TATERSAL · PQ. EXPOSIÇÕES</div></div>
   </div>
-  <svg class="desgaste" width="1690" height="800"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="9"/>
+  <div class="nomes">PAULO FIAPO <i>★</i> JOÃO PAULO <i>★</i> THIAGO &amp; VINICIUS</div>
+  <svg class="desgaste" width="1640" height="880"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="9"/>
     <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 -1.6 1.05"/></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>
   <div class="moldura"></div>
   <div class="paraf" style="left:30px;top:30px"></div><div class="paraf" style="right:30px;top:30px"></div>
