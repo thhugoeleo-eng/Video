@@ -4,7 +4,7 @@ Uso: python3 gerar.py  -> final/fincape-agenda-placa-feed.png"""
 import subprocess, os, numpy as np
 from PIL import Image, ImageFilter, ImageEnhance
 D = os.path.dirname(os.path.abspath(__file__))
-js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1690,height:800}}}});
+js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:800}}}});
 await p.goto('http://127.0.0.1:8765/placa.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
 await p.locator('#placa').screenshot({{path:'{D}/placa.png'}});await b.close();}})();"""
 srv = subprocess.Popen(['python3', '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', D], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -16,7 +16,7 @@ finally:
 foto = Image.open(f'{D}/assets/foto.jpg').convert('RGB')
 placa = Image.open(f'{D}/placa.png').convert('RGB')
 W, H = placa.size
-dst = [(631, 310), (1478, 286), (1477, 692), (642, 715)]  # TL TR BR BL na foto
+dst = [(400, 150), (1700, 113), (1700, 748), (400, 784)]  # TL TR BR BL na foto (placa grande)
 src = [(0, 0), (W, 0), (W, H), (0, H)]
 def coeffs(pa, pb):
     A = []
@@ -37,11 +37,22 @@ shade = (1 - 0.18 * a)[..., None]
 w = np.asarray(warp, np.float32) * shade
 w += np.random.default_rng(7).normal(0, 3.0, w.shape)
 warp = Image.fromarray(np.clip(w, 0, 255).astype(np.uint8))
-out = foto.copy(); out.paste(warp, (0, 0), mask)
+out = foto.copy()
+# sombra da placa na fachada + correntes
+from PIL import ImageDraw
+sombra = Image.new('L', foto.size, 0); ImageDraw.Draw(sombra).polygon([(x + 18, y + 26) for x, y in dst], fill=150)
+sombra = sombra.filter(ImageFilter.GaussianBlur(22))
+out = Image.composite(Image.new('RGB', foto.size, (10, 8, 6)), out, sombra)
+d = ImageDraw.Draw(out)
+for (x0, y0) in [(dst[0][0] + 90, dst[0][1] + 12), (dst[1][0] - 90, dst[1][1] + 12)]:
+    for k in range(9):
+        y = y0 - 14 - k * 16
+        d.ellipse([x0 - 6, y - 9, x0 + 6, y + 9], outline=(60, 56, 50), width=4)
+out.paste(warp, (0, 0), mask)
 # feed 4:5 (corta um pouco de baixo)
 fw, fh = out.size; ch = int(fw * 5 / 4)
 feed = out.crop((0, 0, fw, ch)).resize((1080, 1350), Image.LANCZOS)
 os.makedirs(f'{D}/../../final', exist_ok=True)
 feed.save(f'{D}/../../final/fincape-agenda-placa-feed.png')
-out.crop((380, 150, 1720, 900)).save(f'{D}/zoom.png')
+out.crop((300, 0, 1800, 950)).save(f'{D}/zoom.png')
 print('ok')
