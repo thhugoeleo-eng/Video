@@ -49,29 +49,39 @@ for (x0, y0) in [(dst[0][0] + 90, dst[0][1] + 12), (dst[1][0] - 90, dst[1][1] + 
         y = y0 - 14 - k * 16
         d.ellipse([x0 - 6, y - 9, x0 + 6, y + 9], outline=(60, 56, 50), width=4)
 out.paste(warp, (0, 0), mask)
-# pés de metal (cano quadrado com ferrugem), passando atrás das pessoas
+# pés de metal: cano redondo galvanizado, sem travessa, integrado à luz da foto
 PES = [380, 1552]          # centro de cada pé (x na foto)
-TOPO, CHAO, LARG = 812, 1385, 40
-pes = np.zeros((foto.size[1], foto.size[0], 4), np.float32)
+TOPO, CHAO, R = 818, 1385, 17
+H, W = foto.size[1], foto.size[0]
+cor = np.zeros((H, W, 3), np.float32); alfa = np.zeros((H, W), np.float32); somb = np.zeros((H, W), np.float32)
 rng = np.random.default_rng(3)
 for cx in PES:
-    x0 = cx - LARG // 2
-    perfil = np.linspace(0, 1, LARG)
-    tom = 70 + 110 * np.exp(-((perfil - 0.35) ** 2) / 0.03) + 25 * perfil  # reflexo do metal
-    for i, t in enumerate(tom):
-        pes[TOPO:CHAO, x0 + i, :3] = [t * 0.98, t * 0.96, t * 0.93]
-    ferr = rng.random((CHAO - TOPO, LARG)) < 0.05
-    pes[TOPO:CHAO, x0:x0 + LARG][ferr] = [120, 70, 40, 0]
-    pes[TOPO:CHAO, x0:x0 + LARG, 3] = 255
-    # chapa de fixação no topo e sapata no chão
-    pes[TOPO:TOPO + 22, x0 - 16:x0 + LARG + 16, :3] = 55; pes[TOPO:TOPO + 22, x0 - 16:x0 + LARG + 16, 3] = 255
-    pes[CHAO - 16:CHAO, x0 - 22:x0 + LARG + 22, :3] = 45; pes[CHAO - 16:CHAO, x0 - 22:x0 + LARG + 22, 3] = 255
-# travessa entre os pés
-pes[930:952, PES[0]:PES[1], :3] = np.linspace(150, 90, 22)[:, None, None]; pes[930:952, PES[0]:PES[1], 3] = 255
+    xs = np.arange(cx - R, cx + R + 1); u = (xs - cx) / R                 # -1..1 ao longo do diâmetro
+    nz = np.sqrt(np.clip(1 - u ** 2, 0, 1))
+    luz = 0.35 + 0.55 * np.clip(-0.45 * u + 0.89 * nz, 0, 1) ** 1.4      # luz difusa vindo da esquerda/céu
+    luz += 0.25 * np.exp(-((u + 0.35) ** 2) / 0.012)                     # brilho estreito do metal
+    ys = np.arange(TOPO, CHAO); vert = 1 - 0.22 * (ys - TOPO) / (CHAO - TOPO)  # mais escuro embaixo (sombra da cobertura)
+    base = np.array([128, 130, 132], np.float32)                          # galvanizado acinzentado
+    bloco = base[None, None, :] * luz[None, :, None] * vert[:, None, None]
+    # sujeira/ferrugem escorrida em faixas verticais
+    manchas = rng.normal(0, 1, (len(ys) // 6 + 1, len(xs)))
+    manchas = np.repeat(manchas, 6, axis=0)[:len(ys)]
+    bloco *= (1 - 0.06 * np.clip(manchas, -1, 2))[..., None]
+    bloco[..., 0] += 6 * np.clip(manchas, 0, 2); bloco[..., 2] -= 4 * np.clip(manchas, 0, 2)
+    edge = np.clip((1 - np.abs(u)) * R / 1.2, 0, 1)                      # borda suave (antisserrilhado)
+    cor[TOPO:CHAO, xs[0]:xs[-1] + 1] = bloco
+    alfa[TOPO:CHAO, xs[0]:xs[-1] + 1] = edge[None, :]
+    # sombra da placa sobre o topo do cano e sombra do cano na parede atrás
+    cor[TOPO:TOPO + 60, xs[0]:xs[-1] + 1] *= np.linspace(0.55, 1, 60)[:, None, None]
+    somb[TOPO:CHAO, cx + R + 4: cx + R + 30] = 0.35
+somb = np.asarray(Image.fromarray((somb * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), np.float32) / 255
 frente = np.asarray(Image.open(f'{D}/assets/frente-mask.png').convert('L'), np.float32) / 255.0
-alfa = pes[..., 3] / 255.0 * (1 - frente)
 o = np.asarray(out, np.float32)
-o = o * (1 - alfa[..., None]) + pes[..., :3] * alfa[..., None]
+o *= (1 - somb * (1 - frente))[..., None]
+cimg = Image.fromarray(np.clip(cor, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9))
+cor = np.asarray(cimg, np.float32) + np.random.default_rng(5).normal(0, 3.0, cor.shape)
+a = np.asarray(Image.fromarray((alfa * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255 * (1 - frente)
+o = o * (1 - a[..., None]) + cor * a[..., None]
 out = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))
 # feed 4:5 (corta um pouco de baixo)
 fw, fh = out.size; ch = int(fw * 5 / 4)
