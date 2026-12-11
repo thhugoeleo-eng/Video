@@ -16,7 +16,7 @@ finally:
 foto = Image.open(f'{D}/assets/foto.jpg').convert('RGB')
 placa = Image.open(f'{D}/placa.png').convert('RGB')
 W, H = placa.size
-dst = [(300, 50), (1800, 50), (1800, 822), (300, 822)]  # TL TR BR BL na foto (placa grande)
+dst = [(216, 50), (1716, 50), (1716, 822), (216, 822)]  # TL TR BR BL na foto (placa grande)
 src = [(0, 0), (W, 0), (W, H), (0, H)]
 def coeffs(pa, pb):
     A = []
