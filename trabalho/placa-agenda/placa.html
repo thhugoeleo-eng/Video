@@ -2,34 +2,50 @@
 <html lang="pt-BR"><head><meta charset="UTF-8"><title>Placa agenda</title>
 <style>
   @font-face { font-family: "Anton"; src: url("assets/anton.woff2"); }
-  @font-face { font-family: "Oswald"; src: url("assets/500-normal-80787391b94b.woff2"); font-weight: 500; }
+  @font-face { font-family: "Slab"; src: url("assets/alfaslabone.woff2"); }
   @font-face { font-family: "Oswald"; src: url("assets/600-normal-80787391b94b.woff2"); font-weight: 600; }
   @font-face { font-family: "Oswald"; src: url("assets/700-normal-80787391b94b.woff2"); font-weight: 700; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  #placa { position: relative; width: 1690px; height: 800px; overflow: hidden; font-family: "Anton";
-    background: radial-gradient(70% 90% at 50% 20%, #2a1d0c 0%, #120c05 60%, #080604 100%); }
-  #placa::before { content: ""; position: absolute; inset: 22px; border: 4px solid #d9b45a; border-radius: 6px; }
-  .logo { position: absolute; left: 50%; top: 48px; width: 560px; height: 231px; transform: translateX(-50%);
-    -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
-    background: linear-gradient(180deg, #fffaf0 0%, #f6dc8c 30%, #b8862f 55%, #f8e3a2 72%, #a8782a 100%); }
-  .tit { position: absolute; left: 0; top: 296px; width: 100%; text-align: center; font-family: "Oswald"; font-weight: 600;
-    font-size: 46px; letter-spacing: 16px; color: #fff; }
-  .tit b { color: #f1d27e; font-weight: 600; }
-  .cols { position: absolute; left: 70px; right: 70px; top: 390px; display: flex; justify-content: space-between; }
-  .col { width: 490px; text-align: center; }
-  .col + .col { border-left: 3px solid rgba(217,180,90,.55); }
-  .data { font-size: 150px; line-height: .95; color: #f1d27e; letter-spacing: 2px; }
-  .sem { font-family: "Oswald"; font-weight: 700; font-size: 36px; letter-spacing: 8px; color: #fff; margin-top: 6px; }
-  .sem i { font-style: normal; color: #f1d27e; }
-  .cid { font-size: 62px; line-height: 1; color: #fff; margin-top: 12px; letter-spacing: 1px; }
-  .loc { font-family: "Oswald"; font-weight: 500; font-size: 32px; letter-spacing: 3px; color: #e2d6b8; margin-top: 8px; }
+  #placa { position: relative; width: 1690px; height: 800px; overflow: hidden; font-family: "Slab";
+    background: radial-gradient(90% 120% at 50% 40%, #f6ecd2 0%, #ecdcb4 70%, #d9c493 100%); }
+  /* faixa vermelha do topo */
+  .topo { position: absolute; left: 0; top: 0; width: 100%; height: 250px; background: linear-gradient(180deg, #c8231e, #a5150f);
+    border-bottom: 10px solid #1b1410; }
+  .topo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 4px; background: #f6ecd2; }
+  .logo { position: absolute; left: 50%; top: 22px; width: 470px; height: 194px; transform: translateX(-50%); }
+  .logo div { position: absolute; inset: 0; -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat; }
+  .logo .sh { background: #1b1410; transform: translate(6px, 7px); }
+  .logo .w { background: #fff8e6; }
+  .ag { position: absolute; top: 92px; font-family: "Oswald"; font-weight: 700; font-size: 44px; letter-spacing: 8px; color: #fff8e6; text-shadow: 3px 3px 0 #1b1410; }
+  .ag.l { left: 70px; } .ag.r { right: 70px; }
+  .estrela { color: #f2c14e; }
+  /* colunas */
+  .cols { position: absolute; left: 50px; right: 50px; top: 290px; display: flex; justify-content: space-between; }
+  .col { width: 520px; text-align: center; }
+  .col + .col { border-left: 5px dashed #a5150f; }
+  .data { font-size: 150px; line-height: .95; color: #1b1410; text-shadow: 6px 6px 0 #c8231e; letter-spacing: 1px; }
+  .sem { font-family: "Oswald"; font-weight: 700; font-size: 38px; letter-spacing: 6px; color: #a5150f; margin-top: 10px; }
+  .cid { font-family: "Anton"; font-size: 70px; line-height: 1; color: #1b1410; margin-top: 10px; letter-spacing: 1px; }
+  .loc { display: inline-block; margin-top: 12px; padding: 6px 18px 4px; background: #1b1410; color: #f6ecd2; font-family: "Oswald"; font-weight: 600;
+    font-size: 30px; letter-spacing: 3px; border-radius: 4px; }
+  /* moldura, parafusos e desgaste */
+  .moldura { position: absolute; inset: 0; border: 14px solid #1b1410; box-shadow: inset 0 0 0 5px #c8231e; }
+  .paraf { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e8e2d4, #8a8070 60%, #4a4236); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+  .desgaste { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .55; }
 </style></head><body>
 <div id="placa">
-  <div class="logo"></div>
-  <div class="tit">AGENDA · <b>DEZEMBRO</b></div>
+  <div class="topo"></div>
+  <div class="ag l"><span class="estrela">★</span> AGENDA</div>
+  <div class="ag r">DEZEMBRO <span class="estrela">★</span></div>
+  <div class="logo"><div class="sh"></div><div class="w"></div></div>
   <div class="cols">
-    <div class="col"><div class="data">12/12</div><div class="sem">SÁBADO <i>·</i> 14H</div><div class="cid">CAMPO GRANDE</div><div class="loc">BAR DO CÉLIO</div></div>
-    <div class="col"><div class="data">19/12</div><div class="sem">SÁBADO <i>·</i> 20H</div><div class="cid">RIO VERDE</div><div class="loc">PONTO DOS AMIGOS</div></div>
-    <div class="col"><div class="data">20/12</div><div class="sem">DOMINGO <i>·</i> 14H</div><div class="cid">BELA VISTA</div><div class="loc">TATERSAL · PQ. EXPOSIÇÕES</div></div>
+    <div class="col"><div class="data">12/12</div><div class="sem">SÁBADO · 14H</div><div class="cid">CAMPO GRANDE</div><div class="loc">BAR DO CÉLIO</div></div>
+    <div class="col"><div class="data">19/12</div><div class="sem">SÁBADO · 20H</div><div class="cid">RIO VERDE</div><div class="loc">PONTO DOS AMIGOS</div></div>
+    <div class="col"><div class="data">20/12</div><div class="sem">DOMINGO · 14H</div><div class="cid">BELA VISTA</div><div class="loc">TATERSAL · PQ. EXPOSIÇÕES</div></div>
   </div>
+  <svg class="desgaste" width="1690" height="800"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="9"/>
+    <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 -1.6 1.05"/></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>
+  <div class="moldura"></div>
+  <div class="paraf" style="left:30px;top:30px"></div><div class="paraf" style="right:30px;top:30px"></div>
+  <div class="paraf" style="left:30px;bottom:30px"></div><div class="paraf" style="right:30px;bottom:30px"></div>
 </div></body></html>
