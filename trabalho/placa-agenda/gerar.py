@@ -2,7 +2,9 @@
 """Renderiza a placa (placa.html) e aplica em perspectiva sobre a placa do bar na foto.
 Uso: python3 gerar.py  -> final/fincape-agenda-placa-feed.png"""
 import subprocess, os, sys, numpy as np
-DATA = sys.argv[1] if len(sys.argv) > 1 else ''
+DATA = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != '-' else ''
+STORY = len(sys.argv) > 2 and sys.argv[2] == 'story'
+EXT = 858 if STORY else 0  # altura extra no topo para 9:16
 from PIL import Image, ImageFilter, ImageEnhance
 D = os.path.dirname(os.path.abspath(__file__))
 js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:880}}}});
@@ -15,9 +17,17 @@ try:
 finally:
     srv.terminate()
 foto = Image.open(f'{D}/assets/foto.jpg').convert('RGB')
+if STORY:
+    ceu = foto.crop((0, 0, foto.width, 230)).resize((foto.width, EXT + 230), Image.BICUBIC).filter(ImageFilter.GaussianBlur(18))
+    nova = Image.new('RGB', (foto.width, foto.height + EXT)); nova.paste(ceu, (0, 0))
+    grad = Image.linear_gradient('L').resize((foto.width, 260))  # transição suave céu -> foto
+    nova.paste(foto, (0, EXT)); topo_foto = foto.crop((0, 0, foto.width, 260))
+    nova.paste(ceu.crop((0, EXT, foto.width, EXT + 260)), (0, EXT), Image.eval(grad, lambda v: 255 - v))
+    foto = nova
 placa = Image.open(f'{D}/placa.png').convert('RGB')
 W, H = placa.size
 dst = [(216, 50), (1716, 50), (1716, 822), (216, 822)]  # TL TR BR BL na foto (placa grande)
+if STORY: dst = [(110, 668), (1822, 668), (1822, 1587), (110, 1587)]
 src = [(0, 0), (W, 0), (W, H), (0, H)]
 def coeffs(pa, pb):
     A = []
@@ -33,7 +43,7 @@ warp = ImageEnhance.Contrast(warp).enhance(0.92)
 sh = Image.new('L', foto.size, 0)
 a = np.zeros((foto.size[1], foto.size[0]), np.float32)
 ys = np.arange(foto.size[1])[:, None]
-a[:] = np.clip((ys - 286) / 420.0, 0, 1)  # mais claro em cima, mais escuro embaixo (sombra da cobertura)
+a[:] = np.clip((ys - dst[1][1]) / 420.0, 0, 1)  # mais claro em cima, mais escuro embaixo (sombra da cobertura)
 shade = (1 - 0.18 * a)[..., None]
 w = np.asarray(warp, np.float32) * shade
 w += np.random.default_rng(7).normal(0, 3.0, w.shape)
@@ -53,6 +63,7 @@ out.paste(warp, (0, 0), mask)
 # pés de metal: cano redondo galvanizado, sem travessa, integrado à luz da foto
 PES = [380, 1552]          # centro de cada pé (x na foto)
 TOPO, CHAO, R = 818, 1385, 17
+if STORY: PES, TOPO, CHAO, R = [330, 1602], 1583, 1385 + EXT, 19
 H, W = foto.size[1], foto.size[0]
 cor = np.zeros((H, W, 3), np.float32); alfa = np.zeros((H, W), np.float32); somb = np.zeros((H, W), np.float32)
 rng = np.random.default_rng(3)
@@ -76,7 +87,9 @@ for cx in PES:
     cor[TOPO:TOPO + 60, xs[0]:xs[-1] + 1] *= np.linspace(0.55, 1, 60)[:, None, None]
     somb[TOPO:CHAO, cx + R + 4: cx + R + 30] = 0.35
 somb = np.asarray(Image.fromarray((somb * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), np.float32) / 255
-frente = np.asarray(Image.open(f'{D}/assets/frente-mask.png').convert('L'), np.float32) / 255.0
+fm = Image.open(f'{D}/assets/frente-mask.png').convert('L')
+if STORY: pad = Image.new('L', foto.size, 0); pad.paste(fm, (0, EXT)); fm = pad
+frente = np.asarray(fm, np.float32) / 255.0
 o = np.asarray(out, np.float32)
 o *= (1 - somb * (1 - frente))[..., None]
 cimg = Image.fromarray(np.clip(cor, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9))
@@ -88,6 +101,10 @@ out = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))
 fw, fh = out.size; ch = int(fw * 5 / 4)
 feed = out.crop((0, 0, fw, ch)).resize((1080, 1350), Image.LANCZOS)
 os.makedirs(f'{D}/../../final', exist_ok=True)
-feed.save(f'{D}/../../final/' + (f'fincape-placa-{DATA}-feed.png' if DATA else 'fincape-agenda-placa-feed.png'))
+nome = (f'fincape-placa-{DATA}' if DATA else 'fincape-agenda-placa')
+if STORY:
+    out.resize((1080, 1920), Image.LANCZOS).save(f'{D}/../../final/{nome}-story.png')
+else:
+    feed.save(f'{D}/../../final/{nome}-feed.png')
 
 print('ok')
