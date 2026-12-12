@@ -4,75 +4,34 @@
 @font-face { font-family: "Oswald"; src: url("assets/600-normal-80787391b94b.woff2"); font-weight: 600; }
 @font-face { font-family: "Oswald"; src: url("assets/700-normal-80787391b94b.woff2"); font-weight: 700; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-#post { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: "Slab";
-  background: radial-gradient(80% 60% at 50% 42%, #f8eed6 0%, #ecdcb4 70%, #d9c493 100%); }
-.raios { position: absolute; left: 50%; top: 520px; width: 1800px; height: 1800px; transform: translate(-50%,-50%);
-  background: repeating-conic-gradient(from 0deg, rgba(200,35,30,.10) 0 7deg, transparent 7deg 15deg); }
-.topo { position: absolute; left: 0; top: 0; width: 100%; height: 300px; background: linear-gradient(180deg, #c8231e, #a5150f); border-bottom: 10px solid #1b1410; }
-.logo { position: absolute; left: 50%; top: 28px; width: 420px; height: 173px; transform: translateX(-50%); }
+#post { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: "Slab"; background: #1b1410; }
+.foto { position: absolute; inset: 0; width: 1080px; height: 1350px; object-fit: cover; }
+.somb-top { position: absolute; left: 0; top: 0; width: 100%; height: 440px; background: linear-gradient(180deg, rgba(10,6,4,.88) 0%, rgba(10,6,4,.6) 55%, rgba(10,6,4,0) 100%); }
+.somb-base { position: absolute; left: 0; bottom: 0; width: 100%; height: 520px; background: linear-gradient(0deg, rgba(10,6,4,.92) 0%, rgba(10,6,4,.75) 55%, rgba(10,6,4,0) 100%); }
+.logo { position: absolute; left: 50%; top: 34px; width: 330px; height: 136px; transform: translateX(-50%); }
 .logo div { position: absolute; inset: 0; -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat; }
-.logo .sh { background: #1b1410; transform: translate(5px,6px); } .logo .w { background: #fff8e6; }
-.sorteio { position: absolute; left: 0; top: 190px; width: 100%; text-align: center; font-family: "Anton"; font-size: 150px; line-height: 1; color: #f2c14e;
-  letter-spacing: 8px; text-shadow: 6px 6px 0 #1b1410; }
-.premio { position: absolute; left: 0; top: 330px; width: 100%; text-align: center; }
-.premio .p1 { font-family: "Oswald"; font-weight: 700; font-size: 40px; letter-spacing: 10px; color: #a5150f; }
-.premio .p2 { font-size: 92px; line-height: 1; color: #1b1410; text-shadow: 5px 5px 0 #c8231e; margin-top: 4px; }
-.premio .p3 { font-family: "Anton"; font-size: 54px; color: #e2731b; letter-spacing: 3px; margin-top: 6px; text-shadow: 3px 3px 0 #1b1410; }
-.ilus { position: absolute; left: 0; top: 560px; width: 1080px; height: 420px; }
-.regras { position: absolute; left: 70px; right: 70px; top: 985px; background: #1b1410; border-radius: 18px; padding: 26px 34px; color: #f6ecd2; box-shadow: 0 12px 0 #a5150f; }
-.regras h3 { font-family: "Anton"; font-size: 44px; letter-spacing: 4px; color: #f2c14e; text-align: center; margin-bottom: 10px; }
-.regras li { list-style: none; font-family: "Oswald"; font-weight: 600; font-size: 34px; letter-spacing: 1px; line-height: 1.35; display: flex; gap: 16px; align-items: center; }
-.regras li b { display: inline-flex; width: 50px; height: 50px; border-radius: 50%; background: #c8231e; color: #fff; align-items: center; justify-content: center; font-family: "Anton"; font-size: 30px; flex: none; }
+.logo .sh { background: #000; transform: translate(4px,5px); opacity: .7; } .logo .w { background: #fff8e6; }
+.sorteio { position: absolute; left: 0; top: 150px; width: 100%; text-align: center; font-family: "Anton"; font-size: 160px; line-height: 1; color: #f2c14e;
+  letter-spacing: 8px; text-shadow: 0 6px 0 #a5150f, 0 0 30px rgba(0,0,0,.6); }
+.premio { position: absolute; left: 0; bottom: 340px; width: 100%; text-align: center; }
+.premio .p1 { font-family: "Oswald"; font-weight: 700; font-size: 34px; letter-spacing: 10px; color: #fff8e6; text-shadow: 0 2px 8px #000; }
+.premio .p2 { font-family: "Anton"; font-size: 96px; line-height: 1; color: #fff; letter-spacing: 3px; text-shadow: 0 5px 0 #c8231e, 0 0 24px rgba(0,0,0,.7); margin-top: 4px; }
+.premio .p3 { font-family: "Anton"; font-size: 52px; color: #ffa62b; letter-spacing: 3px; text-shadow: 0 3px 0 #1b1410; margin-top: 2px; }
+.regras { position: absolute; left: 60px; right: 60px; bottom: 70px; background: rgba(200,35,30,.94); border-radius: 18px; padding: 20px 30px; color: #fff8e6; box-shadow: 0 10px 0 #6e0a0d; }
+.regras li { list-style: none; font-family: "Oswald"; font-weight: 600; font-size: 32px; letter-spacing: 1px; line-height: 1.4; display: flex; gap: 16px; align-items: center; }
+.regras li b { display: inline-flex; width: 46px; height: 46px; border-radius: 50%; background: #fff8e6; color: #c8231e; align-items: center; justify-content: center; font-family: "Anton"; font-size: 28px; flex: none; }
 .regras li em { font-style: normal; color: #f2c14e; }
-.rodape { position: absolute; left: 0; bottom: 22px; width: 100%; text-align: center; font-family: "Oswald"; font-weight: 600; font-size: 24px; letter-spacing: 3px; color: #5a4632; }
-.moldura { position: absolute; inset: 0; border: 14px solid #1b1410; box-shadow: inset 0 0 0 5px #c8231e; pointer-events: none; }
+.rodape { position: absolute; left: 0; bottom: 22px; width: 100%; text-align: center; font-family: "Oswald"; font-weight: 600; font-size: 22px; letter-spacing: 3px; color: rgba(255,248,230,.85); }
 </style></head><body><div id="post">
-<div class="raios"></div>
-<div class="topo"></div>
+<img class="foto" src="assets/combo.png" />
+<div class="somb-top"></div><div class="somb-base"></div>
 <div class="logo"><div class="sh"></div><div class="w"></div></div>
 <div class="sorteio">SORTEIO!</div>
 <div class="premio"><div class="p1">VALENDO UM</div><div class="p2">COMBO CAMPARI</div><div class="p3">+ SUCO DE LARANJA</div></div>
-<svg class="ilus" viewBox="0 0 1080 420">
-  <defs>
-    <linearGradient id="vid" x1="0" x2="1"><stop offset="0" stop-color="#7d0d10"/><stop offset=".35" stop-color="#d32026"/><stop offset=".55" stop-color="#e8424a"/><stop offset="1" stop-color="#6e0a0d"/></linearGradient>
-    <linearGradient id="caixa" x1="0" x2="1"><stop offset="0" stop-color="#e8861f"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#d9701a"/></linearGradient>
-    <linearGradient id="copo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d2e"/><stop offset="1" stop-color="#c8231e"/></linearGradient>
-  </defs>
-  <ellipse cx="540" cy="405" rx="420" ry="18" fill="rgba(27,20,16,.25)"/>
-  <!-- garrafa -->
-  <g transform="translate(250,0)">
-    <rect x="58" y="10" width="44" height="40" rx="6" fill="#1b1410"/>
-    <path d="M62 50 h36 v60 q0 30 40 60 q22 18 22 50 v170 q0 22 -22 22 h-116 q-22 0 -22 -22 v-170 q0 -32 22 -50 q40 -30 40 -60 z" fill="url(#vid)"/>
-    <rect x="12" y="215" width="136" height="110" rx="6" fill="#f6ecd2"/>
-    <rect x="12" y="215" width="136" height="16" fill="#1b1410"/><rect x="12" y="309" width="136" height="16" fill="#1b1410"/>
-    <text x="80" y="285" text-anchor="middle" font-family="Anton" font-size="38" fill="#c8231e">BITTER</text>
-    <path d="M30 140 q-6 60 0 220" stroke="rgba(255,255,255,.35)" stroke-width="10" fill="none" stroke-linecap="round"/>
-  </g>
-  <!-- caixa de suco -->
-  <g transform="translate(470,110)">
-    <path d="M10 40 L70 0 L130 40 Z" fill="#c96512"/>
-    <rect x="10" y="40" width="120" height="250" rx="6" fill="url(#caixa)"/>
-    <circle cx="70" cy="150" r="40" fill="#ff8a12" stroke="#fff3d6" stroke-width="8"/>
-    <g stroke="#fff3d6" stroke-width="4"><line x1="70" y1="110" x2="70" y2="190"/><line x1="30" y1="150" x2="110" y2="150"/><line x1="42" y1="122" x2="98" y2="178"/><line x1="98" y1="122" x2="42" y2="178"/></g>
-    <text x="70" y="250" text-anchor="middle" font-family="Anton" font-size="34" fill="#1b1410">SUCO</text>
-  </g>
-  <!-- copo -->
-  <g transform="translate(660,170)">
-    <path d="M0 0 h130 l-16 222 q-2 12 -14 12 h-70 q-12 0 -14 -12 z" fill="rgba(255,255,255,.55)" stroke="#1b1410" stroke-width="5"/>
-    <path d="M8 50 h114 l-12 170 q-2 8 -10 8 h-70 q-8 0 -10 -8 z" fill="url(#copo)"/>
-    <circle cx="118" cy="22" r="44" fill="#ffa62b" stroke="#ff8a12" stroke-width="8"/>
-    <g stroke="#ffe3a6" stroke-width="3"><line x1="118" y1="-14" x2="118" y2="58"/><line x1="82" y1="22" x2="154" y2="22"/></g>
-    <rect x="36" y="-70" width="10" height="190" rx="5" fill="#c8231e" transform="rotate(12 41 25)"/>
-  </g>
-  <!-- rodelas -->
-  <g transform="translate(860,330)"><circle r="44" fill="#ffa62b" stroke="#ff8a12" stroke-width="8"/><g stroke="#ffe3a6" stroke-width="3"><line x1="0" y1="-36" x2="0" y2="36"/><line x1="-36" y1="0" x2="36" y2="0"/><line x1="-26" y1="-26" x2="26" y2="26"/><line x1="26" y1="-26" x2="-26" y2="26"/></g></g>
-  <g transform="translate(200,355)"><circle r="34" fill="#ffa62b" stroke="#ff8a12" stroke-width="7"/><g stroke="#ffe3a6" stroke-width="3"><line x1="0" y1="-28" x2="0" y2="28"/><line x1="-28" y1="0" x2="28" y2="0"/></g></g>
-</svg>
-<div class="regras"><h3>COMO PARTICIPAR</h3><ul>
+<div class="regras"><ul>
   <li><b>1</b><span>COMENTE E <em>MARQUE 3 AMIGOS</em></span></li>
   <li><b>2</b><span>QUANTO MAIS COMENTAR, <em>MAIS CHANCES!</em></span></li>
   <li><b>3</b><span>RESULTADO <em>NO DIA DO EVENTO</em></span></li>
 </ul></div>
 <div class="rodape">PROIBIDO PARA MENORES DE 18 ANOS · BEBA COM MODERAÇÃO</div>
-<div class="moldura"></div>
 </div></body></html>
