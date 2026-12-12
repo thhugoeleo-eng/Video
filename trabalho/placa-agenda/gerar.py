@@ -32,6 +32,7 @@ placa = Image.open(f'{D}/placa.png').convert('RGB')
 W, H = placa.size
 dst = [(216, 50), (1716, 50), (1716, 822), (216, 822)]  # TL TR BR BL na foto (placa grande)
 if STORY: dst = [(110, 668), (1822, 668), (1822, 1587), (110, 1587)]
+if STORY and DATA == 'hoje': dst = [(110, 330), (1822, 330), (1822, 1249), (110, 1249)]
 dst = [(round(x * K), round(y * K)) for x, y in dst]
 src = [(0, 0), (W, 0), (W, H), (0, H)]
 def coeffs(pa, pb):
@@ -71,6 +72,7 @@ out.paste(warp, (0, 0), mask)
 PES = [380, 1552]          # centro de cada pé (x na foto)
 TOPO, CHAO, R = 818, 1385, 17
 if STORY: PES, TOPO, CHAO, R = [330, 1602], 1583, 1385 + EXT, 19
+if STORY and DATA == 'hoje': TOPO = 1245
 PES = [round(x * K) for x in PES]; TOPO, CHAO, R = round(TOPO * K), round(CHAO * K), round(R * K)
 H, W = foto.size[1], foto.size[0]
 cor = np.zeros((H, W, 3), np.float32); alfa = np.zeros((H, W), np.float32); somb = np.zeros((H, W), np.float32)
