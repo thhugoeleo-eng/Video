@@ -3,13 +3,14 @@
 Uso: python3 gerar.py  -> final/fincape-agenda-placa-feed.png"""
 import subprocess, os, sys, numpy as np
 DATA = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != '-' else ''
+EXTRA = next((a.split('=',1)[1] for a in sys.argv if a.startswith('q=')), '')
 STORY = len(sys.argv) > 2 and sys.argv[2] == 'story'
 EXT = 858 if STORY else 0  # altura extra no topo para 9:16
 K4 = '4k' in sys.argv  # saída 2160 px de largura
 from PIL import Image, ImageFilter, ImageEnhance
 D = os.path.dirname(os.path.abspath(__file__))
 js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:880}},deviceScaleFactor:{2 if K4 else 1}}});
-await p.goto('http://127.0.0.1:8765/placa.html?d={DATA}');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+await p.goto('http://127.0.0.1:8765/placa.html?d={DATA}{EXTRA}');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
 await p.locator('#placa').screenshot({{path:'{D}/placa.png'}});await b.close();}})();"""
 srv = subprocess.Popen(['python3', '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', D], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 import time; time.sleep(1)
@@ -110,7 +111,7 @@ fw, fh = out.size; ch = int(fw * 5 / 4)
 LW = 2160 if K4 else 1080
 feed = out.crop((0, 0, fw, ch)).resize((LW, LW * 5 // 4), Image.LANCZOS)
 os.makedirs(f'{D}/../../final', exist_ok=True)
-nome = (f'fincape-placa-{DATA}' if DATA else 'fincape-agenda-placa') + ('-4k' if K4 else '')
+nome = (f'fincape-placa-{DATA}' if DATA else 'fincape-agenda-placa') + ('-4k' if K4 else '') + ('-fundo' if 'sem' in EXTRA else '')
 if STORY:
     out.resize((LW, LW * 16 // 9), Image.LANCZOS).save(f'{D}/../../final/{nome}-story.png')
 else:
