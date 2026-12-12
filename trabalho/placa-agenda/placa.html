@@ -81,6 +81,6 @@ const d = new URLSearchParams(location.search).get("d");
 const q = new URLSearchParams(location.search);
 if (q.get("sem")) document.head.insertAdjacentHTML("beforeend", "<style>#ud{visibility:hidden}</style>");
 if (q.get("so")) document.head.insertAdjacentHTML("beforeend", "<style>#placa>*:not(.um){display:none!important} .um>*:not(#ud){visibility:hidden} #placa{background:transparent!important} body{background:transparent!important}</style>");
-if (d === "hoje") document.head.insertAdjacentHTML("beforeend", "<style>#us{font-size:70px;letter-spacing:6px;color:#c8231e;text-shadow:3px 3px 0 #1b1410;margin-top:10px}</style>");
+if (d === "hoje") document.head.insertAdjacentHTML("beforeend", "<style>#uc{display:none} #us{font-size:96px;letter-spacing:6px;color:#c8231e;text-shadow:4px 4px 0 #1b1410;margin-top:14px;font-family:Anton} #ul{font-size:84px;padding:10px 46px 8px;margin-top:18px;font-family:Anton;letter-spacing:4px}</style>");
 if (E[d]) { document.body.classList.add("uma"); ["ud","us","uc","ul"].forEach((id,i)=>document.getElementById(id).textContent=E[d][i]); }
 </script></body></html>
