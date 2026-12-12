@@ -5,9 +5,10 @@ import subprocess, os, sys, numpy as np
 DATA = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != '-' else ''
 STORY = len(sys.argv) > 2 and sys.argv[2] == 'story'
 EXT = 858 if STORY else 0  # altura extra no topo para 9:16
+K4 = '4k' in sys.argv  # saída 2160 px de largura
 from PIL import Image, ImageFilter, ImageEnhance
 D = os.path.dirname(os.path.abspath(__file__))
-js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:880}}}});
+js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:880}},deviceScaleFactor:{2 if K4 else 1}}});
 await p.goto('http://127.0.0.1:8765/placa.html?d={DATA}');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
 await p.locator('#placa').screenshot({{path:'{D}/placa.png'}});await b.close();}})();"""
 srv = subprocess.Popen(['python3', '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', D], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -24,10 +25,13 @@ if STORY:
     nova.paste(foto, (0, EXT)); topo_foto = foto.crop((0, 0, foto.width, 260))
     nova.paste(ceu.crop((0, EXT, foto.width, EXT + 260)), (0, EXT), Image.eval(grad, lambda v: 255 - v))
     foto = nova
+K = 2160 / foto.width if K4 else 1.0
+if K4: foto = foto.resize((2160, round(foto.height * K)), Image.LANCZOS)
 placa = Image.open(f'{D}/placa.png').convert('RGB')
 W, H = placa.size
 dst = [(216, 50), (1716, 50), (1716, 822), (216, 822)]  # TL TR BR BL na foto (placa grande)
 if STORY: dst = [(110, 668), (1822, 668), (1822, 1587), (110, 1587)]
+dst = [(round(x * K), round(y * K)) for x, y in dst]
 src = [(0, 0), (W, 0), (W, H), (0, H)]
 def coeffs(pa, pb):
     A = []
@@ -66,6 +70,7 @@ out.paste(warp, (0, 0), mask)
 PES = [380, 1552]          # centro de cada pé (x na foto)
 TOPO, CHAO, R = 818, 1385, 17
 if STORY: PES, TOPO, CHAO, R = [330, 1602], 1583, 1385 + EXT, 19
+PES = [round(x * K) for x in PES]; TOPO, CHAO, R = round(TOPO * K), round(CHAO * K), round(R * K)
 H, W = foto.size[1], foto.size[0]
 cor = np.zeros((H, W, 3), np.float32); alfa = np.zeros((H, W), np.float32); somb = np.zeros((H, W), np.float32)
 rng = np.random.default_rng(3)
@@ -90,7 +95,8 @@ for cx in PES:
     somb[TOPO:CHAO, cx + R + 4: cx + R + 30] = 0.35
 somb = np.asarray(Image.fromarray((somb * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), np.float32) / 255
 fm = Image.open(f'{D}/assets/frente-mask.png').convert('L')
-if STORY: pad = Image.new('L', foto.size, 0); pad.paste(fm, (0, EXT)); fm = pad
+if STORY: pad = Image.new('L', (fm.width, fm.height + EXT), 0); pad.paste(fm, (0, EXT)); fm = pad
+fm = fm.resize(foto.size, Image.LANCZOS)
 frente = np.asarray(fm, np.float32) / 255.0
 o = np.asarray(out, np.float32)
 o *= (1 - somb * (1 - frente))[..., None]
@@ -101,11 +107,12 @@ o = o * (1 - a[..., None]) + cor * a[..., None]
 out = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))
 # feed 4:5 (corta um pouco de baixo)
 fw, fh = out.size; ch = int(fw * 5 / 4)
-feed = out.crop((0, 0, fw, ch)).resize((1080, 1350), Image.LANCZOS)
+LW = 2160 if K4 else 1080
+feed = out.crop((0, 0, fw, ch)).resize((LW, LW * 5 // 4), Image.LANCZOS)
 os.makedirs(f'{D}/../../final', exist_ok=True)
-nome = (f'fincape-placa-{DATA}' if DATA else 'fincape-agenda-placa')
+nome = (f'fincape-placa-{DATA}' if DATA else 'fincape-agenda-placa') + ('-4k' if K4 else '')
 if STORY:
-    out.resize((1080, 1920), Image.LANCZOS).save(f'{D}/../../final/{nome}-story.png')
+    out.resize((LW, LW * 16 // 9), Image.LANCZOS).save(f'{D}/../../final/{nome}-story.png')
 else:
     feed.save(f'{D}/../../final/{nome}-feed.png')
 
