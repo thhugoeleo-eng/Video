@@ -47,6 +47,13 @@
   .sujeira { position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(70,50,30,.35) 100%),
                 linear-gradient(180deg, transparent 75%, rgba(70,50,30,.22) 100%); mix-blend-mode: multiply; }
+  /* ===== realismo forte ===== */
+  .topo, .nomes { filter: saturate(.8) hue-rotate(5deg); }
+  #placa { filter: sepia(.12); }
+  .emenda { position: absolute; top: 0; bottom: 0; width: 6px; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.18), rgba(0,0,0,.22)); }
+  .escorrido { position: absolute; width: 14px; border-radius: 0 0 7px 7px; filter: blur(1.6px); mix-blend-mode: multiply; }
+  .descasca { position: absolute; mix-blend-mode: normal; }
+  .reflexo { position: absolute; inset: 0; background: linear-gradient(170deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 28%); mix-blend-mode: screen; }
   .moldura { position: absolute; inset: 0; border: 14px solid #1b1410; box-shadow: inset 0 0 0 5px #c8231e; }
   .paraf { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e8e2d4, #8a8070 60%, #4a4236); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
   .desgaste { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .55; }
@@ -68,6 +75,14 @@
   <svg class="desgaste" style="opacity:.55; -webkit-mask-image: radial-gradient(75% 75% at 50% 50%, transparent 55%, #000 95%); mask-image: radial-gradient(75% 75% at 50% 50%, transparent 55%, #000 95%);" width="1640" height="880"><filter id="chip"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="21"/>
     <feColorMatrix values="0 0 0 0 0.62  0 0 0 0 0.58  0 0 0 0 0.52  0 0 0 -14 8.6"/></filter><rect width="100%" height="100%" filter="url(#chip)"/></svg>
   <div class="sujeira"></div>
+  <div class="emenda" style="left:546px"></div><div class="emenda" style="left:1093px"></div>
+  <svg class="descasca" style="left:0;top:0" width="1640" height="880"><defs><filter id="pe"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="5"/>
+<feColorMatrix values="0 0 0 0 0.56  0 0 0 0 0.55  0 0 0 0 0.53  0 0 0 -22 13.5"/></filter>
+<radialGradient id="rg" cx="50%" cy="50%" r="70%"><stop offset="66%" stop-color="#000"/><stop offset="100%" stop-color="#fff"/></radialGradient>
+<mask id="mk"><rect width="100%" height="100%" fill="url(#rg)"/></mask></defs>
+<rect width="100%" height="740" filter="url(#pe)" mask="url(#mk)"/></svg>
+  <svg class="escorridos" style="position:absolute;left:0;top:0;mix-blend-mode:multiply;filter:blur(1.4px)" width="1640" height="880"><polyline points="70,256 68.0,270 69.5,280 71.5,299 68.6,310 68.9,331 71.6,346 68.6,364 71.6,374" stroke="rgba(105,55,25,0.35)" stroke-width="4.6" stroke-linecap="round" fill="none"/><polyline points="180,258 177.9,279 180.9,299 178.4,316 178.9,341 177.5,360 180.4,379" stroke="rgba(105,55,25,0.33)" stroke-width="5.2" stroke-linecap="round" fill="none"/><polyline points="350,258 349.7,277 348.7,292 351.6,310 347.9,321 350.6,345 350.1,363 351.0,388 352.5,402 347.8,418 350.7,434" stroke="rgba(105,55,25,0.36)" stroke-width="5.2" stroke-linecap="round" fill="none"/><polyline points="505,258 505.7,278 507.0,294 506.7,307 503.9,324 503.1,341 504.0,356 502.7,366 507.0,378" stroke="rgba(105,55,25,0.36)" stroke-width="5.1" stroke-linecap="round" fill="none"/><polyline points="640,258 641.4,272 641.8,295 639.0,307 642.0,323 638.2,342 640.5,364 639.2,379 639.3,389" stroke="rgba(105,55,25,0.32)" stroke-width="4.1" stroke-linecap="round" fill="none"/><polyline points="810,258 810.4,277 812.4,301 812.1,324 807.8,337 811.2,348" stroke="rgba(105,55,25,0.45)" stroke-width="6.2" stroke-linecap="round" fill="none"/><polyline points="950,262 949.1,279 948.1,290 951.4,309 950.8,332 949.9,348" stroke="rgba(105,55,25,0.39)" stroke-width="7.6" stroke-linecap="round" fill="none"/><polyline points="1120,256 1119.7,279 1121.7,302 1118.4,327 1118.8,338 1120.1,355 1119.6,372 1118.2,390 1122.0,401 1120.3,421" stroke="rgba(105,55,25,0.26)" stroke-width="6.5" stroke-linecap="round" fill="none"/><polyline points="1260,262 1260.0,273 1259.7,285 1259.2,300 1261.5,325 1261.6,345 1260.8,361 1259.2,379 1262.3,401 1261.8,413" stroke="rgba(105,55,25,0.41)" stroke-width="9.8" stroke-linecap="round" fill="none"/><polyline points="1430,258 1431.3,272 1430.8,290 1431.9,301 1430.3,325 1432.1,347" stroke="rgba(105,55,25,0.47)" stroke-width="4.3" stroke-linecap="round" fill="none"/><polyline points="1555,256 1553.1,274 1556.9,296" stroke="rgba(105,55,25,0.29)" stroke-width="5.3" stroke-linecap="round" fill="none"/><polyline points="43,48 44,128 42,188 44,248" stroke="rgba(110,50,18,.75)" stroke-width="12" stroke-linecap="round" fill="none"/><polyline points="1597,48 1598,140 1596,209 1598,278" stroke="rgba(110,50,18,.75)" stroke-width="12" stroke-linecap="round" fill="none"/><polyline points="43,778 44,806 42,827 44,848" stroke="rgba(110,50,18,.75)" stroke-width="12" stroke-linecap="round" fill="none"/><polyline points="1597,778 1598,806 1596,827 1598,848" stroke="rgba(110,50,18,.75)" stroke-width="12" stroke-linecap="round" fill="none"/></svg>
+  <div class="reflexo"></div>
   <div class="moldura"></div>
   <div class="paraf" style="left:30px;top:30px"></div><div class="paraf" style="right:30px;top:30px"></div>
   <div class="paraf" style="left:30px;bottom:30px"></div><div class="paraf" style="right:30px;bottom:30px"></div>
