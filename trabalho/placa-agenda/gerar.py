@@ -47,11 +47,16 @@ mask = Image.new('L', placa.size, 255).transform(foto.size, Image.PERSPECTIVE, c
 warp = warp.filter(ImageFilter.GaussianBlur(0.8))
 warp = ImageEnhance.Color(warp).enhance(0.82)  # cores menos vivas, como a foto
 warp = ImageEnhance.Contrast(warp).enhance(0.92)
+if DATA == 'hoje':  # mais vivo e claro, no nível da foto
+    warp = ImageEnhance.Color(warp).enhance(1.25)
+    warp = ImageEnhance.Contrast(warp).enhance(1.12)
+    warp = ImageEnhance.Brightness(warp).enhance(1.1)
 sh = Image.new('L', foto.size, 0)
 a = np.zeros((foto.size[1], foto.size[0]), np.float32)
 ys = np.arange(foto.size[1])[:, None]
 a[:] = np.clip((ys - dst[1][1]) / 420.0, 0, 1)  # mais claro em cima, mais escuro embaixo (sombra da cobertura)
 shade = (1.04 - 0.24 * a)[..., None]  # céu nublado: mais claro em cima
+if DATA == 'hoje': shade = (1.03 - 0.10 * a)[..., None]
 w = np.asarray(warp, np.float32) * shade
 w += np.random.default_rng(7).normal(0, 4.0, w.shape)
 warp = Image.fromarray(np.clip(w, 0, 255).astype(np.uint8))
