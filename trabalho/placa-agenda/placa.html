@@ -74,12 +74,13 @@
 </div><script>
 const E = {
   cg: ["12/12", "SÁBADO · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
-  hoje: ["É HOJE!", "SÁBADO 12/12 · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
+  hoje: ["É HOJE!", "A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
   rv: ["19/12", "SÁBADO · A PARTIR DAS 20H", "RIO VERDE - MS", "PONTO DOS AMIGOS"],
   bv: ["20/12", "DOMINGO · A PARTIR DAS 14H", "BELA VISTA - MS", "TATERSAL · PARQUE DE EXPOSIÇÕES"] };
 const d = new URLSearchParams(location.search).get("d");
 const q = new URLSearchParams(location.search);
 if (q.get("sem")) document.head.insertAdjacentHTML("beforeend", "<style>#ud{visibility:hidden}</style>");
 if (q.get("so")) document.head.insertAdjacentHTML("beforeend", "<style>#placa>*:not(.um){display:none!important} .um>*:not(#ud){visibility:hidden} #placa{background:transparent!important} body{background:transparent!important}</style>");
+if (d === "hoje") document.head.insertAdjacentHTML("beforeend", "<style>#us{font-size:70px;letter-spacing:6px;color:#c8231e;text-shadow:3px 3px 0 #1b1410;margin-top:10px}</style>");
 if (E[d]) { document.body.classList.add("uma"); ["ud","us","uc","ul"].forEach((id,i)=>document.getElementById(id).textContent=E[d][i]); }
 </script></body></html>
