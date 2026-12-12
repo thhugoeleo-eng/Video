@@ -24,3 +24,5 @@ final/work-*/
 !trabalho/*/assets/*.mp4
 final/*previa*.mp4
 trabalho/belavista-chamada3/assets/chamada.mp4
+# Modelos de IA baixados (grandes, baixe de novo com o requirements e os links do README dos modelos)
+modelos/

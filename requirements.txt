@@ -1,4 +1,18 @@
-# Transcrição local com Whisper (via faster-whisper, sem PyTorch)
+# Transcrição local com Whisper (via faster-whisper)
 faster-whisper==1.2.1
 # PyAV 19 quebra o faster-whisper 1.2.1 (erro "metadata_errors")
 av<19
+
+# PyTorch só para processador (sem placa de vídeo). Instale antes, assim:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# MediaPipe precisa no Linux de: apt-get install -y libegl1 libgles2
+
+opencv-python          # YuNet: acha o rosto em cada quadro
+mediapipe              # pontos do rosto, das mãos e do corpo
+transformers           # Depth Anything V2 (profundidade) e CLAP (achar som pela descrição)
+huggingface_hub
+einops
+timm
+librosa                # lê o áudio para o CLAP
+soundfile
+ben2 @ git+https://github.com/PramaLLC/BEN2.git   # tira o fundo sem tela verde
