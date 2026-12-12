@@ -33,6 +33,14 @@
     border-top: 10px solid #1b1410; display: flex; align-items: center; justify-content: center; gap: 30px;
     font-family: "Anton"; font-size: 60px; letter-spacing: 3px; color: #fff8e6; text-shadow: 3px 3px 0 #1b1410; }
   .nomes i { font-style: normal; color: #f2c14e; font-size: 40px; }
+  /* modo uma data só */
+  body.uma .cols, body.uma .ag { display: none; }
+  .um { display: none; position: absolute; left: 0; top: 268px; width: 100%; text-align: center; }
+  body.uma .um { display: block; }
+  .um .d { font-size: 230px; line-height: .9; color: #1b1410; text-shadow: 9px 9px 0 #c8231e; }
+  .um .s { font-family: "Oswald"; font-weight: 700; font-size: 48px; letter-spacing: 8px; color: #a5150f; margin-top: 6px; }
+  .um .c { font-family: "Anton"; font-size: 96px; line-height: 1; color: #1b1410; margin-top: 4px; letter-spacing: 2px; }
+  .um .l { display: inline-block; margin-top: 10px; padding: 6px 26px 4px; background: #1b1410; color: #f6ecd2; font-family: "Oswald"; font-weight: 600; font-size: 38px; letter-spacing: 4px; border-radius: 4px; }
   .moldura { position: absolute; inset: 0; border: 14px solid #1b1410; box-shadow: inset 0 0 0 5px #c8231e; }
   .paraf { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e8e2d4, #8a8070 60%, #4a4236); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
   .desgaste { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .55; }
@@ -47,10 +55,18 @@
     <div class="col"><div class="data">19/12</div><div class="sem">SÁBADO · 20H</div><div class="cid">RIO VERDE</div><div class="loc">PONTO DOS AMIGOS</div></div>
     <div class="col"><div class="data">20/12</div><div class="sem">DOMINGO · 14H</div><div class="cid">BELA VISTA</div><div class="loc">TATERSAL · PQ. EXPOSIÇÕES</div></div>
   </div>
+  <div class="um"><div class="d" id="ud"></div><div class="s" id="us"></div><div class="c" id="uc"></div><div class="l" id="ul"></div></div>
   <div class="nomes">PAULO FIAPO <i>★</i> JOÃO PAULO <i>★</i> THIAGO &amp; VINICIUS</div>
   <svg class="desgaste" width="1640" height="880"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="9"/>
     <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 -1.6 1.05"/></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>
   <div class="moldura"></div>
   <div class="paraf" style="left:30px;top:30px"></div><div class="paraf" style="right:30px;top:30px"></div>
   <div class="paraf" style="left:30px;bottom:30px"></div><div class="paraf" style="right:30px;bottom:30px"></div>
-</div></body></html>
+</div><script>
+const E = {
+  cg: ["12/12", "SÁBADO · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
+  rv: ["19/12", "SÁBADO · A PARTIR DAS 20H", "RIO VERDE - MS", "PONTO DOS AMIGOS"],
+  bv: ["20/12", "DOMINGO · A PARTIR DAS 14H", "BELA VISTA - MS", "TATERSAL · PARQUE DE EXPOSIÇÕES"] };
+const d = new URLSearchParams(location.search).get("d");
+if (E[d]) { document.body.classList.add("uma"); ["ud","us","uc","ul"].forEach((id,i)=>document.getElementById(id).textContent=E[d][i]); }
+</script></body></html>

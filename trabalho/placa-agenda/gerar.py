@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Renderiza a placa (placa.html) e aplica em perspectiva sobre a placa do bar na foto.
 Uso: python3 gerar.py  -> final/fincape-agenda-placa-feed.png"""
-import subprocess, os, numpy as np
+import subprocess, os, sys, numpy as np
+DATA = sys.argv[1] if len(sys.argv) > 1 else ''
 from PIL import Image, ImageFilter, ImageEnhance
 D = os.path.dirname(os.path.abspath(__file__))
 js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1640,height:880}}}});
-await p.goto('http://127.0.0.1:8765/placa.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+await p.goto('http://127.0.0.1:8765/placa.html?d={DATA}');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
 await p.locator('#placa').screenshot({{path:'{D}/placa.png'}});await b.close();}})();"""
 srv = subprocess.Popen(['python3', '-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', D], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 import time; time.sleep(1)
@@ -87,6 +88,6 @@ out = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8))
 fw, fh = out.size; ch = int(fw * 5 / 4)
 feed = out.crop((0, 0, fw, ch)).resize((1080, 1350), Image.LANCZOS)
 os.makedirs(f'{D}/../../final', exist_ok=True)
-feed.save(f'{D}/../../final/fincape-agenda-placa-feed.png')
-out.crop((300, 0, 1800, 950)).save(f'{D}/zoom.png')
+feed.save(f'{D}/../../final/' + (f'fincape-placa-{DATA}-feed.png' if DATA else 'fincape-agenda-placa-feed.png'))
+
 print('ok')
