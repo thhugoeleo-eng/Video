@@ -38,15 +38,16 @@ c = coeffs(dst, src)
 warp = placa.transform(foto.size, Image.PERSPECTIVE, c, Image.BICUBIC)
 mask = Image.new('L', placa.size, 255).transform(foto.size, Image.PERSPECTIVE, c, Image.BICUBIC).filter(ImageFilter.GaussianBlur(0.8))
 # integra à luz da foto: leve suavização, sombra do topo e um pouco de ruído
-warp = warp.filter(ImageFilter.GaussianBlur(0.7))
+warp = warp.filter(ImageFilter.GaussianBlur(0.8))
+warp = ImageEnhance.Color(warp).enhance(0.82)  # cores menos vivas, como a foto
 warp = ImageEnhance.Contrast(warp).enhance(0.92)
 sh = Image.new('L', foto.size, 0)
 a = np.zeros((foto.size[1], foto.size[0]), np.float32)
 ys = np.arange(foto.size[1])[:, None]
 a[:] = np.clip((ys - dst[1][1]) / 420.0, 0, 1)  # mais claro em cima, mais escuro embaixo (sombra da cobertura)
-shade = (1 - 0.18 * a)[..., None]
+shade = (1.04 - 0.24 * a)[..., None]  # céu nublado: mais claro em cima
 w = np.asarray(warp, np.float32) * shade
-w += np.random.default_rng(7).normal(0, 3.0, w.shape)
+w += np.random.default_rng(7).normal(0, 4.0, w.shape)
 warp = Image.fromarray(np.clip(w, 0, 255).astype(np.uint8))
 out = foto.copy()
 # sombra da placa na fachada
@@ -54,6 +55,12 @@ from PIL import ImageDraw
 sombra = Image.new('L', foto.size, 0); ImageDraw.Draw(sombra).polygon([(x + 18, y + 26) for x, y in dst], fill=150)
 sombra = sombra.filter(ImageFilter.GaussianBlur(22))
 out = Image.composite(Image.new('RGB', foto.size, (10, 8, 6)), out, sombra)
+# espessura da chapa: aba inferior escura vista de baixo
+x0, x1, yb = dst[3][0], dst[2][0], dst[3][1]
+aba = Image.new('RGB', (x1 - x0, 20)); ImageDraw.Draw(aba)
+for i in range(20):
+    ImageDraw.Draw(aba).line([(0, i), (x1 - x0, i)], fill=(int(48 - i), int(44 - i), int(40 - i)))
+out.paste(aba, (x0, yb - 2))
 out.paste(warp, (0, 0), mask)
 # pés de metal: cano redondo galvanizado, sem travessa, integrado à luz da foto
 PES = [380, 1552]          # centro de cada pé (x na foto)
