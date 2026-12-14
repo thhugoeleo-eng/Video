@@ -13,7 +13,8 @@ for i, ((n, s), a, b) in enumerate(zip(CENAS, CORTES, CORTES[1:])):
     f = next(B + x for x in os.listdir(B) if x.startswith(n))
     ss = a if s == 'sync' else s; d = b - a
     hdr = 'arib' in subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout
-    vf = (TM if hdr else '') + 'scale=2160:3840:flags=lanczos,fps=30,format=yuv420p'
+    lut = 'format=rgb24,lut3d=assets/lut/PGS_Film_Standard_02.cube,' if n.startswith('IMG_') else ''  # LUT só nos do iPhone (os A001 já vêm com cor)
+    vf = (TM if hdr else '') + lut + 'scale=2160:3840:flags=lanczos,fps=30,format=yuv420p'
     o = f'cortes/{i:02d}.mp4'; lista.append(o)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.3f}', '-i', f, '-t', f'{d:.3f}', '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', o], check=True)
     print(f'cena {i+1}/{len(CENAS)} pronta ({n} {d:.2f}s)', flush=True)
