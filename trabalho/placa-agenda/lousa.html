@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><style>
+@font-face { font-family: "Giz"; src: url("assets/caveatbrush.woff2"); }
+@font-face { font-family: "Marker"; src: url("assets/permanentmarker.woff2"); }
+@font-face { font-family: "Oswald"; src: url("assets/600-normal-80787391b94b.woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#placa { position: relative; width: 1640px; height: 880px; overflow: hidden;
+  background: linear-gradient(90deg, #5a3a1e, #7a5230 15%, #6a4527 50%, #7d5532 85%, #5a3a1e); }
+#placa::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 23px); }
+.lousa { position: absolute; inset: 36px; border-radius: 6px; overflow: hidden;
+  background: radial-gradient(90% 90% at 50% 45%, #2f3a35 0%, #222b27 70%, #1a211e 100%); box-shadow: inset 0 0 40px rgba(0,0,0,.7); }
+.po { position: absolute; inset: 0; opacity: .5; }
+.conteudo { position: absolute; inset: 0; text-align: center; color: #f2efe6; font-family: "Giz"; }
+.logo { position: absolute; left: 50%; top: 26px; width: 380px; height: 157px; transform: translateX(-50%);
+  -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat; background: #f2efe6; opacity: .95; }
+.ag { position: absolute; left: 0; top: 182px; width: 100%; font-family: "Marker"; font-size: 46px; letter-spacing: 6px; color: #f6c34a; }
+.cols { position: absolute; left: 40px; right: 40px; top: 260px; display: flex; justify-content: space-around; }
+.col { width: 480px; }
+.d { font-family: "Marker"; font-size: 120px; line-height: 1; color: #fff; }
+.s { font-size: 50px; color: #f6c34a; margin-top: 6px; }
+.c { font-family: "Marker"; font-size: 42px; white-space: nowrap; color: #ff6b5e; margin-top: 4px; }
+.l { font-size: 48px; color: #f2efe6; margin-top: 4px; text-decoration: underline wavy rgba(246,195,74,.8); text-underline-offset: 10px; }
+.nomes { position: absolute; left: 0; bottom: 34px; width: 100%; font-family: "Giz"; font-size: 54px; color: #f2efe6; }
+.nomes i { font-style: normal; color: #f6c34a; margin: 0 16px; }
+.risco { position: absolute; left: 140px; right: 140px; bottom: 118px; height: 4px; background: rgba(242,239,230,.55); border-radius: 4px; }
+</style></head><body><div id="placa"><div class="lousa">
+<svg class="po" width="1568" height="808"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.05" numOctaves="3" seed="4"/>
+<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 -0.12"/></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>
+<div class="conteudo">
+<div class="logo"></div><div class="ag">~ AGENDA DE DEZEMBRO ~</div>
+<div class="cols">
+ <div class="col"><div class="d">12/12</div><div class="s">sábado · 14h</div><div class="c">CAMPO GRANDE-MS</div><div class="l">Bar do Célio</div></div>
+ <div class="col"><div class="d">19/12</div><div class="s">sábado · 14h</div><div class="c">CAMPO GRANDE-MS</div><div class="l">Bar do Célio</div></div>
+ <div class="col"><div class="d">20/12</div><div class="s">domingo · 14h</div><div class="c">BELA VISTA-MS</div><div class="l">Tatersal</div></div>
+</div>
+<div class="risco"></div>
+<div class="nomes">Paulo Fiapo <i>★</i> João Paulo <i>★</i> Thiago &amp; Vinicius</div>
+</div></div></div></body></html>
