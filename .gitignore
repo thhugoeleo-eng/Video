@@ -24,3 +24,7 @@ final/work-*/
 !trabalho/*/assets/*.mp4
 final/*previa*.mp4
 trabalho/belavista-chamada3/assets/chamada.mp4
+
+# material bruto e miniaturas da chamada 4
+trabalho/celio-chamada4/bruto/
+trabalho/celio-chamada4/thumbs/
