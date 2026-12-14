@@ -75,7 +75,7 @@ const E = {
 const q = new URLSearchParams(location.search), d = q.get("d");
 const css = t => document.head.insertAdjacentHTML("beforeend", "<style>" + t + "</style>");
 if (q.get("sem")) css("#ud{visibility:hidden}");
-if (d === "cg19" && q.get("st")) css("#uc{display:none} #us{display:table;margin:18px auto 4px;font-size:64px;letter-spacing:6px;color:#fff;background:#d0201b;padding:8px 34px 4px} #ul{font-size:84px;padding:10px 46px 8px;margin-top:20px;font-family:Anton;letter-spacing:4px}");
+if ((d === "cg19" || d === "bv") && q.get("st")) css("#uc{display:none} #us{display:table;margin:18px auto 4px;font-size:64px;letter-spacing:6px;color:#fff;background:#d0201b;padding:8px 34px 4px} #ul{font-size:84px;padding:10px 46px 8px;margin-top:20px;font-family:Anton;letter-spacing:4px}");
 if (d === "hoje") css("#uc{display:none} #us{font-size:96px;letter-spacing:6px;color:#111;margin-top:14px;font-family:Anton} #ul{font-size:84px;padding:10px 46px 8px;margin-top:18px;font-family:Anton;letter-spacing:4px}");
-if (E[d]) { document.body.classList.add("uma"); ["ud","us","uc","ul"].forEach((id,i)=>document.getElementById(id).textContent=E[d][i]); }
+if (E[d]) { document.body.classList.add("uma"); ["ud","us","uc","ul"].forEach((id,i)=>document.getElementById(id).textContent=E[d][i]); if (d === "bv" && q.get("st")) document.getElementById("ul").textContent = "TATERSAL"; }
 </script></body></html>
