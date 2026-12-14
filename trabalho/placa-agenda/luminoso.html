@@ -3,12 +3,29 @@
 @font-face { font-family: "Slab"; src: url("assets/alfaslabone.woff2"); }
 @font-face { font-family: "Oswald"; src: url("assets/700-normal-80787391b94b.woff2"); font-weight: 700; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-#placa { position: relative; width: 1640px; height: 880px; overflow: hidden; border-radius: 10px;
-  background: linear-gradient(180deg, #3a3d42, #1d1f22); padding: 22px; }
+#placa { position: relative; width: 1640px; height: 880px; overflow: hidden; border-radius: 12px;
+  /* perfil de alumínio escovado, com chanfro */
+  background: linear-gradient(180deg, #8d9197 0%, #5d6168 6%, #3b3e43 45%, #26282c 92%, #17181b 100%); }
+#placa::before { content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none;
+  box-shadow: inset 0 3px 2px rgba(255,255,255,.55), inset 0 -4px 3px rgba(0,0,0,.6), inset 3px 0 2px rgba(255,255,255,.25), inset -3px 0 2px rgba(0,0,0,.45);
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
+#placa::after { content: ""; position: absolute; inset: 14px; border-radius: 6px; pointer-events: none;
+  box-shadow: 0 -2px 2px rgba(0,0,0,.7), 0 2px 1px rgba(255,255,255,.25); }
 .caixa { position: absolute; inset: 22px; border-radius: 4px; overflow: hidden;
-  background: radial-gradient(80% 70% at 50% 45%, #ffffff 0%, #fbf8f0 55%, #ebe5d6 100%); box-shadow: inset 0 0 60px rgba(255,240,200,.9), 0 0 50px rgba(255,250,230,.35); }
-.faixa { position: absolute; left: 0; top: 0; width: 100%; height: 210px; background: #d0201b; }
-.faixa2 { position: absolute; left: 0; bottom: 0; width: 100%; height: 110px; background: #d0201b; }
+  background: radial-gradient(80% 75% at 50% 48%, #fffefa 0%, #f8f3e6 55%, #e2dac6 100%); }
+.faixa { position: absolute; left: 0; top: 0; width: 100%; height: 210px; background: radial-gradient(70% 140% at 50% 60%, #e2312a 0%, #c81d18 60%, #a31511 100%); }
+.faixa2 { position: absolute; left: 0; bottom: 0; width: 100%; height: 110px; background: radial-gradient(70% 160% at 50% 40%, #e2312a 0%, #c81d18 60%, #a31511 100%); }
+/* camadas de realismo: lâmpadas atrás do acrílico, textura, sujeira, reflexo e sombra do perfil */
+.lamp { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: .9;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.0) 0px, rgba(255,255,255,.55) 70px, rgba(255,255,255,.0) 140px, rgba(0,0,0,.10) 210px, rgba(255,255,255,0) 280px); }
+.vinheta { position: absolute; inset: 0; background: radial-gradient(85% 95% at 50% 45%, transparent 60%, rgba(60,45,25,.28) 100%); mix-blend-mode: multiply; }
+.textura { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .4; }
+.sujo { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; mix-blend-mode: multiply;
+  background: linear-gradient(0deg, rgba(80,60,35,.35), transparent); }
+.reflexo { position: absolute; inset: 0; mix-blend-mode: screen;
+  background: linear-gradient(118deg, transparent 18%, rgba(255,255,255,.22) 24%, rgba(255,255,255,.05) 30%, transparent 33%, transparent 62%, rgba(255,255,255,.10) 66%, transparent 70%); }
+.borda { position: absolute; inset: 0; box-shadow: inset 0 16px 18px -8px rgba(0,0,0,.45), inset 0 -10px 14px -8px rgba(0,0,0,.35), inset 12px 0 14px -8px rgba(0,0,0,.3), inset -12px 0 14px -8px rgba(0,0,0,.3); }
+.rebite { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d8dade, #6b6f75 60%, #2b2d31); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
 .logo { position: absolute; left: 50%; top: 22px; width: 400px; height: 165px; transform: translateX(-50%);
   -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat; background: #fff; }
 .ag { position: absolute; top: 85px; font-family: "Oswald"; font-weight: 700; font-size: 40px; letter-spacing: 8px; color: #fff; }
@@ -40,8 +57,16 @@ body.uma .um { display: block; }
 </div>
 <div class="um"><div class="d" id="ud"></div><div class="s" id="us"></div><div class="c" id="uc"></div><div class="l" id="ul"></div></div>
 <div class="nomes">PAULO FIAPO <i>★</i> JOÃO PAULO <i>★</i> THIAGO &amp; VINICIUS</div>
-<div class="brilho"></div>
-</div></div><script>
+<div class="lamp"></div><div class="vinheta"></div>
+<svg class="textura" width="1596" height="836"><filter id="t"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+<feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0.35 0"/></filter><rect width="100%" height="100%" filter="url(#t)"/>
+<filter id="m"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="3" seed="11"/>
+<feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.3  0 0 0 -1.2 0.42"/></filter><rect width="100%" height="100%" filter="url(#m)"/></svg>
+<div class="sujo"></div><div class="reflexo"></div><div class="borda"></div>
+</div>
+<div class="rebite" style="left:5px;top:5px"></div><div class="rebite" style="right:5px;top:5px"></div><div class="rebite" style="left:5px;bottom:5px"></div><div class="rebite" style="right:5px;bottom:5px"></div>
+<div class="rebite" style="left:814px;top:5px"></div><div class="rebite" style="left:814px;bottom:5px"></div>
+</div><script>
 const E = {
   cg: ["12/12", "SÁBADO · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
   hoje: ["É HOJE!", "A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
