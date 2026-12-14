@@ -82,13 +82,10 @@
       <img id="dj-a" class="a dj" style="left:30px;top:540px;width:540px" src="assets/f_antony.png" alt="DJ Antony" />
       <img id="dj-l" class="a dj" style="left:500px;top:640px;width:560px" src="assets/f_lino.png" alt="DJ Lino Mascarado" />
       <div id="hB" class="a hd"><span class="pill">SHOW NACIONAL</span></div>
-      <div id="hC" class="a hd" style="top:1296px"><span class="pill">AFTER</span></div>
-      <div id="tA" class="a tt" style="top:1390px"><span class="t">DUBLÊ DE SOLTEIRA</span></div>
-      <img id="lJM" class="a lg2" style="left:270px;top:1372px;width:540px;transform-origin:50% 0" src="assets/jmv_logo_full.png" alt="Juan Marcus &amp; Vinícius" />
-      <img id="lTV" class="a lg2" style="left:180px;top:1478px;width:720px;transform-origin:50% 0" src="assets/f_tv_logo.png" alt="Thiago &amp; Vinicius" />
-      <img id="lAN" class="a lg2" style="left:158px;top:1546px;height:52px" src="assets/f_antony_logo.png" alt="DJ Antony" />
-      <img id="lLI" class="a lg2" style="left:726px;top:1538px;height:68px" src="assets/f_lino_logo.png" alt="DJ Lino Mascarado" />
-      <span id="d1" class="a dot2" style="left:362px;top:1544px">•</span><span id="d2" class="a dot2" style="left:698px;top:1544px">•</span>
+      <div id="hC" class="a hd"><span class="pill">AFTER</span></div>
+      <img id="lJM" class="a lg2" style="left:270px;top:1372px;width:540px" src="assets/jmv_logo_full.png" alt="Juan Marcus &amp; Vinícius" />
+      <img id="lTV" class="a lg2" style="left:180px;top:1478px;width:720px" src="assets/f_tv_logo.png" alt="Thiago &amp; Vinicius" />
+      <div id="lC" class="a lgo" style="top:1380px"><img style="height:78px" src="assets/f_antony_logo.png" alt="DJ Antony" /><span class="dot">•</span><img style="height:110px" src="assets/f_lino_logo.png" alt="DJ Lino Mascarado" /></div>
       <div id="barra" class="a"><svg id="toptit" style="position:absolute;left:110px;top:175px" width="860" height="150" viewBox="0 0 860 150"><text x="430" y="100" font-family="Rye" font-size="42" fill="#ece0f6" text-anchor="middle">ÚLTIMA VIOLADA DO ANO</text><line x1="160" y1="124" x2="700" y2="124" stroke="#b25caa" stroke-width="4"/><text x="138" y="136" font-size="34" fill="#b25caa" text-anchor="middle">★</text><text x="722" y="136" font-size="34" fill="#b25caa" text-anchor="middle">★</text></svg><div class="dt"><em>SÁBADO</em><b>26</b><span>DEZ</span></div><img class="lg" src="assets/logo_b.png" alt="Violada T&amp;V" /><img class="ad" src="assets/adega_w.png" alt="Adega Nº1" /></div>
       <div id="inf" class="a"><div class="tel">INFORMAÇÕES: <b>(67) 99690-1001</b></div><div class="cg">CAMPO GRANDE - MS</div></div>
       <div id="fimwrap" class="a" style="z-index:20;left:0;top:0;width:1080px;height:1920px"><div id="fim" data-composition-id="fim" data-composition-src="compositions/fim.html" data-start="35.70" data-duration="7.46" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div></div>
@@ -114,33 +111,28 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       const A = 16.40, B = 31.07, F = 35.70;
-      tl.set(["#hB", "#hC", "#lJM", "#lAN", "#lLI", "#d1", "#d2", "#dj-a", "#dj-l"], { opacity: 0 }, 0);
-            tl.fromTo("#bg-bokeh", { y: 40 }, { y: -120, duration: 43.16, ease: "none" }, 0);
+      tl.set(["#hB", "#hC", "#lJM", "#lC", "#dj-a", "#dj-l"], { opacity: 0 }, 0);
+      tl.fromTo("#bg-bokeh", { y: 40 }, { y: -120, duration: 43.16, ease: "none" }, 0);
       tl.fromTo("#bg-tree", { scale: 1.1, opacity: 0 }, { scale: 1, opacity: 0.32, duration: 2, ease: "power2.out" }, 0);
       tl.fromTo("#card", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
       tl.fromTo("#barra", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
       tl.fromTo("#inf", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
-      tl.fromTo("#tA", { opacity: 0, y: 40, scale: 1.15 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 0.1);
       tl.fromTo("#lTV", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, 0.3);
-      tl.to("#tA", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, A - 0.2);
+      tl.to("#lTV", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, A - 0.2);
       tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, A);
       tl.fromTo("#glitch", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, A);
       tl.fromTo("#mus", { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, A);
-      tl.to("#lTV", { y: 108, scale: 0.5556, duration: 0.5, ease: "power3.inOut" }, A - 0.1);
       tl.fromTo("#hB", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, A + 0.05);
-      tl.fromTo("#lJM", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, A + 0.2);
-      tl.to("#hB", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, B - 0.2);
+      tl.fromTo("#lJM", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, A + 0.2);
+      tl.to(["#hB", "#lJM"], { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, B - 0.2);
       tl.to("#card", { opacity: 0, duration: 0.25, ease: "power2.in" }, B - 0.2);
-      tl.to("#lJM", { y: -12, scale: 0.8519, duration: 0.5, ease: "power3.inOut" }, B);
-      tl.to("#lTV", { y: 74, scale: 0.4167, duration: 0.5, ease: "power3.inOut" }, B);
       tl.fromTo("#djglow", { opacity: 0 }, { opacity: 1, duration: 0.6 }, B);
       tl.fromTo("#hC", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, B + 0.05);
       tl.fromTo("#dj-a", { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, B + 0.3);
-      tl.fromTo(["#lAN", "#d1"], { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, B + 0.5);
       tl.fromTo("#dj-l", { opacity: 0, y: 500 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", immediateRender: false }, B + 0.8);
-      tl.fromTo(["#lLI", "#d2"], { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, B + 1.0);
+      tl.fromTo("#lC", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, B + 0.4);
       tl.fromTo("#bigflash", { opacity: 0 }, { opacity: 0.9, duration: 0.12 }, F - 0.12);
-      tl.to(["#barra", "#hC", "#lJM", "#lTV", "#lAN", "#lLI", "#d1", "#d2", "#inf", "#dj-a", "#dj-l", "#djglow"], { opacity: 0, duration: 0.1 }, F);
+      tl.to(["#barra", "#hC", "#lC", "#inf", "#dj-a", "#dj-l", "#djglow"], { opacity: 0, duration: 0.1 }, F);
       tl.to("#bigflash", { opacity: 0, duration: 0.3 }, F);
       window.__timelines["main"] = tl;
     </script>
