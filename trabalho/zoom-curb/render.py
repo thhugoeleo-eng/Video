@@ -29,7 +29,7 @@ def smooth(y, w=7):
 Z = np.exp(smooth(np.log(np.interp(tt, t, s))))
 CX = smooth(np.interp(tt, t, cx), 11); CY = smooth(np.interp(tt, t, cy), 11)
 Z = np.maximum(Z, 1.0)
-FZ, FCX, FCY, FT = 2.47, 0.589, 0.533, 19.73  # quadro congelado
+FZ, FCX, FCY, FT = 2.47, 0.590, 0.535, 19.792  # quadro congelado (o mesmo do amigo, sem borrão)
 
 def warp(img, z, cx, cy):
     vw, vh = RW / z, RH / z
@@ -64,7 +64,7 @@ N = int(round(T_END * FPS)); fsz = RW * RH * 3
 cur_i, cur = -1, None; freeze = None
 def frame_at(ts):
     global cur_i, cur
-    j = int(np.abs(np.array(pts) - ts).argmin())
+    j = int(np.abs(np.array(pts) - ts).argmin()) if ts != FT else int(np.argmin(np.abs(np.array(pts) - FT)))
     while cur_i < j:
         b = raw.stdout.read(fsz); cur = np.frombuffer(b, np.uint8).reshape(RH, RW, 3); cur_i += 1
     return cur
