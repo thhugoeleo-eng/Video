@@ -36,7 +36,11 @@ def warp(img, z, cx, cy):
     x0 = min(max(cx * RW - vw / 2, 0), RW - vw); y0 = min(max(cy * RH - vh / 2, 0), RH - vh)
     k = OW / vw
     M = np.float32([[k, 0, -x0 * k], [0, k, -y0 * k]])
-    return cv2.warpAffine(img, M, (OW, OH), flags=cv2.INTER_LANCZOS4 if MODE == 'final' else cv2.INTER_AREA)
+    out = cv2.warpAffine(img, M, (OW, OH), flags=cv2.INTER_LANCZOS4 if MODE == 'final' else cv2.INTER_AREA)
+    # nitidez proporcional à ampliação (o CapCut do amigo também aplica nitidez)
+    sig = 1.5 * z * OW / RW; amt = 0.4 + 0.25 * (z - 1)
+    bl = cv2.GaussianBlur(out, (0, 0), sig)
+    return cv2.addWeighted(out, 1 + amt, bl, -amt, 0)
 
 def card(l1, l2):
     im = Image.new('RGB', (OW, OH), (0, 0, 0)); d = ImageDraw.Draw(im)
