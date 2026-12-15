@@ -4,7 +4,9 @@ import numpy as np, cv2
 from PIL import Image
 rng = np.random.default_rng(7)
 REF = '/root/.claude/uploads/ff29e2e1-3287-53d4-ac91-d038afd8cfeb/967fabeb-image.jpg'
-img = cv2.imread('orig/crop.jpg').astype(np.float32) / 255          # 4284x4020, BGR
+import os
+ROUPAS = os.path.exists('orig/roupas70.jpg')
+img = cv2.imread('orig/roupas70.jpg' if ROUPAS else 'orig/crop.jpg').astype(np.float32) / 255          # 4284x4020, BGR
 H, W = img.shape[:2]
 ref = cv2.imread(REF).astype(np.float32) / 255
 # referência -> original (estimado por pontos em comum); original recortado em y=845
@@ -42,6 +44,7 @@ pecas = {
     'calca3': calca & ~c1 & (xs >= 0.53) & (xs < 0.665),
     'bone1': bone & (xs < 0.25), 'bone2': bone & (xs >= 0.25) & (xs < 0.5), 'bone3': bone & (xs >= 0.5) & (xs < 0.75),
 }
+if ROUPAS: pecas = {k: v for k, v in pecas.items() if k.startswith('bone')}   # roupas já geradas
 GL = lab(graded); RL = lab(ref_al); out = GL.copy()
 for nome, mk in pecas.items():
     core = cv2.erode(mk.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0
