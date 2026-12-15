@@ -47,7 +47,7 @@ pecas = {
     'calca3': calca & ~c1 & (xs >= 0.53) & (xs < 0.665),
     'bone1': bone & (xs < 0.25), 'bone2': bone & (xs >= 0.25) & (xs < 0.5), 'bone3': bone & (xs >= 0.5) & (xs < 0.75),
 }
-if ROUPAS: pecas = {k: v for k, v in pecas.items() if k.startswith('bone')}   # roupas já geradas
+if ROUPAS: pecas = {}   # roupas e bonés já gerados no modelo da referência
 GL = lab(graded); RL = lab(ref_al); out = GL.copy()
 for nome, mk in pecas.items():
     core = cv2.erode(mk.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0
