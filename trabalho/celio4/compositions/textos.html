@@ -43,14 +43,14 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const C = 3.41;  // chamada logo no 2º corte (na batida)
+    const C = 2.9;  // chamada logo no 3º corte (depois do "sábado passado")
     // sombras de leitura
     tl.fromTo("#somTopo", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
     tl.fromTo("#somBase", { opacity: 0 }, { opacity: 1, duration: 0.4 }, C + 1.3);
     // abertura
     tl.fromTo("#abre1", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.15);
     tl.fromTo("#abre2", { scale: 0.4, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.5, ease: "back.out(2.2)" }, 0.85);
-    tl.to("#abre", { y: -40, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.05);
+    tl.to("#abre", { y: -40, opacity: 0, duration: 0.25, ease: "power2.in" }, C - 0.3);
     // chamada
     tl.fromTo("#logo", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, C);
     tl.fromTo("#grito1", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, C + 0.1);
@@ -59,8 +59,8 @@
     tl.fromTo("#cxLocal", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, C + 2.0);
     tl.fromTo("#cxCid", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C + 2.2);
     tl.fromTo("#cxNomes", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C + 2.4);
-    tl.to("#grito1", { scale: 0.8, opacity: 0, duration: 0.25, ease: "power2.in" }, 25.9);
-    tl.fromTo("#grito2", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 26.17);
+    tl.to("#grito1", { scale: 0.8, opacity: 0, duration: 0.25, ease: "power2.in" }, 24.75);
+    tl.fromTo("#grito2", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 25.0);
     // logo pulsa na batida
     [4.25, 5.08, 5.73, 6.54, 7.4, 8.24, 9.15, 9.96, 10.89, 11.68, 12.7, 13.44, 14.3, 15.21, 16.04, 16.85, 17.67, 18.57, 19.43, 20.27, 21.1, 21.96, 22.82, 23.63, 24.49, 25.33, 26.17, 27.0, 27.86, 28.7].forEach(t => {
       tl.to("#logo", { scale: 1.07, duration: 0.08, ease: "power2.out" }, t);
