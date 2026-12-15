@@ -23,9 +23,12 @@ def match(src, refc):   # casa o histograma (curva inteira) de um canal
     sv = np.sort(src.ravel()); rv = np.sort(refc.ravel())
     q = np.interp(src.ravel(), sv, np.linspace(0, 1, sv.size))
     return np.interp(q, np.linspace(0, 1, rv.size), rv).reshape(src.shape)
-G = np.stack([match(L[..., i], R[..., i]) for i in range(3)], -1).astype(np.float32)
-G[..., 1] -= 3; G[..., 2] += 3                                   # menos rosa, mais âmbar
-G[..., 0] = 50 + (G[..., 0] - 50) * 1.06                               # um pouco mais de contraste
+mo, mr = L.reshape(-1, 3).mean(0), R.reshape(-1, 3).mean(0)
+G = L.copy()
+G[..., 0] = match(L[..., 0], R[..., 0])                               # contraste/brilho da referência
+G[..., 1] = L[..., 1] * 0.8 + (mr[1] - mo[1] * 0.8) * 0.55                 # tom quente de filme, sem roxear o azul
+G[..., 2] = L[..., 2] * 0.8 + (mr[2] - mo[2] * 0.8) * 1.15
+G[..., 0] = 50 + (G[..., 0] - 50) * 1.06
 graded = np.clip(bgr(G.astype(np.float32)), 0, 1)
 
 # ---- 2. roupas: cor medida na mesma região da referência
