@@ -9,8 +9,9 @@ A0, TOTAL, FPS = 30.70, 29.51, 30
 CENAS = [('IMG_0707', 15.0, 1.6), ('IMG_0707', 21.0, 1.3), ('IMG_0716', 'sync', 1.8), ('IMG_0709', 6.0, 1.5),
          ('IMG_0709', 9.0, 1.2), ('IMG_0709', 13.0, 1.3), ('A001_12121645_C066', 4.6, 1.4), ('A001_12121645_C066', 0.3, 1.2),
          ('A001_12121646_C068', 5.0, 1.5), ('A001_12121646_C068', 0.5, 1.1), ('IMG_0707', 0.5, 1.4), ('IMG_0707', 27.0, 1.3),
-         ('IMG_0716', 'sync', 1.8), ('A001_12121646_C067', 3.0, 1.4), ('A001_12121646_C067', 18.0, 1.2), ('A001_12121646_C067', 7.0, 1.3),
-         ('A001_12121720_C069', 0.3, 1.5), ('A001_12121720_C069', 3.0, 1.2), ('IMG_0716', 'sync', 2.0), ('A001_12121646_C067', 14.0, None)]
+         ('IMG_0716', 'sync', 1.8), ('A001_12121646_C067', 3.0, 1.4), 
+         # final mais calmo, com a casa cheia (pedido do Thiago): planos abertos e firmes
+         ('IMG_0707', 31.0, 3.0), ('IMG_0710', 4.5, 2.8), ('IMG_0716', 28.0, None)]
 TM = 'zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,'
 os.makedirs('cortes', exist_ok=True)
 for f in os.listdir('cortes'):
