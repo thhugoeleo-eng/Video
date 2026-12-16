@@ -126,5 +126,9 @@ paper[y0:y1, x0:x1] = np.clip(p, 0, 1)
 inner = np.zeros((FH, FW), np.float32); inner[y0:y1, x0:x1] = 1
 sh = cv2.GaussianBlur(1 - inner, (0, 0), 4) * inner                      # leve sombra na borda da foto
 paper *= (1 - 0.35 * sh)[..., None]
+if os.environ.get('ENTRADA'):
+    from envelhecer import envelhecer
+    _d = cv2.FaceDetectorYN.create('../ref-zoom/yunet.onnx', '', (FW, FH), 0.6); _, _f = _d.detect(np.clip(paper * 255, 0, 255).astype(np.uint8))
+    paper = envelhecer(paper.astype(np.float32), (x0, y0, x1, y1), rostos=[r[:4] for r in (_f if _f is not None else [])])
 cv2.imwrite('../../final/fincape-celio-polaroid-4k.jpg', np.clip(paper * 255, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 96])
 print('ok', FW, FH)
