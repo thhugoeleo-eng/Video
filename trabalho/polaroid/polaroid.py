@@ -97,7 +97,16 @@ sc = max(pw / W, ph / H)
 ph_img = cv2.resize(photo, (int(W * sc + 1), int(H * sc + 1)), interpolation=cv2.INTER_AREA)
 oy = (ph_img.shape[0] - ph) // 2; ox = (ph_img.shape[1] - pw) // 2
 p = ph_img[oy:oy + ph, ox:ox + pw].copy()
-p = cv2.GaussianBlur(p, (0, 0), 1.4 if os.environ.get('ENTRADA') else 0.9)                                    # maciez de filme
+p = cv2.GaussianBlur(p, (0, 0), 1.4 if os.environ.get('ENTRADA') else 0.9)
+if os.environ.get('ENTRADA'):   # rostos mais nítidos: desfaz a maciez do filme só no rosto (máscara suave)
+    _d = cv2.FaceDetectorYN.create('../ref-zoom/yunet.onnx', '', (pw, ph), 0.6); _, _f = _d.detect(np.clip(p * 255, 0, 255).astype(np.uint8))
+    fm = np.zeros((ph, pw), np.float32)
+    for fx, fy, fw, fh in ([r[:4] for r in _f] if _f is not None else []):
+        cv2.ellipse(fm, (int(fx + fw / 2), int(fy + fh * 0.55)), (int(fw * 0.62), int(fh * 0.72)), 0, 0, 360, 1.0, -1)
+    fm = cv2.GaussianBlur(fm, (0, 0), 12)[..., None]
+    nit = p + (p - cv2.GaussianBlur(p, (0, 0), 1.6)) * 1.3
+    p = p * (1 - fm) + np.clip(nit, 0, 1) * fm
+    print('rostos realçados:', 0 if _f is None else len(_f))                                    # maciez de filme
 yy, xx = np.mgrid[0:ph, 0:pw]; r = np.hypot((xx - pw / 2) / (pw / 2), (yy - ph / 2) / (ph / 2))
 p *= (1 - (0.3 if os.environ.get('ENTRADA') else 0.22) * np.clip(r - 0.5, 0, 1) ** 1.5)[..., None]             # vinheta
 grain = cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 1.1)
@@ -106,7 +115,7 @@ if os.environ.get('ENTRADA'):   # grão grosso e irregular, mais forte nos escur
     lumi = p.mean(2, keepdims=True)
     gr = (cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 1.0) * 1.6
           + cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 2.2) * 2.2)
-    p += gr[..., None] * (0.022 + 0.05 * (1 - lumi))
+    p += gr[..., None] * (0.022 + 0.05 * (1 - lumi)) * (1 - 0.45 * fm)
     pd = np.zeros((ph, pw), np.float32); pe = np.zeros((ph, pw), np.float32)
     for _ in range(1400):                                                      # poeira/pontinhos da emulsão
         cx, cy = int(rng.integers(0, pw)), int(rng.integers(0, ph))

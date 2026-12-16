@@ -1,7 +1,8 @@
 # Troca de rosto preservando o FORMATO real: 478 pontos (MediaPipe) em cada rosto;
 # a cabeça do Canva é deformada (TPS) até o contorno do rosto real; depois o rosto
 # original inteiro (do queixo às sobrancelhas) entra com fusão de bordas. Saída: com_rostos3.png
-import cv2, numpy as np, mediapipe as mp
+import cv2, numpy as np, mediapipe as mp, os
+SUAVE = os.environ.get('SUAVE', '0') == '1'   # 1 = desfoca o rosto até a nitidez do Canva
 from scipy.interpolate import RBFInterpolator
 from mediapipe.tasks.python import vision, BaseOptions
 lmk = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
@@ -53,7 +54,7 @@ for b1, b2 in zip(bo, bg):
     gr = lambda im: cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
     det_ = lambda im: np.abs(gr(im) - cv2.GaussianBlur(gr(im), (0, 0), 2))[mk > 0].mean()
     alvo = det_(out); s = 0
-    while det_(w) > alvo * 1.05 and s < 3: s += 0.25; w = cv2.GaussianBlur(cv2.warpAffine(o, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT), (0, 0), s)
+    while SUAVE and det_(w) > alvo * 1.05 and s < 3: s += 0.25; w = cv2.GaussianBlur(cv2.warpAffine(o, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT), (0, 0), s)
     ys, xs = np.nonzero(mk); c = (int((xs.min() + xs.max()) / 2), int((ys.min() + ys.max()) / 2))
     out = cv2.seamlessClone(w, out, mk, c, cv2.NORMAL_CLONE)
     print('rosto', int(b1[0]), 'contorno movido', round(float(np.abs(Pa[idx] - Pg[idx]).mean()), 1), 'px; desfoque', s, flush=True)
