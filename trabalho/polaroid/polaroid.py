@@ -66,6 +66,21 @@ for nome, mk in pecas.items():
     out = out * (1 - soft) + new * soft
     print(nome, 'cor ref Lab', np.round([tL, ta, tb], 1), 'ganho textura', round(k, 2))
 photo = np.clip(bgr(out.astype(np.float32)), 0, 1)
+if os.environ.get('ENTRADA'):
+    # ---- 2b. estética de filme antigo: cor da referência canal a canal (Lab inteiro), pretos desbotados,
+    # sombras marrons, halo quente nas luzes e menos contraste local
+    PL = lab(photo); full = PL.copy()
+    for i in range(3): full[..., i] = match(PL[..., i], R[..., i])
+    photo = np.clip(bgr(full.astype(np.float32)), 0, 1)
+    lum = photo.mean(2, keepdims=True)
+    photo = 0.03 * np.array([0.45, 0.75, 1.0], np.float32) + photo * 0.97          # pretos lavados, puxados pro marrom
+    photo = photo + (1 - lum) ** 3 * np.array([-0.02, 0.0, 0.03], np.float32)       # sombras quentes
+    hl = np.clip(cv2.GaussianBlur(photo, (0, 0), 18) - 0.62, 0, 1)                  # halo nas luzes
+    photo = photo + hl * np.array([0.15, 0.55, 0.75], np.float32) * 0.5
+    base = cv2.GaussianBlur(photo, (0, 0), 25)
+    photo = np.clip(base + (photo - base) * 1.0, 0, 1)
+    PL = lab(photo); PL[..., 0] = match(PL[..., 0], R[..., 0]); PL[..., 0] = PL[..., 0] + 4.5; PL[..., 1] = PL[..., 1] - 2.5; PL[..., 2] = PL[..., 2] + 3
+    photo = np.clip(bgr(PL), 0, 1)   # contraste da referência de volta; menos magenta, mais dourado                              # menos contraste local
 
 # ---- 3. moldura e envelhecimento (proporções da referência, 2160 de largura)
 S = 2160 / 1233; FW, FH = 2160, int(round(1275 * S))
@@ -75,11 +90,13 @@ sc = max(pw / W, ph / H)
 ph_img = cv2.resize(photo, (int(W * sc + 1), int(H * sc + 1)), interpolation=cv2.INTER_AREA)
 oy = (ph_img.shape[0] - ph) // 2; ox = (ph_img.shape[1] - pw) // 2
 p = ph_img[oy:oy + ph, ox:ox + pw].copy()
-p = cv2.GaussianBlur(p, (0, 0), 0.9)                                    # maciez de filme
+p = cv2.GaussianBlur(p, (0, 0), 1.4 if os.environ.get('ENTRADA') else 0.9)                                    # maciez de filme
 yy, xx = np.mgrid[0:ph, 0:pw]; r = np.hypot((xx - pw / 2) / (pw / 2), (yy - ph / 2) / (ph / 2))
-p *= (1 - 0.22 * np.clip(r - 0.55, 0, 1) ** 1.5)[..., None]             # vinheta
+p *= (1 - (0.3 if os.environ.get('ENTRADA') else 0.22) * np.clip(r - 0.5, 0, 1) ** 1.5)[..., None]             # vinheta
 grain = cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 1.1)
-p += grain[..., None] * 0.035
+p += grain[..., None] * (0.05 if os.environ.get('ENTRADA') else 0.035)
+if os.environ.get('ENTRADA'):   # grão de cor (filme), não só de luz
+    p += cv2.GaussianBlur(rng.normal(0, 1, (ph, pw, 3)).astype(np.float32), (0, 0), 1.3) * 0.018
 # poeira e riscos claros
 for _ in range(120):
     cx, cy, rr = rng.integers(0, pw), rng.integers(0, ph), rng.uniform(0.6, 1.8)
@@ -96,7 +113,15 @@ blot = cv2.GaussianBlur(rng.normal(0, 1, (FH // 16, FW // 16)).astype(np.float32
 blot = cv2.resize(blot, (FW, FH))
 paper += tex[..., None] * 0.012 + blot[..., None] * np.array([0.02, 0.02, 0.015], np.float32) * 4
 Y, X = np.mgrid[0:FH, 0:FW]; e = np.minimum.reduce([X, Y, FW - 1 - X, FH - 1 - Y]).astype(np.float32)
-paper *= (0.9 + 0.1 * np.clip(e / 90, 0, 1))[..., None]                # bordas mais gastas
+if os.environ.get('ENTRADA'):
+    paper = paper * 0 + np.array([0.90, 0.95, 0.965], np.float32) + tex[..., None] * 0.012 + blot[..., None] * np.array([0.03, 0.02, 0.01], np.float32) * 2
+    ed = np.clip(1 - e / 70, 0, 1)[..., None] ** 1.5
+    paper = paper - ed * np.array([0.22, 0.12, 0.05], np.float32)                 # bordas amareladas/gastas
+    for _ in range(60):                                                          # arranhões no papel
+        xa, ya = int(rng.integers(0, FW)), int(rng.integers(0, FH)); ang = rng.uniform(0, np.pi); ln = rng.uniform(10, 60)
+        cv2.line(paper, (xa, ya), (int(xa + ln * np.cos(ang)), int(ya + ln * np.sin(ang))), (0.8, 0.84, 0.86), 1, cv2.LINE_AA)
+else:
+    paper *= (0.9 + 0.1 * np.clip(e / 90, 0, 1))[..., None]                # bordas mais gastas
 paper[y0:y1, x0:x1] = np.clip(p, 0, 1)
 inner = np.zeros((FH, FW), np.float32); inner[y0:y1, x0:x1] = 1
 sh = cv2.GaussianBlur(1 - inner, (0, 0), 4) * inner                      # leve sombra na borda da foto
