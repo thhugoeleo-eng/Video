@@ -13,6 +13,42 @@ def rachadura(rng, img_l, img_d, x, y, ang, comp, larg):
     p = np.array(pts, np.int32)
     cv2.polylines(img_d, [p + 1], False, 1.0, larg, cv2.LINE_AA)
     cv2.polylines(img_l, [p], False, 1.0, larg, cv2.LINE_AA)
+def amassar(card, rng, rostos, papel):
+    # relevo de papel amassado: soma de 'dobras' (|distância à reta|) + ondulação; sombreado com luz do canto superior esquerdo
+    FH, FW = card.shape[:2]; Y, X = np.mgrid[0:FH, 0:FW].astype(np.float32); Hm = np.zeros((FH, FW), np.float32); dobras = []
+    for i in range(14):
+        ang = rng.uniform(0, np.pi); nx, ny = np.cos(ang), np.sin(ang)
+        px, py = rng.uniform(0.1, 0.9) * FW, rng.uniform(0.1, 0.9) * FH
+        d = (X - px) * nx + (Y - py) * ny
+        a = rng.uniform(4, 14) * (1 if i < 6 else 0.5) * rng.choice([-1, 1])
+        Hm += a * np.abs(d) / FW * 40 * np.exp(-np.abs(d) / (FW * 0.35))
+        dobras.append((px, py, nx, ny, abs(a)))
+    Hm += ruido(rng, FH, FW, 60) * 3 + ruido(rng, FH, FW, 12) * 0.4
+    # canto inferior direito levemente dobrado
+    cd = ((FW - X) + (FH - Y)) / np.sqrt(2); Hm += np.clip(170 - cd, 0, None) * 0.25
+    gy, gx = np.gradient(cv2.GaussianBlur(Hm, (0, 0), 1.5))
+    sh = -(gx * 0.7 + gy * 0.7)
+    sh = np.clip(sh / (np.abs(sh).std() * 3 + 1e-6), -1, 1)
+    card = card * (1 + 0.075 * sh[..., None] * np.array([1.25, 1.0, 0.8], np.float32))
+    # rachadura da emulsão ao longo das dobras mais fortes (linha clara quebrada)
+    L = np.zeros((FH, FW), np.float32)
+    for px, py, nx, ny, a in sorted(dobras, key=lambda t: -t[4])[:5]:
+        tx, ty = -ny, nx; t0 = rng.uniform(-FW, 0)
+        t = t0
+        while t < FW * 1.2:
+            seg = rng.uniform(40, 220); gap = rng.uniform(30, 260)
+            pts = []
+            for k in np.linspace(0, seg, max(2, int(seg / 6))):
+                j = rng.normal(0, 1.2)
+                pts.append((px + (t + k) * tx + j * nx, py + (t + k) * ty + j * ny))
+            cv2.polylines(L, [np.array(pts, np.int32)], False, float(rng.uniform(0.5, 1)), int(rng.choice([1, 1, 2])), cv2.LINE_AA)
+            t += seg + gap
+    Y2, X2 = Y, X
+    for fx, fy, fw, fh in rostos:
+        cx, cy = fx + fw / 2, fy + fh / 2; L[((X2 - cx) / (fw * 0.9)) ** 2 + ((Y2 - cy) / (fh * 0.9)) ** 2 < 1] = 0
+    k = np.where(papel, 0.3, 0.75)[..., None]
+    card = card * (1 - L[..., None] * k) + np.array([0.78, 0.88, 0.94], np.float32) * L[..., None] * k
+    return card
 def envelhecer(card, win, seed=7, rostos=()):
     rng = np.random.default_rng(seed); FH, FW = card.shape[:2]; x0, y0, x1, y1 = win
     papel = np.zeros((FH, FW), bool); papel[:] = True; papel[y0:y1, x0:x1] = False
@@ -40,6 +76,7 @@ def envelhecer(card, win, seed=7, rostos=()):
     aro = (dc > r - 2.5) & ~fora
     card[aro] *= 0.8
     card[fora] = np.array([0.945, 0.952, 0.955], np.float32)
+    card = amassar(card, rng, rostos, papel)
     # contorno escuro levemente irregular da janela da foto
     jan = np.zeros((FH, FW), np.uint8); jan[y0:y1, x0:x1] = 1
     borda_j = cv2.morphologyEx(jan, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
