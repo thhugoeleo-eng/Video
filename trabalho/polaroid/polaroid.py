@@ -73,13 +73,20 @@ if os.environ.get('ENTRADA'):
     for i in range(3): full[..., i] = match(PL[..., i], R[..., i])
     photo = np.clip(bgr(full.astype(np.float32)), 0, 1)
     lum = photo.mean(2, keepdims=True)
-    photo = 0.03 * np.array([0.45, 0.75, 1.0], np.float32) + photo * 0.97          # pretos lavados, puxados pro marrom
+    # curva em S: pretos profundos, luzes cremosas
+    photo = np.clip(photo, 0, 1); photo = photo * photo * (3 - 2 * photo) * 0.4 + photo * 0.6
+    PL = lab(photo)
+    PL[..., 1] = np.where(PL[..., 1] < 0, PL[..., 1] * 0.35, PL[..., 1])       # tira o verde (vira oliva/marrom)
+    sombra = np.clip((45 - PL[..., 0]) / 45, 0, 1)
+    PL[..., 1] += sombra * 4; PL[..., 2] += sombra * 7                          # sombras marrom-escuras
+    PL[..., 1:] *= 1.04                                                          # cor mais saturada
+    photo = np.clip(bgr(PL), 0, 1)
     photo = photo + (1 - lum) ** 3 * np.array([-0.02, 0.0, 0.03], np.float32)       # sombras quentes
     hl = np.clip(cv2.GaussianBlur(photo, (0, 0), 18) - 0.62, 0, 1)                  # halo nas luzes
     photo = photo + hl * np.array([0.15, 0.55, 0.75], np.float32) * 0.5
     base = cv2.GaussianBlur(photo, (0, 0), 25)
     photo = np.clip(base + (photo - base) * 1.0, 0, 1)
-    PL = lab(photo); PL[..., 0] = match(PL[..., 0], R[..., 0]); PL[..., 0] = PL[..., 0] + 4.5; PL[..., 1] = PL[..., 1] - 2.5; PL[..., 2] = PL[..., 2] + 3
+    PL = lab(photo); PL[..., 0] = match(PL[..., 0], R[..., 0]); PL[..., 0] = PL[..., 0] + 3.5; PL[..., 1] = PL[..., 1] - 5.5; PL[..., 2] = PL[..., 2] - 2
     photo = np.clip(bgr(PL), 0, 1)   # contraste da referência de volta; menos magenta, mais dourado                              # menos contraste local
 
 # ---- 3. moldura e envelhecimento (proporções da referência, 2160 de largura)
@@ -94,7 +101,17 @@ p = cv2.GaussianBlur(p, (0, 0), 1.4 if os.environ.get('ENTRADA') else 0.9)      
 yy, xx = np.mgrid[0:ph, 0:pw]; r = np.hypot((xx - pw / 2) / (pw / 2), (yy - ph / 2) / (ph / 2))
 p *= (1 - (0.3 if os.environ.get('ENTRADA') else 0.22) * np.clip(r - 0.5, 0, 1) ** 1.5)[..., None]             # vinheta
 grain = cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 1.1)
-p += grain[..., None] * (0.05 if os.environ.get('ENTRADA') else 0.035)
+p += grain[..., None] * (0.0 if os.environ.get('ENTRADA') else 0.035)
+if os.environ.get('ENTRADA'):   # grão grosso e irregular, mais forte nos escuros/médios
+    lumi = p.mean(2, keepdims=True)
+    gr = (cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 1.0) * 1.6
+          + cv2.GaussianBlur(rng.normal(0, 1, (ph, pw)).astype(np.float32), (0, 0), 2.2) * 2.2)
+    p += gr[..., None] * (0.022 + 0.05 * (1 - lumi))
+    pd = np.zeros((ph, pw), np.float32); pe = np.zeros((ph, pw), np.float32)
+    for _ in range(1400):                                                      # poeira/pontinhos da emulsão
+        cx, cy = int(rng.integers(0, pw)), int(rng.integers(0, ph))
+        cv2.circle(pd if rng.random() < 0.85 else pe, (cx, cy), int(rng.choice([0, 0, 1])), float(rng.uniform(0.3, 0.7)), -1, cv2.LINE_AA)
+    p = p * (1 - pd[..., None]) + np.array([0.80, 0.86, 0.9], np.float32) * pd[..., None]; p *= (1 - 0.6 * pe[..., None])
 if os.environ.get('ENTRADA'):   # grão de cor (filme), não só de luz
     p += cv2.GaussianBlur(rng.normal(0, 1, (ph, pw, 3)).astype(np.float32), (0, 0), 1.3) * 0.018
 # poeira e riscos claros
