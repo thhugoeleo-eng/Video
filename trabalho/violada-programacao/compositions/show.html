@@ -17,11 +17,13 @@
     #dt b { display:block; font-weight:700; font-size:100px; color:#fff; } #dt i { display:block; font-style:normal; font-family:"Montserrat",sans-serif; font-weight:800; font-size:22px; letter-spacing:3px; color:#e03040; margin-bottom:6px; }
     #dt span { display:block; font-weight:700; font-size:80px; color:#b078d0; }
     #inf .c { margin-top:6px; font-weight:700; font-size:30px; letter-spacing:5px; color:#fff; }
+    #ad { left:790px; top:185px; width:150px; filter:drop-shadow(0 6px 18px #000c); }
     #fl2 { left:0; top:0; width:1080px; height:1920px; background:#f3e6ff; opacity:0; }
   </style>
   <div id="root" data-composition-id="show" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
     <div id="bs" class="a"></div>
     <img id="lg" class="a" src="assets/logo_b.png">
+    <img id="ad" class="a" src="assets/adega_w.png">
     <div id="dt" class="a"><i>SÁBADO</i><b>26</b><span>DEZ</span></div>
     <div id="lt1" class="a lt"><span class="h">20H</span><span class="n">THIAGO &amp; VINICIUS</span></div>
     <div id="lt2" class="a lt"><span class="h">22H</span><span class="n">JUAN MARCUS &amp; VINÍCIUS</span><span class="s">★ SHOW NACIONAL ★</span></div>
@@ -33,6 +35,7 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#lg", { scale:1.3, opacity:0 }, { scale:1, opacity:1, duration:0.45, ease:"back.out(2)" }, 0);
     tl.fromTo("#dt", { x:-40, opacity:0 }, { x:0, opacity:1, duration:0.45, ease:"power3.out" }, 0.25);
+    tl.fromTo("#ad", { x:40, opacity:0 }, { x:0, opacity:1, duration:0.45, ease:"power3.out" }, 0.25);
     tl.fromTo("#lt1", { y:60, opacity:0 }, { y:0, opacity:1, duration:0.45, ease:"power3.out" }, 0.51);
     tl.fromTo("#inf", { y:30, opacity:0 }, { y:0, opacity:1, duration:0.45, ease:"power3.out" }, 1.02);
     tl.to("#lt1", { y:-30, opacity:0, duration:0.3, ease:"power2.in" }, 7.55);
