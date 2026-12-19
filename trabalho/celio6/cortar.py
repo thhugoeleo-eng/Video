@@ -4,8 +4,8 @@ Cenas do IMG_0710 marcadas 'sync' pegam o mesmo instante do áudio. Cortes livre
 import subprocess, os
 B = '../celio-chamada4/bruto/'
 FPS = 30
-TOTAL = 19.0   # depois disso entra a arte final (imagem) no HTML
-AUD = 'IMG_0717'; AUDTOTAL = 23.15
+TOTAL = 20.3
+AUD = 'IMG_0717'; AUDTOTAL = 20.3
 CENAS = [  # bloco 1: E AÍ, CAMPO GRANDE (cortes rápidos)
          ('IMG_0716', 2.0, 0.8), ('IMG_0717', 'sync', 0.7), ('A001_12121646_C067', 4.0, 0.7), ('IMG_0709', 8.0, 0.7), ('IMG_0712', 7.0, 0.7),
          # bloco 2: É HOJE!
