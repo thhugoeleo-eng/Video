@@ -33,7 +33,7 @@ placa = Image.open(f'{D}/placa.png').convert('RGB')
 W, H = placa.size
 dst = [(216, 50), (1716, 50), (1716, 822), (216, 822)]  # TL TR BR BL na foto (placa grande)
 if STORY: dst = [(110, 668), (1822, 668), (1822, 1587), (110, 1587)]
-if STORY and DATA in ('hoje', 'cg19', 'amanha'): dst = [(110, 330), (1822, 330), (1822, 1249), (110, 1249)]
+if STORY and DATA in ('hoje', 'cg19', 'amanha', 'hoje19'): dst = [(110, 330), (1822, 330), (1822, 1249), (110, 1249)]
 dst = [(round(x * K), round(y * K)) for x, y in dst]
 src = [(0, 0), (W, 0), (W, H), (0, H)]
 def coeffs(pa, pb):
@@ -48,7 +48,7 @@ mask = Image.new('L', placa.size, 255).transform(foto.size, Image.PERSPECTIVE, c
 warp = warp.filter(ImageFilter.GaussianBlur(0.8))
 warp = ImageEnhance.Color(warp).enhance(0.82)  # cores menos vivas, como a foto
 warp = ImageEnhance.Contrast(warp).enhance(0.92)
-if TPL == 'placa' and (DATA == 'hoje' or (DATA in ('cg19', 'amanha') and STORY)):  # mais vivo e claro, no nível da foto
+if TPL == 'placa' and (DATA == 'hoje' or (DATA in ('cg19', 'amanha', 'hoje19') and STORY)):  # mais vivo e claro, no nível da foto
     warp = ImageEnhance.Color(warp).enhance(1.25)
     warp = ImageEnhance.Contrast(warp).enhance(1.12)
     warp = ImageEnhance.Brightness(warp).enhance(1.1)
@@ -57,7 +57,7 @@ a = np.zeros((foto.size[1], foto.size[0]), np.float32)
 ys = np.arange(foto.size[1])[:, None]
 a[:] = np.clip((ys - dst[1][1]) / 420.0, 0, 1)  # mais claro em cima, mais escuro embaixo (sombra da cobertura)
 shade = (1.04 - 0.24 * a)[..., None]  # céu nublado: mais claro em cima
-if TPL == 'placa' and (DATA == 'hoje' or (DATA in ('cg19', 'amanha') and STORY)): shade = (1.03 - 0.10 * a)[..., None]
+if TPL == 'placa' and (DATA == 'hoje' or (DATA in ('cg19', 'amanha', 'hoje19') and STORY)): shade = (1.03 - 0.10 * a)[..., None]
 w = np.asarray(warp, np.float32) * shade
 w += np.random.default_rng(7).normal(0, 4.0, w.shape)
 warp = Image.fromarray(np.clip(w, 0, 255).astype(np.uint8))
@@ -78,7 +78,7 @@ out.paste(warp, (0, 0), mask)
 PES = [380, 1552]          # centro de cada pé (x na foto)
 TOPO, CHAO, R = 818, 1385, 17
 if STORY: PES, TOPO, CHAO, R = [330, 1602], 1583, 1385 + EXT, 19
-if STORY and DATA in ('hoje', 'cg19', 'amanha'): TOPO = 1245
+if STORY and DATA in ('hoje', 'cg19', 'amanha', 'hoje19'): TOPO = 1245
 PES = [round(x * K) for x in PES]; TOPO, CHAO, R = round(TOPO * K), round(CHAO * K), round(R * K)
 H, W = foto.size[1], foto.size[0]
 cor = np.zeros((H, W, 3), np.float32); alfa = np.zeros((H, W), np.float32); somb = np.zeros((H, W), np.float32)
