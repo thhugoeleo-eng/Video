@@ -78,7 +78,7 @@ const E = {
   rv: ["19/12", "SÁBADO · A PARTIR DAS 20H", "RIO VERDE - MS", "PONTO DOS AMIGOS"],
   cg19: ["19/12", "SÁBADO · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
   hoje19: ["É HOJE!", "SÁBADO 19/12 · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
-  hoje20: ["É HOJE!", "DOMINGO 20/12 · A PARTIR DAS 14H", "BELA VISTA - MS", "TATERSAL · BELA VISTA - MS"],
+  hoje20: ["É HOJE!", "DOMINGO 20/12 · A PARTIR DAS 14H", "BELA VISTA - MS", "TATERSAL · PARQUE DE EXPOSIÇÕES"],
   amanha: ["É AMANHÃ!", "SÁBADO 19/12 · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
   bv: ["20/12", "DOMINGO · A PARTIR DAS 14H", "BELA VISTA - MS", "TATERSAL · PARQUE DE EXPOSIÇÕES"] };
 const d = new URLSearchParams(location.search).get("d");
@@ -87,6 +87,7 @@ if (q.get("sem")) document.head.insertAdjacentHTML("beforeend", "<style>#ud{visi
 if (q.get("so")) document.head.insertAdjacentHTML("beforeend", "<style>#placa>*:not(.um){display:none!important} .um>*:not(#ud){visibility:hidden} #placa{background:transparent!important} body{background:transparent!important}</style>");
 if ((d === "cg19" || d === "amanha" || d === "hoje19" || d === "hoje20") && new URLSearchParams(location.search).get("st")) document.head.insertAdjacentHTML("beforeend", "<style>#uc{display:none} #us{display:table;margin-left:auto;margin-right:auto;font-size:64px;letter-spacing:6px;color:#fff8e6;background:#c8231e;padding:8px 34px 4px;border-radius:8px;text-shadow:none;margin-top:16px;margin-bottom:4px;font-family:Oswald;font-weight:700} #ul{font-size:84px;padding:10px 46px 8px;margin-top:18px;font-family:Anton;letter-spacing:4px}</style>");
 if (d === "amanha" || d === "hoje19" || d === "hoje20") document.head.insertAdjacentHTML("beforeend", "<style>.um{top:292px} #ud{font-size:178px;line-height:1} #ul{background:#1b1410}</style>");
+if (d === "hoje20") document.head.insertAdjacentHTML("beforeend", "<style>#uc{display:block !important;margin-top:10px} #ud{font-size:128px} .um{top:262px} #ul{font-size:66px} #us{margin-top:8px !important}</style>");
 if (d === "hoje") document.head.insertAdjacentHTML("beforeend", "<style>#uc{display:none} #us{font-size:96px;letter-spacing:6px;color:#c8231e;text-shadow:4px 4px 0 #1b1410;margin-top:14px;font-family:Anton} #ul{font-size:84px;padding:10px 46px 8px;margin-top:18px;font-family:Anton;letter-spacing:4px}</style>");
 if (E[d]) { document.body.classList.add("uma"); ["ud","us","uc","ul"].forEach((id,i)=>document.getElementById(id).textContent=E[d][i]); }
 </script></body></html>
