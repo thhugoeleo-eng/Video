@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><style>
+@font-face { font-family: "Giz"; src: url("assets/caveatbrush.woff2"); }
+@font-face { font-family: "Marker"; src: url("assets/permanentmarker.woff2"); }
+@font-face { font-family: "Oswald"; src: url("assets/600-normal-80787391b94b.woff2"); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#placa { position: relative; width: 1640px; height: 880px; overflow: hidden; background: url("assets/lousa-foto.jpg") center / 100% 100% no-repeat; }
+
+.lousa { position: absolute; inset: 40px 56px; }
+.po { display: none; }
+.conteudo { position: absolute; inset: 0; filter: url(#giz) drop-shadow(0 0 6px rgba(255,255,255,.25)); text-align: center; color: #ffffff; font-family: "Giz"; }
+.logo { position: absolute; left: 50%; top: 26px; width: 380px; height: 157px; transform: translateX(-50%);
+  -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat; background: #f2efe6; opacity: .95; }
+.ag { position: absolute; left: 0; top: 182px; width: 100%; font-family: "Marker"; font-size: 46px; letter-spacing: 6px; color: #ffd95e; }
+.cols { position: absolute; left: 40px; right: 40px; top: 285px; display: flex; justify-content: space-around; }
+.col { width: 480px; }
+.d { font-family: "Marker"; font-size: 132px; line-height: 1; color: #fff; }
+.s { font-size: 56px; color: #ffd95e; margin-top: 6px; }
+.c { font-family: "Marker"; font-size: 41px; white-space: nowrap; color: #ff9d90; margin-top: 4px; }
+.l { font-size: 56px; color: #ffffff; margin-top: 4px; text-decoration: underline wavy rgba(246,195,74,.8); text-underline-offset: 10px; }
+.nomes { position: absolute; left: 0; bottom: 34px; width: 100%; font-family: "Giz"; font-size: 54px; color: #ffffff; }
+.nomes i { font-style: normal; color: #ffd95e; margin: 0 16px; }
+.risco { position: absolute; left: 140px; right: 140px; bottom: 118px; height: 4px; background: rgba(242,239,230,.55); border-radius: 4px; }
+</style></head><body><div id="placa"><div class="lousa">
+<svg width="0" height="0" style="position:absolute"><filter id="giz" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed="8" result="g"/>
+<feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.9" result="ga"/>
+<feComposite in="d" in2="ga" operator="in" result="c"/>
+<feGaussianBlur in="c" stdDeviation="0.4" result="b"/>
+<feComponentTransfer in="b"><feFuncA type="linear" slope="1"/></feComponentTransfer>
+</filter></svg>
+<svg class="po" width="1568" height="808"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.05" numOctaves="3" seed="4"/>
+<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 -0.12"/></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>
+<div class="conteudo">
+<div class="logo"></div><div class="ag">~ AGENDA DE DEZEMBRO ~</div>
+<div class="cols">
+ <div class="col"><div class="d">12/12</div><div class="s">sábado · 14h</div><div class="c">CAMPO GRANDE-MS</div><div class="l">Bar do Célio</div></div>
+ <div class="col"><div class="d">19/12</div><div class="s">sábado · 14h</div><div class="c">CAMPO GRANDE-MS</div><div class="l">Bar do Célio</div></div>
+ <div class="col"><div class="d">20/12</div><div class="s">domingo · 14h</div><div class="c">BELA VISTA-MS</div><div class="l">Tatersal</div></div>
+</div>
+<div class="risco"></div>
+<div class="nomes">Paulo Fiapo <i>★</i> João Paulo <i>★</i> Thiago &amp; Vinicius</div>
+</div></div></div></body></html>

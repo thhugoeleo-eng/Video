@@ -1,0 +1,52 @@
+# Vídeos e áudios não vão para o git (são grandes); guarde-os fora ou em outro serviço
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4v
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+# Artefatos locais
+.hyperframes/
+node_modules/
+__pycache__/
+.venv/
+# Pastas temporárias da renderização da HyperFrames
+final/.*.hf-transaction-*/
+final/work-*/
+*.MOV
+*.MP4
+*.M4V
+!trabalho/*/assets/*.mp4
+final/*previa*.mp4
+trabalho/belavista-chamada3/assets/chamada.mp4
+
+# material bruto e miniaturas da chamada 4
+trabalho/celio-chamada4/bruto/
+trabalho/celio-chamada4/thumbs/
+trabalho/celio4/assets/montagem.mp4
+trabalho/celio4/cortes/*.mp4
+trabalho/celio4/.hyperframes/
+trabalho/celio-chamada4/fr/
+trabalho/ref-zoom/
+trabalho/zoom-curb/audio.wav
+trabalho/polaroid/orig/
+trabalho/polaroid/roupas/
+trabalho/polaroid/canva/*.png
+trabalho/perfil/fundo.png
+trabalho/perfil/capa_original.jpg
+trabalho/celio5/cortes/*.mp4
+trabalho/celio5/assets/montagem.mp4
+trabalho/celio5/assets/audio.m4a
+trabalho/celio5/.hyperframes/
+trabalho/capa-reels2/fundo.png
+trabalho/capa-reels2/f.png
+trabalho/celio6/cortes/*.mp4
+trabalho/celio6/assets/montagem.mp4
+trabalho/celio6/assets/audio.m4a
+trabalho/celio6/.hyperframes/
+trabalho/celio6/bruto2/

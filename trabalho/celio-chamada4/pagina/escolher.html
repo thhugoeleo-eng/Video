@@ -1,0 +1,149 @@
+<title>Escolha dos vídeos</title>
+<meta name="claude:search" content="Página para escolher os vídeos de um show num bar e a ordem das cenas para montar um vídeo de chamada. Uma lista numerada de cenas com setas para subir e descer; Cada vídeo aparece num cartão vertical com prévia tocável, botão para usar o vídeo, opção de áudio principal e um campo para anotar o melhor trecho. Visual vermelho e creme, como um cartaz de boteco.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd2,#17110d);--card:light-dark(#fffaf0,#241a14);--ink:light-dark(#1b1410,#f6ecd2);--mut:light-dark(#6b5a4a,#b8a68f);--red:#c8231e;--red2:#a5150f;--gold:#f2c14e;--line:light-dark(#e2d3b0,#3a2c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Oswald",system-ui,sans-serif;overflow-x:clip;margin:0}
+header{background:var(--red);color:#fff8e6;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:8px solid #1b1410}
+h1{font:400 clamp(32px,6vw,52px)/1.05 "Anton",Impact,sans-serif;margin:0;letter-spacing:1px}
+header p{margin:8px 0 0;max-width:62ch;font-weight:500;opacity:.95}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#1b1410;color:#f6ecd2;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-weight:500}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1b1410;z-index:6}
+.bar b{color:var(--gold);font-weight:700}
+#salvo{margin-left:auto;font-size:14px;color:#b8a68f}
+main{padding-block:24px 60px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;max-width:1300px;margin:0 auto}
+.c{background:var(--card);border:3px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.c.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
+video{width:100%;aspect-ratio:9/16;background:#000;display:block;object-fit:cover}
+.in{padding:10px 12px 12px;display:grid;gap:8px}
+.t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.t strong{font:400 20px/1.1 "Anton",sans-serif;letter-spacing:.5px;overflow-wrap:anywhere}
+.tag{font-size:13px;font-weight:700;padding:1px 7px;border-radius:5px;background:#1b1410;color:#f6ecd2;white-space:nowrap}
+.tag.hd{background:#8a6d1c}
+.obs{font-size:13px;color:var(--mut)}
+button{font:700 16px "Oswald",sans-serif;min-height:44px;border-radius:9px;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer;letter-spacing:.5px}
+button[aria-pressed=true]{background:var(--red);color:#fff8e6}
+.au{border-color:#1b1410;color:var(--ink);font-weight:500}
+:root[data-theme=dark] .au{border-color:var(--mut)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .au{border-color:var(--mut)}}
+.au[aria-pressed=true]{background:#1b1410;color:var(--gold);border-color:#1b1410}
+input{font:16px "Oswald",sans-serif;width:100%;min-height:44px;padding:8px 10px;border-radius:9px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#ordem{padding-block:24px 8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:900px;margin:0 auto}
+#ordem h2,.tit2{font:400 clamp(28px,5vw,40px)/1.1 "Anton",Impact,sans-serif;margin:0 0 6px;letter-spacing:.5px}
+#ordem p{margin:0 0 14px;color:var(--mut);max-width:62ch}
+#lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#lista li{display:grid;grid-template-columns:auto 90px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px}
+#lista .n{font:400 30px "Anton",sans-serif;color:var(--red);width:40px;text-align:center}
+#lista video{width:90px;border-radius:8px}
+#lista .nm{font-weight:700;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+#lista .du{font-size:14px;color:var(--mut);font-weight:500}
+#lista .bt{display:flex;flex-direction:column;gap:6px}
+#lista .bt button{width:48px;min-height:44px;padding:0;font-size:22px}
+#lista li.mov{border-color:var(--gold)}
+.tit2{padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:1300px;margin:28px auto 0}
+#aviso{padding:10px max(5vw,16px);background:#8a6d1c;color:#fff;font-weight:500}
+@media (prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+<header>
+<h1>Monte a ordem da chamada</h1>
+<p>Coloque as cenas na ordem que você quer usando as setas. Tudo salva sozinho e eu vejo daqui. Mais embaixo continuam os vídeos que você escolheu antes.</p>
+</header>
+<div class="bar"><span><b id="nUsar">0</b> vídeos escolhidos</span><span>Áudio: <b id="nAudio">nenhum</b></span><span id="salvo"></span></div>
+<div id="aviso" hidden>Não deu para salvar daqui. Faça as escolhas e me diga no chat quais foram.</div>
+<section id="ordem"><h2>Ordem das cenas</h2>
+<p>Estas são as 11 cenas da prévia, na ordem atual. Use as setas para subir ou descer. Os tempos de cada posição ficam iguais, porque os cortes acompanham a batida da música. Toque no vídeo pequeno para assistir.</p>
+<ol id="lista"></ol><p id="salvoOrdem" style="margin-top:10px"></p></section>
+<h2 class="tit2">Vídeos escolhidos</h2>
+<main id="grid"></main>
+<script>
+{
+const V=[
+["A001_12121645_C066","Câmera · 17 s","4K"],
+["A001_12121646_C067","Câmera · 21 s","4K"],
+["A001_12121646_C068","Câmera · 9 s","4K"],
+["A001_12121720_C069","Câmera · 5 s","4K"],
+["F6EF17AD-C592-4606-B","Celular · 38 s","Full HD"],
+["IMG_0696","iPhone · 26 s","4K"],
+["IMG_0697","iPhone · 17 s","4K"],
+["IMG_0707","iPhone · 37 s","4K"],
+["IMG_0709","iPhone · 16 s","4K"],
+["IMG_0710","iPhone · 27 s","4K"],
+["IMG_0711","iPhone · 26 s","4K"],
+["IMG_0712","iPhone · 18 s","4K"],
+["IMG_0715","iPhone · 3 s · tremido","4K"],
+["IMG_0716","iPhone · 84 s","4K"],
+["IMG_0717","iPhone · 23 s","4K"]];
+let st={usar:[],audio:"",notas:{}};
+const $=id=>document.getElementById(id);
+$("grid").innerHTML=V.map(([n,o,q])=>`<article class="c" id="c-${n}">
+<video src="v/${n}.mp4" poster="v/${n}.jpg" controls playsinline preload="none"></video>
+<div class="in"><div class="t"><strong>${n.replace(/^(.{14}).+/,"$1…")}</strong><span class="tag${q==="4K"?"":" hd"}">${q}</span></div>
+<div class="obs">${o}</div>
+<button id="u-${n}" data-n="${n}" class="us" aria-pressed="false">Usar</button>
+<button id="a-${n}" data-n="${n}" class="au" aria-pressed="false">Áudio principal</button>
+<input id="t-${n}" data-n="${n}" placeholder="Melhor trecho (ex: 0:10 a 0:18)" autocomplete="off">
+</div></article>`).join("");
+function paint(){
+  for(const[n]of V){
+    const u=st.usar.includes(n);
+    $("u-"+n).setAttribute("aria-pressed",u);$("u-"+n).textContent=u?"✓ Usando":"Usar";
+    $("c-"+n).classList.toggle("on",u);
+    const a=st.audio===n;$("a-"+n).setAttribute("aria-pressed",a);$("a-"+n).textContent=a?"♪ Áudio principal":"Áudio principal";
+    const t=$("t-"+n);if(document.activeElement!==t)t.value=st.notas[n]||"";
+  }
+  $("nUsar").textContent=st.usar.length;$("nAudio").textContent=st.audio||"nenhum";
+}
+paint();
+
+const CENAS=[["00","IMG_0716 · noite, casa cheia"],["01","A001 C066 · cantor de óculos"],["02","IMG_0707 · tarde, geral"],["03","A001 C067 · galera de braço pra cima"],["04","IMG_0716 · noite, cantando"],["05","IMG_0709 · brinde"],["06","A001 C068 · cantor de boné"],["07","A001 C069 · galera"],["08","IMG_0707 · rua lotada"],["09","IMG_0716 · noite, galera"],["10","A001 C067 · senhor sorrindo"]];
+const VAGAS=[3.4,3.1,3.4,2.7,3.3,1.6,1.8,1.7,1.7,3.4,3.3];
+let ordem=CENAS.map(c=>c[0]);
+const nome=Object.fromEntries(CENAS);
+function pintaOrdem(mexeu){
+  $("lista").innerHTML=ordem.map((id,i)=>`<li id="o-${id}" class="${id===mexeu?"mov":""}"><span class="n">${i+1}</span>
+<video src="c/${id}.mp4" poster="c/${id}.jpg" controls playsinline muted preload="none"></video>
+<div><div class="nm">${nome[id]}</div><div class="du">posição ${i+1} · ${VAGAS[i].toString().replace(".",",")} s</div></div>
+<div class="bt"><button data-o="${id}" data-d="-1" aria-label="Subir" ${i===0?"disabled":""}>↑</button><button data-o="${id}" data-d="1" aria-label="Descer" ${i===ordem.length-1?"disabled":""}>↓</button></div></li>`).join("");
+}
+pintaOrdem();
+let refO=null,prontoO=false;
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-o]");if(!b)return;e.stopImmediatePropagation();
+  const i=ordem.indexOf(b.dataset.o),j=i+Number(b.dataset.d);if(j<0||j>=ordem.length)return;
+  [ordem[i],ordem[j]]=[ordem[j],ordem[i]];pintaOrdem(b.dataset.o);
+  const nb=document.querySelector(`button[data-o="${b.dataset.o}"][data-d="${b.dataset.d}"]`);if(nb&&!nb.disabled)nb.focus();
+  if(refO&&prontoO){$("salvoOrdem").textContent="Salvando…";refO.set({cenas:ordem,quando:new Date().toLocaleString("pt-BR")}).then(()=>$("salvoOrdem").textContent="Ordem salva ✓",()=>{$("aviso").hidden=false})}
+},true);
+let db=null,ref=null,ready=false,tm=null;
+const sv=$("salvo");
+async function save(){ if(!ref||!ready)return; sv.textContent="Salvando…";
+  try{await ref.set({usar:st.usar,audio:st.audio,notas:st.notas,quando:new Date().toLocaleString("pt-BR")});sv.textContent="Salvo ✓"}
+  catch(e){sv.textContent="";$("aviso").hidden=false}}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;
+  if(b.classList.contains("us")){st.usar=st.usar.includes(n)?st.usar.filter(x=>x!==n):[...st.usar,n]}
+  else{st.audio=st.audio===n?"":n; if(st.audio&&!st.usar.includes(n))st.usar=[...st.usar,n]}
+  paint();save();
+});
+document.addEventListener("input",e=>{const n=e.target.dataset.n;if(!n)return;st.notas={...st.notas,[n]:e.target.value};clearTimeout(tm);tm=setTimeout(save,700)});
+document.addEventListener("play",e=>{for(const v of document.querySelectorAll("video"))if(v!==e.target)v.pause()},true);
+const to=setTimeout(()=>{if(!ready){$("aviso").hidden=false}},10000);
+(async()=>{
+  db=await window.claude?.use?.("db");
+  if(!db){clearTimeout(to);$("aviso").hidden=false;return}
+  ref=db.doc("escolha/principal");
+  refO=db.doc("ordem/principal");
+  refO.onSnapshot(s=>{if(s.metadata?.fromCache&&!s.exists)return;if(s.exists){const c=s.data().cenas||[];if(c.length===CENAS.length&&c.every(x=>nome[x])){ordem=[...c];pintaOrdem()}}prontoO=true});
+  ref.onSnapshot(s=>{
+    if(s.metadata?.fromCache&&!s.exists)return;
+    clearTimeout(to);
+    if(s.exists){const d=s.data();st={usar:[...(d.usar||[])],audio:d.audio||"",notas:{...(d.notas||{})}};paint();sv.textContent=d.quando?"Salvo ✓":""}
+    ready=true;
+  },()=>{clearTimeout(to);$("aviso").hidden=false});
+})();
+}
+</script>

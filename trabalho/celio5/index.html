@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; }
+      #cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+      #cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.7" data-width="1080" data-height="1920">
+      <div id="cam"><video id="montagem" class="clip" src="assets/montagem.mp4" data-start="0" data-duration="26.7" data-track-index="0" muted playsinline></video></div>
+      <audio id="som" class="clip" src="assets/audio.m4a" data-start="0" data-duration="26.7" data-track-index="2"></audio>
+      <div id="textos" class="clip" data-composition-id="textos" data-composition-src="compositions/textos.html" data-start="0" data-duration="26.7"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // leve empurrão de câmera no início do refrão e na chamada
+      tl.fromTo("#cam", { scale: 1.12 }, { scale: 1.0, duration: 0.8, ease: "expo.out" }, 13.7);
+      tl.fromTo("#cam", { scale: 1.12 }, { scale: 1.0, duration: 0.8, ease: "expo.out" }, 2.9);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2"); }
+    @font-face { font-family: "Oswald"; src: url("assets/fonts/700-normal-80787391b94b.woff2"); font-weight: 700; }
+    @font-face { font-family: "Oswald"; src: url("assets/fonts/600-normal-80787391b94b.woff2"); font-weight: 600; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; --cream: #fff8e6; --ink: #140e0b; --gold: #ffd23a; --red: #d0201b; }
+    .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #escuro { background: radial-gradient(ellipse 80% 45% at 50% 48%, rgba(0,0,0,.42), rgba(0,0,0,.18) 70%), linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0) 18%, rgba(0,0,0,0) 82%, rgba(0,0,0,.55)); }
+    .leak { mix-blend-mode: screen; opacity: 0; }
+    #lk1 { background: radial-gradient(circle at 20% 30%, rgba(255,150,50,.95), rgba(255,70,30,.55) 35%, rgba(255,40,20,0) 70%); }
+    #lk2 { background: radial-gradient(circle at 85% 70%, rgba(255,190,90,.95), rgba(255,90,40,.5) 40%, rgba(255,40,20,0) 72%); }
+    #lk3 { background: linear-gradient(120deg, rgba(255,60,40,.85), rgba(255,140,60,.6) 45%, rgba(255,220,160,.0) 80%); }
+    #branco { background: #fff8ee; opacity: 0; }
+    #wash { mix-blend-mode: screen; opacity: 0; background: linear-gradient(165deg, rgba(255,40,90,.95), rgba(255,60,60,.85) 45%, rgba(255,150,110,.8)); }
+    #wash2 { mix-blend-mode: screen; opacity: 0; background: radial-gradient(circle at 70% 35%, rgba(255,230,200,.95), rgba(255,70,110,.85) 40%, rgba(200,20,70,.7) 80%); }
+    #burn { opacity: 0; background: radial-gradient(circle at 50% 45%, #fffaf3, #ffe6d4 55%, #ffc9b4); }
+    #logoP { position: absolute; left: 395px; top: 70px; width: 290px; height: 120px;
+      -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
+      background: var(--cream); filter: drop-shadow(0 4px 0 var(--ink)) drop-shadow(0 0 16px rgba(0,0,0,.5)); }
+    #nomes { position: absolute; left: 0; top: 1792px; width: 1080px; text-align: center; font-family: "Oswald"; font-weight: 600; font-size: 31px; letter-spacing: 3px; color: var(--cream); text-shadow: 0 3px 8px rgba(0,0,0,.8); }
+    #nomes i { font-style: normal; color: var(--gold); margin: 0 10px; }
+    .tit { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Anton"; color: var(--cream); line-height: 1.02; letter-spacing: 1px;
+      text-shadow: 0 6px 0 var(--ink), 0 0 34px rgba(0,0,0,.55); }
+    .tit b { font-weight: 400; color: var(--gold); }
+    #eai { top: 860px; font-size: 118px; white-space: nowrap; }
+    #eai span { display: inline-block; }
+    #hoje { top: 560px; }
+    #hoje div { font-size: 200px; line-height: .98; }
+    #hoje .g { color: transparent; -webkit-text-stroke: 3px rgba(255,248,230,.85); text-shadow: none; }
+    #tag { position: absolute; left: 0; top: 318px; width: 1080px; text-align: center; }
+    #tag div { display: inline-block; padding: 8px 34px 6px; border: 4px solid var(--cream); border-radius: 50px; font-family: "Oswald"; font-weight: 700; font-size: 50px; letter-spacing: 4px; color: var(--cream); background: rgba(20,14,11,.35); text-shadow: 0 3px 8px rgba(0,0,0,.6); }
+    #tag em { font-style: normal; color: var(--gold); margin: 0 10px; letter-spacing: -2px; }
+    #logoG { position: absolute; left: 210px; top: 750px; width: 660px; height: 273px;
+      -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat;
+      background: var(--cream); filter: drop-shadow(0 9px 0 var(--ink)) drop-shadow(0 0 30px rgba(0,0,0,.6)); }
+    #roda { position: absolute; left: 90px; top: 436px; width: 900px; height: 900px; }
+    #roda text { font-family: "Oswald"; font-weight: 700; font-size: 40px; letter-spacing: 8px; fill: #fff8e6; }
+    #roda .gd { fill: #ffd23a; }
+    #sab { top: 560px; font-size: 104px; }
+    #local { top: 700px; font-size: 140px; }
+    #end { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; }
+    #end div { display: inline-block; padding: 14px 36px 10px; background: rgba(20,14,11,.85); border: 4px solid var(--red); border-radius: 22px; font-family: "Oswald"; font-weight: 700; font-size: 46px; letter-spacing: 2px; color: var(--cream); }
+    #end small { display: block; font-size: 32px; letter-spacing: 5px; color: var(--gold); margin-top: 2px; font-weight: 600; }
+    #chama { top: 720px; font-size: 132px; }
+    .p { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #fff3c0 0%, #ffb640 40%, rgba(255,120,20,0) 70%); mix-blend-mode: screen; }
+  </style>
+  <div id="root" data-composition-id="textos" data-start="0" data-duration="20.3" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="escuro" class="full"></div>
+    <div id="logoP"></div>
+    <div id="eai" class="tit"></div>
+    <div id="hoje" class="tit"><div id="h1">É HOJE!</div><div class="g" id="h2">É HOJE!</div><div id="h3">É HOJE!</div><div class="g" id="h4">É HOJE!</div></div>
+    <div id="tag"><div>SÁBADO <em>////</em> 19 DE DEZEMBRO</div></div>
+    <svg id="roda" viewBox="0 0 900 900"><defs><path id="circ" d="M450,450 m-410,0 a410,410 0 1,1 820,0 a410,410 0 1,1 -820,0"/></defs>
+      <text><textPath href="#circ">SÁBADO É DIA DE FINCAPÉ <tspan class="gd">★</tspan> BAR DO CÉLIO <tspan class="gd">★</tspan> SÁBADO É DIA DE FINCAPÉ <tspan class="gd">★</tspan> BAR DO CÉLIO <tspan class="gd">★</tspan></textPath></text></svg>
+    <div id="logoG"></div>
+    <div id="sab" class="tit">A PARTIR <b>DAS 14H</b></div>
+    <div id="local" class="tit">NO BAR<br><b>DO CÉLIO!</b></div>
+    <div id="end"><div>AV. SÃO NICOLAU, 172<small>SANTA LUZIA · CAMPO GRANDE - MS</small></div></div>
+    <div id="chama" class="tit">CHAMA A TURMA<br><b>E NÃO FIQUE<br>DE FORA!</b></div>
+    <div id="nomes">PAULO FIAPO <i>★</i> JOÃO PAULO <i>★</i> THIAGO &amp; VINICIUS</div>
+    <div id="part" class="full"></div>
+    <div id="lk1" class="full leak"></div><div id="lk2" class="full leak"></div><div id="lk3" class="full leak"></div>
+    <div id="wash" class="full"></div><div id="wash2" class="full"></div><div id="burn" class="full"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    // texto "E AÍ, CAMPO GRANDE!" letra a letra
+    const eai = document.getElementById("eai");
+    "E AÍ, CAMPO GRANDE!".split("").forEach(c => { const s = document.createElement("span"); s.textContent = c === " " ? "\u00a0" : c; eai.appendChild(s); });
+    const letras = [...eai.querySelectorAll("span")];
+    // brasas subindo
+    const part = document.getElementById("part");
+    for (let i = 0; i < 34; i++) {
+      const p = document.createElement("div"); p.className = "p"; part.appendChild(p);
+      const sz = 8 + rnd() * 16; p.style.width = p.style.height = sz + "px";
+      let t = -rnd() * 6;
+      while (t < 20.3) {
+        const d = 4 + rnd() * 4, x0 = rnd() * 1080, dx = (rnd() - 0.5) * 220;
+        const ini = Math.max(0, t), frac = (ini - t) / d;
+        tl.fromTo(p, { x: x0 + dx * frac, y: 1960 - 2100 * frac, opacity: 0.35 + rnd() * 0.5 }, { x: x0 + dx, y: -140, duration: d * (1 - frac), ease: "none" }, ini);
+        t += d;
+      }
+    }
+    const set = (sel, a, b) => { tl.set(sel, { opacity: 0 }, 0); tl.set(sel, { opacity: 1 }, a); tl.set(sel, { opacity: 0 }, b); };
+    // escurecimento só sobre os vídeos
+    tl.set("#escuro", { opacity: 1 }, 0); 
+    // logo pequena no topo (some no bloco da logo grande)
+    tl.set("#logoP", { opacity: 1 }, 0); tl.set("#logoP", { opacity: 0 }, 7.0); tl.set("#logoP", { opacity: 1 }, 12.0);
+    tl.set("#nomes", { opacity: 1 }, 0);
+    // bloco 1: E AÍ, CAMPO GRANDE!
+    const ordem = letras.map((l, i) => i).sort(() => rnd() - 0.5);
+    ordem.forEach((i, k) => tl.fromTo(letras[i], { opacity: 0, y: (rnd() - 0.5) * 40 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 0.08 + k * 0.035));
+    [1.2, 2.25, 3.0].forEach(t => { tl.to(letras, { opacity: 0.25, duration: 0.03 }, t); tl.to(letras, { opacity: 1, duration: 0.05 }, t + 0.05); });
+    tl.to(letras, { opacity: 0, y: -30, duration: 0.18, stagger: 0.008, ease: "power2.in" }, 3.38);
+    // bloco 2: É HOJE! empilhado
+    tl.set("#hoje", { opacity: 0 }, 0); tl.set("#hoje", { opacity: 1 }, 3.6);
+    ["#h1", "#h2", "#h3", "#h4"].forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, scaleX: 1.25 }, { opacity: [1, .8, .55, .35][i], scaleX: 1, duration: 0.16, ease: "expo.out" }, 3.62 + i * 0.12);
+    });
+    [4.6, 5.45, 6.3].forEach(t => { tl.to(["#h2", "#h4"], { x: 18, duration: 0.05 }, t); tl.to(["#h2", "#h4"], { x: 0, duration: 0.08 }, t + 0.05);
+      tl.to(["#h1", "#h3"], { x: -18, duration: 0.05 }, t); tl.to(["#h1", "#h3"], { x: 0, duration: 0.08 }, t + 0.05); });
+    tl.to("#hoje", { opacity: 0, scale: 1.15, duration: 0.18, ease: "power2.in" }, 6.82);
+    // bloco 3: logo grande + data
+    set("#tag", 7.0, 12.0); set("#logoG", 7.0, 12.0);
+    tl.fromTo("#logoG", { scale: 0.4, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2)" }, 7.02);
+    tl.fromTo("#tag", { y: -40, scale: 0.7 }, { y: 0, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 7.35);
+    set("#roda", 7.0, 12.0);
+    tl.fromTo("#roda", { rotation: -40, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 7.05);
+    tl.to("#roda", { rotation: 110, duration: 4.35, ease: "none" }, 7.65);
+    // a logo gira de lado (3D), como a do exemplo
+    tl.set("#logoG", { transformPerspective: 1400 }, 0);
+    [8.3, 10.2].forEach(t => tl.fromTo("#logoG", { rotationY: 0 }, { rotationY: 360, duration: 0.85, ease: "power2.inOut" }, t));
+    [7.49, 9.57, 11.14, 11.55].forEach(t => { tl.to("#logoG", { scale: 1.07, duration: 0.07 }, t); tl.to("#logoG", { scale: 1, duration: 0.35, ease: "power2.out" }, t + 0.07); });
+    tl.to(["#logoG", "#tag", "#roda"], { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, 11.82);
+    // bloco 4: horário e local
+    set("#sab", 12.0, 16.4); set("#local", 12.0, 16.4); set("#end", 12.0, 16.4);
+    tl.fromTo("#local", { scale: 1.6 }, { scale: 1, duration: 0.35, ease: "expo.out" }, 12.05);
+    tl.fromTo("#sab", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 12.45);
+    tl.fromTo("#end", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 12.75);
+    tl.to(["#local", "#sab", "#end"], { opacity: 0, duration: 0.15 }, 16.25);
+    // bloco 5: chama a turma
+    set("#chama", 16.4, 20.3);
+    tl.fromTo("#chama", { scale: 1.6 }, { scale: 1, duration: 0.35, ease: "expo.out" }, 16.42);
+    tl.to("#chama", { scale: 1.06, duration: 3.5, ease: "none" }, 16.77);
+    // flashes de luz quente (como no exemplo)
+    const leak = (sel, t, pk = 0.9, d = 0.55) => { tl.fromTo(sel, { opacity: 0, x: -60 }, { opacity: pk, x: 0, duration: d * 0.35, ease: "power2.out" }, t); tl.to(sel, { opacity: 0, x: 60, duration: d * 0.65, ease: "power2.in" }, t + d * 0.35); };
+    leak("#lk1", 0.0, 0.8, 0.7); leak("#lk2", 1.45, 0.75); leak("#lk3", 2.85, 0.8);
+    leak("#lk1", 3.5, 0.95, 0.5); leak("#lk3", 5.25, 0.8);
+    leak("#lk2", 6.9, 0.95, 0.6); leak("#lk1", 8.95, 0.7); leak("#lk3", 10.95, 0.75);
+    leak("#lk2", 11.9, 0.95, 0.6); leak("#lk1", 14.85, 0.75);
+    leak("#lk3", 16.3, 0.95, 0.6); leak("#lk2", 17.65, 0.7);
+    // efeitos fortes como no exemplo: tela lavada de vermelho/rosa e estouros de luz nas trocas
+    const wash = (sel, t, pk = 0.8, d = 0.8) => { tl.fromTo(sel, { opacity: 0 }, { opacity: pk, duration: 0.14, ease: "power2.out" }, t); tl.to(sel, { opacity: pk * 0.8, duration: d * 0.4 }, t + 0.14); tl.to(sel, { opacity: 0, duration: d * 0.45, ease: "power2.in" }, t + 0.14 + d * 0.4); };
+    const burn = (t, pk = 1) => { tl.fromTo("#burn", { opacity: 0 }, { opacity: pk, duration: 0.12, ease: "power2.in" }, t - 0.12); tl.to("#burn", { opacity: 0, duration: 0.3, ease: "power2.out" }, t + 0.03); };
+    wash("#wash", 0.0, 0.85, 0.9); wash("#wash2", 2.3, 0.8); wash("#wash", 4.3, 0.75, 0.9); wash("#wash2", 5.8, 0.8);
+    wash("#wash", 7.05, 0.85, 1.0); wash("#wash2", 8.3, 0.75); wash("#wash", 10.2, 0.8); wash("#wash2", 12.05, 0.85, 0.9);
+    wash("#wash", 13.6, 0.7); wash("#wash2", 15.1, 0.8); wash("#wash", 16.45, 0.85, 0.9); wash("#wash2", 17.8, 0.75); wash("#wash", 19.2, 0.7);
+    [1.6, 3.6, 7.0, 9.05, 12.0, 16.4, 18.6].forEach(t => burn(t, 0.97));
+    tl.set("#root", { opacity: 1 }, 20.29);
+    window.__timelines["textos"] = tl;
+  </script>
+</template>

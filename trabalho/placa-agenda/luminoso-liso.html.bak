@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><style>
+@font-face { font-family: "Anton"; src: url("assets/anton.woff2"); }
+@font-face { font-family: "Slab"; src: url("assets/alfaslabone.woff2"); }
+@font-face { font-family: "Oswald"; src: url("assets/700-normal-80787391b94b.woff2"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#placa { position: relative; width: 1640px; height: 880px; overflow: hidden; border-radius: 10px;
+  background: linear-gradient(180deg, #3a3d42, #1d1f22); padding: 22px; }
+.caixa { position: absolute; inset: 22px; border-radius: 4px; overflow: hidden;
+  background: radial-gradient(80% 70% at 50% 45%, #ffffff 0%, #fbf8f0 55%, #ebe5d6 100%); box-shadow: inset 0 0 60px rgba(255,240,200,.9), 0 0 50px rgba(255,250,230,.35); }
+.faixa { position: absolute; left: 0; top: 0; width: 100%; height: 210px; background: #d0201b; }
+.faixa2 { position: absolute; left: 0; bottom: 0; width: 100%; height: 110px; background: #d0201b; }
+.logo { position: absolute; left: 50%; top: 22px; width: 400px; height: 165px; transform: translateX(-50%);
+  -webkit-mask: url("assets/fincape.png") center / contain no-repeat; mask: url("assets/fincape.png") center / contain no-repeat; background: #fff; }
+.ag { position: absolute; top: 85px; font-family: "Oswald"; font-weight: 700; font-size: 40px; letter-spacing: 8px; color: #fff; }
+.ag.l { left: 60px; } .ag.r { right: 60px; }
+.cols { position: absolute; left: 40px; right: 40px; top: 240px; display: flex; justify-content: space-between; }
+.col { width: 500px; text-align: center; }
+.col + .col { border-left: 4px solid #d0201b; }
+.d { font-family: "Slab"; font-size: 140px; line-height: .95; color: #d0201b; }
+.s { font-family: "Oswald"; font-weight: 700; font-size: 36px; letter-spacing: 6px; color: #222; margin-top: 8px; }
+.c { font-family: "Anton"; font-size: 56px; color: #111; margin-top: 6px; }
+.l { display: inline-block; margin-top: 10px; padding: 6px 20px 4px; background: #111; color: #fff; font-family: "Oswald"; font-weight: 700; font-size: 38px; letter-spacing: 3px; }
+.nomes { position: absolute; left: 0; bottom: 24px; width: 100%; text-align: center; font-family: "Anton"; font-size: 58px; letter-spacing: 3px; color: #fff; }
+.nomes i { font-style: normal; color: #ffd23a; margin: 0 14px; font-size: 40px; }
+body.uma .cols, body.uma .ag { display: none; }
+.um { display: none; position: absolute; left: 0; top: 228px; width: 100%; text-align: center; }
+body.uma .um { display: block; }
+.um .d { font-family: "Slab"; font-size: 210px; line-height: .9; color: #d0201b; }
+.um .s { font-family: "Oswald"; font-weight: 700; font-size: 50px; letter-spacing: 8px; color: #222; margin-top: 8px; }
+.um .c { font-family: "Anton"; font-size: 92px; line-height: 1; color: #111; margin-top: 6px; letter-spacing: 2px; }
+.um .l { display: inline-block; margin-top: 12px; padding: 8px 34px 6px; background: #111; color: #fff; font-family: "Oswald"; font-weight: 700; font-size: 58px; letter-spacing: 4px; }
+.brilho { position: absolute; inset: 0; background: linear-gradient(165deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 35%); }
+</style></head><body><div id="placa"><div class="caixa">
+<div class="faixa"></div><div class="faixa2"></div>
+<div class="logo"></div><div class="ag l">AGENDA</div><div class="ag r">DEZEMBRO</div>
+<div class="cols">
+ <div class="col"><div class="d">12/12</div><div class="s">SÁBADO · 14H</div><div class="c">CAMPO GRANDE - MS</div><div class="l">BAR DO CÉLIO</div></div>
+ <div class="col"><div class="d">19/12</div><div class="s">SÁBADO · 14H</div><div class="c">CAMPO GRANDE - MS</div><div class="l">BAR DO CÉLIO</div></div>
+ <div class="col"><div class="d">20/12</div><div class="s">DOMINGO · 14H</div><div class="c">BELA VISTA - MS</div><div class="l">TATERSAL</div></div>
+</div>
+<div class="um"><div class="d" id="ud"></div><div class="s" id="us"></div><div class="c" id="uc"></div><div class="l" id="ul"></div></div>
+<div class="nomes">PAULO FIAPO <i>★</i> JOÃO PAULO <i>★</i> THIAGO &amp; VINICIUS</div>
+<div class="brilho"></div>
+</div></div><script>
+const E = {
+  cg: ["12/12", "SÁBADO · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
+  hoje: ["É HOJE!", "A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
+  cg19: ["19/12", "SÁBADO · A PARTIR DAS 14H", "CAMPO GRANDE - MS", "BAR DO CÉLIO"],
+  bv: ["20/12", "DOMINGO · A PARTIR DAS 14H", "BELA VISTA - MS", "TATERSAL · PARQUE DE EXPOSIÇÕES"] };
+const q = new URLSearchParams(location.search), d = q.get("d");
+const css = t => document.head.insertAdjacentHTML("beforeend", "<style>" + t + "</style>");
+if (q.get("sem")) css("#ud{visibility:hidden}");
+if (d === "cg19" && q.get("st")) css("#uc{display:none} #us{display:table;margin:18px auto 4px;font-size:64px;letter-spacing:6px;color:#fff;background:#d0201b;padding:8px 34px 4px} #ul{font-size:84px;padding:10px 46px 8px;margin-top:20px;font-family:Anton;letter-spacing:4px}");
+if (d === "hoje") css("#uc{display:none} #us{font-size:96px;letter-spacing:6px;color:#111;margin-top:14px;font-family:Anton} #ul{font-size:84px;padding:10px 46px 8px;margin-top:18px;font-family:Anton;letter-spacing:4px}");
+if (E[d]) { document.body.classList.add("uma"); ["ud","us","uc","ul"].forEach((id,i)=>document.getElementById(id).textContent=E[d][i]); }
+</script></body></html>

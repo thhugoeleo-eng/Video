@@ -1,0 +1,448 @@
+{
+  "arquivo": "bruto/novos/video-0912.mov",
+  "idioma": "pt",
+  "duracao": 43.948,
+  "modelo": "medium",
+  "frases": [
+    {
+      "id": 1,
+      "inicio": 2.76,
+      "fim": 8.06,
+      "texto": "Moçada de Bela Vista e toda a região, estamos chegando no Finca Pé, dia 20 aí, Fiapeira.",
+      "palavras": [
+        {
+          "inicio": 2.76,
+          "fim": 3.28,
+          "palavra": "Moçada"
+        },
+        {
+          "inicio": 3.28,
+          "fim": 3.5,
+          "palavra": "de"
+        },
+        {
+          "inicio": 3.5,
+          "fim": 3.76,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 3.76,
+          "fim": 4.04,
+          "palavra": "Vista"
+        },
+        {
+          "inicio": 4.04,
+          "fim": 4.2,
+          "palavra": "e"
+        },
+        {
+          "inicio": 4.2,
+          "fim": 4.34,
+          "palavra": "toda"
+        },
+        {
+          "inicio": 4.34,
+          "fim": 4.42,
+          "palavra": "a"
+        },
+        {
+          "inicio": 4.42,
+          "fim": 4.84,
+          "palavra": "região,"
+        },
+        {
+          "inicio": 4.86,
+          "fim": 5.34,
+          "palavra": "estamos"
+        },
+        {
+          "inicio": 5.34,
+          "fim": 5.82,
+          "palavra": "chegando"
+        },
+        {
+          "inicio": 5.82,
+          "fim": 5.92,
+          "palavra": "no"
+        },
+        {
+          "inicio": 5.92,
+          "fim": 6.26,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 6.26,
+          "fim": 6.4,
+          "palavra": "Pé,"
+        },
+        {
+          "inicio": 6.42,
+          "fim": 6.6,
+          "palavra": "dia"
+        },
+        {
+          "inicio": 6.6,
+          "fim": 6.94,
+          "palavra": "20"
+        },
+        {
+          "inicio": 6.94,
+          "fim": 7.46,
+          "palavra": "aí,"
+        },
+        {
+          "inicio": 7.46,
+          "fim": 8.06,
+          "palavra": "Fiapeira."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "inicio": 8.34,
+      "fim": 10.38,
+      "texto": "Tiago e Vinícius, o que não pode faltar no Finca Pé?",
+      "palavras": [
+        {
+          "inicio": 8.34,
+          "fim": 8.48,
+          "palavra": "Tiago"
+        },
+        {
+          "inicio": 8.48,
+          "fim": 8.58,
+          "palavra": "e"
+        },
+        {
+          "inicio": 8.58,
+          "fim": 8.82,
+          "palavra": "Vinícius,"
+        },
+        {
+          "inicio": 8.88,
+          "fim": 8.94,
+          "palavra": "o"
+        },
+        {
+          "inicio": 8.94,
+          "fim": 9.04,
+          "palavra": "que"
+        },
+        {
+          "inicio": 9.04,
+          "fim": 9.18,
+          "palavra": "não"
+        },
+        {
+          "inicio": 9.18,
+          "fim": 9.32,
+          "palavra": "pode"
+        },
+        {
+          "inicio": 9.32,
+          "fim": 9.62,
+          "palavra": "faltar"
+        },
+        {
+          "inicio": 9.62,
+          "fim": 9.76,
+          "palavra": "no"
+        },
+        {
+          "inicio": 9.76,
+          "fim": 10.22,
+          "palavra": "Finca"
+        },
+        {
+          "inicio": 10.22,
+          "fim": 10.38,
+          "palavra": "Pé?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "inicio": 10.56,
+      "fim": 13.66,
+      "texto": "Não pode faltar um Miros Maco, companheiro, essa aqui ó.",
+      "palavras": [
+        {
+          "inicio": 10.56,
+          "fim": 10.74,
+          "palavra": "Não"
+        },
+        {
+          "inicio": 10.74,
+          "fim": 10.92,
+          "palavra": "pode"
+        },
+        {
+          "inicio": 10.92,
+          "fim": 11.28,
+          "palavra": "faltar"
+        },
+        {
+          "inicio": 11.28,
+          "fim": 11.5,
+          "palavra": "um"
+        },
+        {
+          "inicio": 11.5,
+          "fim": 11.84,
+          "palavra": "Miros"
+        },
+        {
+          "inicio": 11.84,
+          "fim": 12.36,
+          "palavra": "Maco,"
+        },
+        {
+          "inicio": 12.5,
+          "fim": 12.66,
+          "palavra": "companheiro,"
+        },
+        {
+          "inicio": 12.7,
+          "fim": 13.02,
+          "palavra": "essa"
+        },
+        {
+          "inicio": 13.02,
+          "fim": 13.28,
+          "palavra": "aqui"
+        },
+        {
+          "inicio": 13.28,
+          "fim": 13.66,
+          "palavra": "ó."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "inicio": 13.68,
+      "fim": 14.76,
+      "texto": "Chama na moda.",
+      "palavras": [
+        {
+          "inicio": 13.68,
+          "fim": 13.98,
+          "palavra": "Chama"
+        },
+        {
+          "inicio": 13.98,
+          "fim": 14.16,
+          "palavra": "na"
+        },
+        {
+          "inicio": 14.16,
+          "fim": 14.76,
+          "palavra": "moda."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "inicio": 17.66,
+      "fim": 25.46,
+      "texto": "Na madrugada, um jantar a luz de velas depois do amor, fala por nós.",
+      "palavras": [
+        {
+          "inicio": 17.66,
+          "fim": 18.18,
+          "palavra": "Na"
+        },
+        {
+          "inicio": 18.18,
+          "fim": 18.7,
+          "palavra": "madrugada,"
+        },
+        {
+          "inicio": 19.14,
+          "fim": 19.28,
+          "palavra": "um"
+        },
+        {
+          "inicio": 19.28,
+          "fim": 19.76,
+          "palavra": "jantar"
+        },
+        {
+          "inicio": 19.76,
+          "fim": 19.94,
+          "palavra": "a"
+        },
+        {
+          "inicio": 19.94,
+          "fim": 20.1,
+          "palavra": "luz"
+        },
+        {
+          "inicio": 20.1,
+          "fim": 20.38,
+          "palavra": "de"
+        },
+        {
+          "inicio": 20.38,
+          "fim": 20.72,
+          "palavra": "velas"
+        },
+        {
+          "inicio": 20.72,
+          "fim": 21.24,
+          "palavra": "depois"
+        },
+        {
+          "inicio": 21.24,
+          "fim": 21.44,
+          "palavra": "do"
+        },
+        {
+          "inicio": 21.44,
+          "fim": 22.42,
+          "palavra": "amor,"
+        },
+        {
+          "inicio": 23.04,
+          "fim": 23.66,
+          "palavra": "fala"
+        },
+        {
+          "inicio": 23.66,
+          "fim": 24.22,
+          "palavra": "por"
+        },
+        {
+          "inicio": 24.22,
+          "fim": 25.46,
+          "palavra": "nós."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "inicio": 27.92,
+      "fim": 28.46,
+      "texto": "Yeeeeah!",
+      "palavras": [
+        {
+          "inicio": 27.92,
+          "fim": 28.46,
+          "palavra": "Yeeeeah!"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "inicio": 29.18,
+      "fim": 31.9,
+      "texto": "Chove lá fora",
+      "palavras": [
+        {
+          "inicio": 29.18,
+          "fim": 30.26,
+          "palavra": "Chove"
+        },
+        {
+          "inicio": 30.26,
+          "fim": 30.8,
+          "palavra": "lá"
+        },
+        {
+          "inicio": 30.8,
+          "fim": 31.9,
+          "palavra": "fora"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "inicio": 31.9,
+      "fim": 36.58,
+      "texto": "Aqui dentro o sol brilha demais",
+      "palavras": [
+        {
+          "inicio": 31.9,
+          "fim": 32.44,
+          "palavra": "Aqui"
+        },
+        {
+          "inicio": 32.44,
+          "fim": 32.84,
+          "palavra": "dentro"
+        },
+        {
+          "inicio": 32.84,
+          "fim": 32.96,
+          "palavra": "o"
+        },
+        {
+          "inicio": 32.96,
+          "fim": 33.08,
+          "palavra": "sol"
+        },
+        {
+          "inicio": 33.08,
+          "fim": 33.62,
+          "palavra": "brilha"
+        },
+        {
+          "inicio": 33.62,
+          "fim": 36.58,
+          "palavra": "demais"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "inicio": 36.58,
+      "fim": 38.82,
+      "texto": "É dia 20, estamos chegando",
+      "palavras": [
+        {
+          "inicio": 36.58,
+          "fim": 37.4,
+          "palavra": "É"
+        },
+        {
+          "inicio": 37.4,
+          "fim": 37.6,
+          "palavra": "dia"
+        },
+        {
+          "inicio": 37.6,
+          "fim": 37.84,
+          "palavra": "20,"
+        },
+        {
+          "inicio": 37.94,
+          "fim": 38.08,
+          "palavra": "estamos"
+        },
+        {
+          "inicio": 38.08,
+          "fim": 38.82,
+          "palavra": "chegando"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "inicio": 38.82,
+      "fim": 41.0,
+      "texto": "Bela Vista!",
+      "palavras": [
+        {
+          "inicio": 38.82,
+          "fim": 39.56,
+          "palavra": "Bela"
+        },
+        {
+          "inicio": 39.56,
+          "fim": 41.0,
+          "palavra": "Vista!"
+        }
+      ]
+    }
+  ]
+}
