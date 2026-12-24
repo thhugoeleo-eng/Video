@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;800&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,900;1,700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}.a{position:absolute}
+body{background:radial-gradient(ellipse at 50% 40%,#b3121f,#5a0409 75%)}
+#pat{inset:0;opacity:.08;background:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 60px),repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 60px)}
+#pol{left:130px;top:430px;width:820px;height:1000px;background:#fbf7ee;padding:34px 34px 150px;transform:rotate(-4deg);box-shadow:0 30px 60px #000a}
+#pol div{width:100%;height:100%;background:url(foto_tv.jpg) 50% 38%/118% auto}
+#pol p{position:absolute;bottom:36px;left:0;width:100%;text-align:center;font-family:"Great Vibes";font-size:84px;color:#b3121f}
+#tp{left:0;top:120px;width:1080px;text-align:center;color:#fff}
+#tp .s{font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:14px;padding-left:14px;color:#ffd98a}
+#tp h1{font-family:"Playfair Display";font-weight:900;font-size:150px;line-height:1.05;text-shadow:0 8px 24px #0008}
+#bt{left:0;top:1560px;width:1080px;text-align:center;color:#fff}
+#bt p{font-family:Montserrat;font-weight:600;font-size:34px;line-height:1.45;padding:0 120px;text-shadow:0 3px 10px #0008}
+#bt img{width:400px;margin-top:30px;filter:drop-shadow(0 4px 12px #0008)}
+.tape{width:200px;height:56px;background:rgba(255,240,200,.75);top:-24px;left:310px;transform:rotate(3deg)}
+</style></head><body><div id="pat" class="a"></div>
+<div id="tp" class="a"><div class="s">DESEJAMOS A VOCÊ UM</div><h1>FELIZ NATAL</h1></div>
+<div id="pol" class="a"><div></div><p>Feliz Natal</p><span class="a tape"></span></div>
+<div id="bt" class="a"><p>Que o amor e a paz de Jesus encham o seu lar.</p><img src="f_tv_logo.png"></div><canvas id="c" width="2160" height="3840" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:5;pointer-events:none"></canvas><script>let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;const c=document.getElementById("c").getContext("2d");c.scale(2,2);for(let i=0;i<220;i++){const x=R()*1080,y=R()*1920,r=R()*R()*4+.8;c.beginPath();c.fillStyle=`rgba(255,255,255,${.35+R()*.55})`;c.shadowColor="#fff";c.shadowBlur=r*3;c.arc(x,y,r,0,7);c.fill()}</script></body></html>

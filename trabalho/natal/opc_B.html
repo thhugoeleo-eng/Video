@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;800&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,900;1,700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}.a{position:absolute}
+body{background:#06140c}
+#ph{left:-150px;top:0;width:1380px}
+#g{inset:0;background:linear-gradient(rgba(4,20,10,.75),transparent 18%,transparent 52%,rgba(6,40,20,.92) 70%,#04180c 82%)}
+#lt{left:0;top:0;width:1080px;height:200px}
+#tt{left:0;top:1300px;width:1080px;text-align:center}
+#tt .s{font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:14px;padding-left:14px;color:#fff}
+#tt h1{font-family:"Great Vibes";font-weight:400;font-size:190px;line-height:1.1;white-space:nowrap;background:linear-gradient(#fff3c8,#e8bb55 55%,#b8862d);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 16px #000)}
+#tt p{font-family:Montserrat;font-weight:600;font-size:33px;color:#e9f3ea;margin-top:16px;padding:0 120px;line-height:1.45}
+#tt img{width:380px;margin-top:40px}
+</style></head><body><img id="ph" class="a" src="foto_tv.jpg"><div id="g" class="a"></div>
+<svg id="lt" class="a" viewBox="0 0 1080 200"><path d="M-10 40 Q135 140 270 60 T540 60 T810 60 T1090 40" stroke="#1d3b22" stroke-width="5" fill="none"/>
+<g id="bulbs"></g></svg>
+<div id="tt" class="a"><div class="s">DESEJAMOS A VOCÊ UM</div><h1>Feliz Natal</h1><p>Que o amor e a paz de Jesus encham o seu lar.</p><img src="f_tv_logo.png"></div><canvas id="c" width="2160" height="3840" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:5;pointer-events:none"></canvas><script>let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;const c=document.getElementById("c").getContext("2d");c.scale(2,2);for(let i=0;i<220;i++){const x=R()*1080,y=R()*1920,r=R()*R()*4+.8;c.beginPath();c.fillStyle=`rgba(255,255,255,${.35+R()*.55})`;c.shadowColor="#fff";c.shadowBlur=r*3;c.arc(x,y,r,0,7);c.fill()}</script>
+<script>const p=document.querySelector("#lt path"),L=p.getTotalLength(),cols=["#ff3b3b","#ffd24a","#3bff7a","#4ab8ff"],g=document.getElementById("bulbs");for(let i=1;i<22;i++){const q=p.getPointAtLength(L*i/22),col=cols[i%4];g.innerHTML+=`<circle cx="${q.x}" cy="${q.y+16}" r="26" fill="${col}" opacity=".35" filter="blur(8px)"/><ellipse cx="${q.x}" cy="${q.y+16}" rx="9" ry="14" fill="${col}"/><rect x="${q.x-6}" y="${q.y-2}" width="12" height="8" fill="#555"/>`}</script></body></html>
