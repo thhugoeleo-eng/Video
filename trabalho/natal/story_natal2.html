@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;800&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:radial-gradient(ellipse 80% 55% at 50% 42%,#d41c2c 0%,#a10d1b 45%,#4e0309 100%)}
+.a{position:absolute}
+#rays{inset:0;background:repeating-conic-gradient(from 0deg at 50% 40%,rgba(255,215,130,.07) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle at 50% 40%,#000 10%,transparent 60%)}
+#glow{left:90px;top:420px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.55),rgba(255,180,80,.15) 45%,transparent 70%)}
+#p{left:-80px;top:60px;width:1240px;filter:drop-shadow(0 20px 40px rgba(40,0,0,.7))}
+#bot{left:0;top:1300px;width:1080px;height:740px;background:linear-gradient(transparent,rgba(78,3,9,.85) 30%,#3a0207 60%)}
+#tt{left:0;top:100px;width:1080px;text-align:center}
+#tt .s{font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:14px;padding-left:14px;color:#fff1cf;text-shadow:0 3px 10px #0008}
+#tt h1{font-family:"Great Vibes";font-weight:400;font-size:215px;line-height:1.05;background:linear-gradient(180deg,#fff7d9 0%,#f6d27a 40%,#c99231 70%,#ffe8a6 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(60,0,0,.8)) drop-shadow(0 0 24px rgba(255,210,120,.35))}
+#bt{left:0;top:1570px;width:1080px;text-align:center}
+.orn{display:flex;align-items:center;justify-content:center;gap:20px;color:#f6d27a;font-size:34px}
+.orn span{width:180px;height:2px;background:linear-gradient(90deg,transparent,#f6d27a,transparent)}
+#bt p{font-family:Montserrat;font-weight:600;font-size:36px;line-height:1.45;color:#fff;margin-top:22px;padding:0 70px}
+#bt img{width:420px;margin-top:40px;filter:brightness(0) saturate(100%) invert(84%) sepia(40%) saturate(700%) hue-rotate(350deg) drop-shadow(0 4px 10px #0009)}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+</style></head><body>
+<div id="rays" class="a"></div><canvas id="bk" width="2160" height="3840"></canvas><div id="glow" class="a"></div>
+<canvas id="fg" width="2160" height="3840"></canvas>
+<img id="p" class="a" src="tv_recorte_fade.png"><div id="bot" class="a"></div>
+<div id="tt" class="a"><div class="s">DESEJAMOS A VOCÊ UM</div><h1>Feliz Natal</h1></div>
+<div id="bt" class="a"><div class="orn"><span></span>★<span></span></div><p>Que o amor e a paz de Jesus encham o seu lar.</p><img src="f_tv_logo.png"></div>
+<script>
+let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const b=document.getElementById('bk').getContext('2d');b.scale(2,2);
+for(let i=0;i<45;i++){const x=R()*1080,y=R()*1920,r=10+R()*40;const g=b.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,214,130,${.18+R()*.25})`);g.addColorStop(1,'rgba(255,214,130,0)');b.fillStyle=g;b.beginPath();b.arc(x,y,r,0,7);b.fill();}
+const f=document.getElementById('fg').getContext('2d');f.scale(2,2);
+function star(x,y,r){f.save();f.translate(x,y);f.fillStyle='#ffe7a8';f.shadowColor='#ffd27a';f.shadowBlur=r*2;f.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,rr=k%2?r*.25:r;f.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}f.fill();f.restore()}
+for(let i=0;i<120;i++){const x=R()*1080,y=R()*1920;if(R()<.12)star(x,y,6+R()*10);else{f.fillStyle=`rgba(255,236,190,${.3+R()*.6})`;f.shadowColor='#ffd27a';f.shadowBlur=6;f.beginPath();f.arc(x,y,R()*2.4+.6,0,7);f.fill();}}
+</script></body></html>
