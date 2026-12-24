@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&family=Montserrat:wght@600;800&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,900;1,700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}.a{position:absolute}
+body{background:radial-gradient(ellipse at 50% 30%,#1b2d5c,#070d22 70%)}
+#str{left:537px;top:0;width:6px;height:330px;background:linear-gradient(#c9a24a,#f1d58a)}
+#bow{left:470px;top:300px;width:140px;height:70px;background:linear-gradient(#f1d58a,#b98b33);border-radius:12px 12px 4px 4px;box-shadow:0 6px 12px #0008}
+#ball{left:140px;top:350px;width:800px;height:800px;border-radius:50%;overflow:hidden;border:14px solid #e6c46e;box-shadow:0 0 0 4px #fff3,0 30px 80px #000c,inset 0 0 80px #0009}
+#ball img{position:absolute;left:-114px;top:-250px;width:1050px}
+#ball:after{content:"";position:absolute;left:120px;top:70px;width:260px;height:150px;border-radius:50%;background:radial-gradient(#fff3,transparent 70%);transform:rotate(-30deg)}
+#tt{left:0;top:1230px;width:1080px;text-align:center}
+#tt .s{font-family:Montserrat;font-weight:800;font-size:30px;letter-spacing:14px;padding-left:14px;color:#cfd9ff}
+#tt h1{font-family:"Great Vibes";font-weight:400;font-size:200px;line-height:1.1;background:linear-gradient(#fff,#e6eaff 40%,#e6c46e);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 16px #000)}
+#tt p{font-family:Montserrat;font-weight:600;font-size:33px;color:#e3e8ff;margin-top:10px}
+#tt img{width:380px;margin-top:40px}
+</style></head><body><div id="str" class="a"></div><div id="ball" class="a"><img src="foto_tv.jpg"></div><div id="bow" class="a"></div>
+<div id="tt" class="a"><div class="s">DESEJAMOS A VOCÊ UM</div><h1>Feliz Natal</h1><p>Que o amor e a paz de Jesus encham o seu lar.</p><img src="f_tv_logo.png"></div><canvas id="c" width="2160" height="3840" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:5;pointer-events:none"></canvas><script>let s=23;const R=()=>(s=(s*16807)%2147483647)/2147483647;const c=document.getElementById("c").getContext("2d");c.scale(2,2);for(let i=0;i<200;i++){const x=R()*1080,y=R()*1920,r=R()*R()*4+.8;c.beginPath();c.fillStyle=`rgba(255,255,255,${.3+R()*.55})`;c.shadowColor="#fff";c.shadowBlur=r*3;c.arc(x,y,r,0,7);c.fill()}</script></body></html>
