@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#12061d}
+    #root { width:1080px; height:1920px; position:relative; position:absolute; inset:0; overflow:hidden; font-family:"Oswald",sans-serif; color:#fff; }
+    #root .a { position:absolute; }
+    #bga { left:0; top:0; width:1080px; height:1920px; }
+    #shade { left:0; top:0; width:1080px; height:1920px; background:linear-gradient(rgba(18,6,29,.55), rgba(18,6,29,.15) 30%, rgba(18,6,29,.25) 60%, rgba(13,4,22,.95) 88%); }
+    #tree { left:-160px; top:1000px; width:1400px; opacity:.28; -webkit-mask-image:linear-gradient(#000 40%,transparent 95%); }
+    #top { left:0; top:120px; width:1080px; height:230px; z-index:5; }
+    #top .dt { position:absolute; left:115px; top:22px; width:200px; text-align:center; line-height:.92; text-shadow:0 4px 14px #000a; }
+    #top .dt b { display:block; font-weight:700; font-size:100px; color:#fff; } #top .dt i { display:block; font-style:normal; font-family:"Montserrat",sans-serif; font-weight:800; font-size:22px; letter-spacing:3px; color:#e03040; margin-bottom:6px; }
+    #top .dt span { display:block; font-weight:700; font-size:80px; color:#b078d0; }
+    #top .lg { position:absolute; left:420px; top:0; width:240px; filter:drop-shadow(0 8px 22px #000c); }
+    #top .ad { position:absolute; left:790px; top:40px; width:150px; filter:drop-shadow(0 6px 18px #000c); }
+    #lu { left:0; top:440px; width:1080px; text-align:center; z-index:5; }
+    #lu span { display:inline-block; background:#8a3f8c; font-family:"Montserrat",sans-serif; font-weight:900; font-size:44px; letter-spacing:8px; padding:8px 34px 8px 42px; border-radius:16px; box-shadow:0 8px 26px #12061d; }
+    .cd { left:130px; width:820px; height:108px; z-index:6; display:flex; align-items:center; gap:18px; padding:0 30px; background:rgba(29,11,48,.88); border:2.5px solid #b25caa; border-radius:24px; box-shadow:0 10px 30px #0009; }
+    .cd svg { flex-shrink:0; }
+    .cd b { font-weight:700; font-size:46px; color:#d9a8ff; }
+    .cd i { font-style:normal; font-size:34px; color:#b25caa; }
+    .cd span { font-weight:700; font-size:44px; letter-spacing:1px; white-space:nowrap; }
+    #c2 span { display:flex; flex-direction:column; line-height:1; font-size:42px; }
+    #c2 small { margin-top:5px; font-family:"Montserrat",sans-serif; font-weight:800; font-size:17px; letter-spacing:6px; color:#e6a8ff; }
+    #sn { text-align:center; font-family:"Montserrat",sans-serif; font-weight:800; font-size:16px; letter-spacing:4px; color:#e6a8ff; text-shadow:0 2px 8px #000, 0 0 14px #12061d; }
+    #c3 span { font-size:44px; }
+    .pp { filter:drop-shadow(0 10px 26px #000c); }
+    #gf { left:0; top:1470px; width:1080px; height:320px; z-index:4; background:linear-gradient(transparent, #0d0416 80px); }
+    #loc { left:0; top:1672px; line-height:1.35; text-shadow:0 3px 12px #000c; width:1080px; text-align:center; z-index:5; font-weight:500; font-size:30px; letter-spacing:4px; color:#e6c8ff; }
+    #loc b { color:#fff; font-weight:700; }
+    #loc .t { font-weight:700; font-size:44px; letter-spacing:1px; color:#fff; margin-bottom:6px; } #loc .t em { font-style:normal; font-family:"Montserrat",sans-serif; font-weight:800; font-size:26px; letter-spacing:5px; color:#e6a8ff; margin-right:12px; vertical-align:5px; }
+    .lgo { filter:drop-shadow(0 3px 10px #000) drop-shadow(0 0 18px #12061d); }
+    #fl { left:0; top:0; width:1080px; height:1920px; background:#f3e6ff; opacity:0; z-index:9; }
+  
+#top{top:190px}
+#lu{top:440px}
+#c0{top:560px!important}#c1{top:686px!important}#c2{top:812px!important}#c3{top:938px!important}
+#grp{top:-105px!important}
+#lgos{top:-130px!important}
+#gf{top:1460px}
+#loc{top:1665px}
+#cd{left:0;top:520px;width:1080px;text-align:center;z-index:6;text-shadow:0 8px 30px #000c}
+#cd .f{font-family:"Montserrat",sans-serif;font-weight:900;font-size:64px;letter-spacing:18px;padding-left:18px;color:#fff}
+#cd .n{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:-10px}
+#cd .n b{font-weight:700;font-size:400px;line-height:1;color:#d9a8ff;-webkit-text-stroke:4px #b25caa}
+#cd .n span{display:flex;flex-direction:column;align-items:flex-start;line-height:.9;font-weight:700;font-size:150px;color:#fff;text-align:left}
+#cd .n span i{font-style:normal;font-family:"Montserrat",sans-serif;font-weight:800;font-size:28px;letter-spacing:6px;color:#e6a8ff;margin-top:16px}
+#cd .p{display:inline-block;margin-top:20px;background:#8a3f8c;font-family:"Montserrat",sans-serif;font-weight:900;font-size:36px;letter-spacing:5px;padding:10px 34px;border-radius:16px;box-shadow:0 8px 26px #12061d;text-shadow:none}
+#cd .ea{font-weight:700;font-size:215px;line-height:1.05;margin:6px 0 18px;color:#d9a8ff;-webkit-text-stroke:4px #b25caa;letter-spacing:2px}</style></head><body><div id="root" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <img id="bga" class="a" src="assets/bg_a.jpg">
+    <div id="shade" class="a"></div>
+    <img id="tree" class="a" src="assets/tree2.png">
+    <div id="top" class="a"><div class="dt"><i>SÁBADO</i><b>26</b><span>DEZ</span></div><img class="lg" src="assets/logo_b.png"><img class="ad" src="assets/adega_w.png"></div>
+    <div id="cd" class="a"><div class="f">A VIOLADA</div><div class="ea">É AMANHÃ</div><div class="p">ÚLTIMA VIOLADA DO ANO</div></div>
+    <div id="grp" class="a" style="left:0;top:-130px;width:1080px;height:1920px"><img id="p0" class="a pp" src="assets/f_antony.png" style="left:-38px;top:1323px;width:380px;height:537px;z-index:3;-webkit-mask-image:linear-gradient(#000 337px,transparent 367px)"><img id="p1" class="a pp" src="assets/f_thiago.png" style="left:74px;top:1257px;width:471px;height:429px;z-index:2;-webkit-mask-image:linear-gradient(#000 399px,transparent 429px)"><img id="p2" class="a pp" src="assets/f_vini.png" style="left:327px;top:1273px;width:244px;height:429px;z-index:2;-webkit-mask-image:linear-gradient(#000 387px,transparent 417px)"><img id="p3" class="a pp" src="assets/c_juan.png" style="left:481px;top:1270px;width:297px;height:454px;z-index:2;-webkit-mask-image:linear-gradient(#000 390px,transparent 420px)"><img id="p4" class="a pp" src="assets/c_vin2.png" style="left:645px;top:1271px;width:352px;height:519px;z-index:2;-webkit-mask-image:linear-gradient(#000 389px,transparent 419px)"><img id="p5" class="a pp" src="assets/f_lino.png" style="left:762px;top:1316px;width:351px;height:412px;z-index:3;-webkit-mask-image:linear-gradient(#000 344px,transparent 374px)"></div>
+    <div id="gf" class="a"></div>
+    <div id="lgos" class="a" style="left:0;top:-130px;width:1080px;height:1920px;z-index:5"><img id="lgo0" class="a lgo" src="assets/f_antony_logo.png" style="left:6px;top:1722px;width:199px"><img id="lgo1" class="a lgo" src="assets/f_tv_logo.png" style="left:255px;top:1737px;width:280px"><div id="sn" class="a" style="left:565px;top:1690px;width:300px">★ SHOW NACIONAL ★</div><img id="lgo2" class="a lgo" src="assets/jmv_logo2.png" style="left:585px;top:1721px;width:260px"><img id="lgo3" class="a lgo" src="assets/f_lino_logo.png" style="left:892px;top:1708px;width:157px"></div>
+    <div id="loc" class="a"><div class="t"><em>RESERVAS</em>(67) 99690-1001</div><b>AV. MINISTRO JOÃO ARINOS, 365</b><br>CHÁCARA CACHOEIRA • CAMPO GRANDE - MS</div>
+    
+  </div>
+  </body></html>
