@@ -40,3 +40,7 @@ Cortes (30 fps):
 - 28,5–33,13 s DJs subindo (AFTER, djs.html).
 - 33,13–37,63 s arte final (fim.html), data com 19H.
 - Janela do clipe: crop 1080x1132 em y=460, escala 1,2 (1296x1358) → crop 1080x1358, posicionada em y=300. Frame 810 (preto de 1 quadro) substituído pelo 809.
+
+### Vídeo painel de LED (26/12)
+- Original: Drive **1nszG76bCWK1WE_LNd-xSrZC8VD3QSKxR** → bruto/led/led_src.mp4 (1920x1080, 24 fps, 15,02 s, com áudio).
+- Opções de cor (frame 5 s): A roxo (amarelo→roxo H140, verdes→lilás H150), B roxo noite (amarelo→roxo, verdes→vermelho, vinheta forte), C = A + árvore seca lilás só nas laterais.
