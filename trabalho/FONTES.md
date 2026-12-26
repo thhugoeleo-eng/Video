@@ -36,6 +36,7 @@ Offsets medidos por correlação de áudio com esse render (precisão 1 ms):
 - clips_tr JMV: vídeo t ↔ clipe_antigo áudio **t − 15,204**
 Cortes (30 fps):
 - 0–12,567 s JMV: clips_tr frames 509–885 (16,967 → 29,533 s); áudio clipe_antigo **1,763 → 14,330 s** (depois do "alô Rio Preto", até "...por nada"; BPM ~110).
-- 12,567–28,5 s T&V: clips_tr frames 0–477 (0 → 15,933 s); áudio Dublê **34,600 → 50,533 s**, continua até 56,5 sob a arte final com fade-out 1,4 s (BPM ~117).
-- 28,5–33,0 s arte final (fim.html).
+- 12,567–28,5 s T&V: clips_tr frames 0–477 (0 → 15,933 s); áudio Dublê **34,600 → 50,533 s**, continua até 59,66 sob DJs e arte final, fade-out 1,4 s no fim (BPM ~117).
+- 28,5–33,13 s DJs subindo (AFTER, djs.html).
+- 33,13–37,63 s arte final (fim.html), data com 19H.
 - Janela do clipe: crop 1080x1132 em y=460, escala 1,2 (1296x1358) → crop 1080x1358, posicionada em y=300. Frame 810 (preto de 1 quadro) substituído pelo 809.
