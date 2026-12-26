@@ -28,3 +28,14 @@ Para baixar: `curl -sL "https://drive.usercontent.google.com/download?id=<ID>&ex
   - 14,0–30,4 s: lineup_v.mp4 0 → 16,4 s (= Dublê 34,80 → 51,20 s).
 - `story_a.m4a` (42,5 s, commitado): clipe_antigo áudio 0 → 14,0 s + Dublê áudio **34,80 → 63,30 s** (loudnorm -14 LUFS cada, fade-out final 1,5 s).
 - Cenas: JMV 0–14 · T&V 14–30,4 · DJs (After) 30,4–35,03 · arte final 35,03–42,49.
+
+### Story É Hoje (violada-programacao-story, 26/12) → final/Violada Story É Hoje.mp4  ← versão aprovada de base
+Referência de sincronia: render aprovado `bruto/renders/programacao_violada_final.mp4` (enviado pelo usuário; 720x1280, 35,3 s).
+Offsets medidos por correlação de áudio com esse render (precisão 1 ms):
+- clips_tr T&V: vídeo t ↔ Dublê áudio **t + 34,600**  (o 34,80 usado antes estava 0,2 s fora)
+- clips_tr JMV: vídeo t ↔ clipe_antigo áudio **t − 15,204**
+Cortes (30 fps):
+- 0–12,567 s JMV: clips_tr frames 509–885 (16,967 → 29,533 s); áudio clipe_antigo **1,763 → 14,330 s** (depois do "alô Rio Preto", até "...por nada"; BPM ~110).
+- 12,567–28,5 s T&V: clips_tr frames 0–477 (0 → 15,933 s); áudio Dublê **34,600 → 50,533 s**, continua até 56,5 sob a arte final com fade-out 1,4 s (BPM ~117).
+- 28,5–33,0 s arte final (fim.html).
+- Janela do clipe: crop 1080x1132 em y=460, escala 1,2 (1296x1358) → crop 1080x1358, posicionada em y=300. Frame 810 (preto de 1 quadro) substituído pelo 809.

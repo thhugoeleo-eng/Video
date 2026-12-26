@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:"Oswald",sans-serif; color:#fff; }
+    #root .a { position:absolute; }
+    #lg { left:400px; top:110px; width:280px; filter:drop-shadow(0 8px 22px #000c); }
+    #dt { left:105px; top:132px; width:200px; text-align:center; line-height:.92; text-shadow:0 4px 14px #000c; }
+    #dt b { display:block; font-weight:700; font-size:100px; color:#fff; } #dt i { display:block; font-style:normal; font-family:"Montserrat",sans-serif; font-weight:800; font-size:22px; letter-spacing:3px; color:#e03040; margin-bottom:6px; }
+    #dt span { display:block; font-weight:700; font-size:80px; color:#b078d0; }
+    #ad { left:790px; top:145px; width:150px; filter:drop-shadow(0 6px 18px #000c); }
+    #bs { left:0; top:1180px; width:1080px; height:740px; background:linear-gradient(transparent, rgba(18,6,29,.6) 30%, rgba(18,6,29,.75) 70%, rgba(18,6,29,.85)); }
+    #hoje { left:0; top:1232px; width:1080px; text-align:center; }
+    #hoje .t { display:inline-block; transform:rotate(-3deg); background:#d8323f; padding:10px 38px 15px; border:5px solid #fff; border-radius:20px; box-shadow:0 10px 30px #000c; font-weight:700; font-size:88px; letter-spacing:6px; color:#fff; line-height:1; }
+    #hoje .t i { font-style:normal; font-size:40px; vertical-align:20px; margin:0 22px; color:#ffd76a; }
+    #lgos { left:0; top:-300px; width:1080px; height:1920px; }
+    .lgo { filter:drop-shadow(0 3px 10px #000) drop-shadow(0 0 18px #12061d); }
+    #sn { text-align:center; font-family:"Montserrat",sans-serif; font-weight:800; font-size:16px; letter-spacing:4px; color:#e6a8ff; text-shadow:0 2px 8px #000, 0 0 14px #12061d; }
+    #inf { left:0; top:1600px; width:1080px; text-align:center; text-shadow:0 3px 12px #000c; }
+    #inf .t { font-weight:700; font-size:44px; } #inf .t em { font-style:normal; font-family:"Montserrat",sans-serif; font-weight:800; font-size:26px; letter-spacing:5px; color:#e6a8ff; margin-right:12px; vertical-align:5px; }
+    #inf .e { margin-top:4px; font-weight:500; font-size:28px; letter-spacing:1px; color:#e6c8ff; } #inf .e b { color:#fff; font-weight:700; }
+    #inf .c { margin-top:6px; font-weight:700; font-size:30px; letter-spacing:5px; color:#fff; }
+    #fl2 { left:0; top:0; width:1080px; height:1920px; background:#f3e6ff; opacity:0; }
+  </style>
+  <div id="root" data-composition-id="show" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="bs" class="a"></div>
+    <img id="lg" class="a" src="assets/logo_b.png">
+    <img id="ad" class="a" src="assets/adega_w.png">
+    <div id="dt" class="a"><i>SÁBADO</i><b>26</b><span>DEZ</span></div>
+    <div id="hoje" class="a"><div id="hj" style="display:inline-block"><span class="t"><i>★</i>É HOJE<i>★</i></span></div></div>
+    <div id="lgos" class="a"><img id="lgo0" class="a lgo" src="assets/f_antony_logo.png" style="left:6px;top:1722px;width:199px"><img id="lgo1" class="a lgo" src="assets/f_tv_logo.png" style="left:255px;top:1737px;width:280px"><div id="sn" class="a" style="left:565px;top:1690px;width:300px">★ SHOW NACIONAL ★</div><img id="lgo2" class="a lgo" src="assets/jmv_logo2.png" style="left:585px;top:1721px;width:260px"><img id="lgo3" class="a lgo" src="assets/f_lino_logo.png" style="left:892px;top:1708px;width:157px"></div>
+    <div id="inf" class="a"><div class="t"><em>RESERVAS</em>(67) 99690-1001</div><div class="e"><b>AV. MINISTRO JOÃO ARINOS, 365</b> – CHÁCARA CACHOEIRA</div><div class="c">CAMPO GRANDE - MS</div></div>
+    <div id="fl2" class="a"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#lg", { scale:1.3, opacity:0 }, { scale:1, opacity:1, duration:0.45, ease:"back.out(2)" }, 0);
+    tl.fromTo("#dt", { x:-40, opacity:0 }, { x:0, opacity:1, duration:0.45, ease:"power3.out" }, 0.2);
+    tl.fromTo("#ad", { x:40, opacity:0 }, { x:0, opacity:1, duration:0.45, ease:"power3.out" }, 0.2);
+    tl.fromTo("#lgos", { y:40, opacity:0 }, { y:0, opacity:1, duration:0.5, ease:"power3.out" }, 0.35);
+    tl.fromTo("#hj", { scale:0, opacity:0 }, { scale:1, opacity:1, duration:0.5, ease:"back.out(2.2)" }, 0.6);
+    tl.to("#hj", { scale:1.07, duration:0.27, ease:"sine.inOut", yoyo:true, repeat:13, repeatDelay:1.36 }, 1.8);
+    tl.fromTo("#inf", { y:30, opacity:0 }, { y:0, opacity:1, duration:0.45, ease:"power3.out" }, 0.8);
+    tl.to("#fl2", { opacity:0.45, duration:0.1 }, 12.47);
+    tl.to("#fl2", { opacity:0, duration:0.3, ease:"power2.out" }, 12.57);
+    tl.to("#fl2", { opacity:0.8, duration:0.12 }, 28.36);
+    tl.to("#fl2", { opacity:0, duration:0.02 }, 28.48);
+    window.__timelines["show"] = tl;
+  </script>
+</template>
