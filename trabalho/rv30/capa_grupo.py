@@ -15,8 +15,8 @@ t='QUARTA  ////  30 DE DEZEMBRO'; w=d.textlength(t,font=tag); x=(W-w)/2; y=170
 d.rounded_rectangle((x-60,y-18,x+w+60,y+130),75,outline=(255,241,224,255),width=7); d.text((x,y),t,font=tag,fill=(255,241,224,255))
 for i,ch in enumerate(t):
     pass
-logo=Image.open('trabalho/rv30capa/assets/logo_nomes.png').convert('RGBA'); lw=1820; logo=logo.resize((lw,round(logo.height*lw/logo.width)),Image.LANCZOS)
-cor=Image.new('RGBA',logo.size,(255,241,224,255)); cor.putalpha(logo.getchannel('A'))
+logo=Image.open('trabalho/rv30capa/assets/logo_nomes_dourado.png').convert('RGBA'); lw=1820; logo=logo.resize((lw,round(logo.height*lw/logo.width)),Image.LANCZOS)
+cor=logo  # logo dourada oficial, cores originais
 sh=Image.new('RGBA',logo.size,(0,0,0,0)); sh.putalpha(logo.getchannel('A').point(lambda v:v*0.7)); sh=sh.filter(ImageFilter.GaussianBlur(14))
 ly=370; im.alpha_composite(sh,((W-lw)//2+10,ly+14)); im.alpha_composite(cor,((W-lw)//2,ly))
 # bloco horário/local sobre a fachada do bar
