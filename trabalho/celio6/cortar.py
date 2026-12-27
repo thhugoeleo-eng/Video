@@ -24,7 +24,7 @@ lista, fr0, total_fr = [], 0, round(TOTAL * FPS)
 for i, cena in enumerate(CENAS):
     n, s, d = cena[:3]; z = cena[3] if len(cena) > 3 else 1.0
     nfr = total_fr - fr0 if d is None else round(d * FPS)
-    f = next(d + x for d in (B, 'bruto2/') for x in os.listdir(d) if x.startswith(n))
+    f = next(d + x for d in (B, '../celio-chamada4/bruto2/') for x in os.listdir(d) if x.startswith(n))
     ss = fr0 / FPS if s == 'sync' else s
     hdr = 'arib' in subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout
     lut = 'format=rgb24,lut3d=assets/lut/PGS_Film_Standard_02.cube,' if n.startswith('IMG_') else ''
