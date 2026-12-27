@@ -1,8 +1,10 @@
 """Capa do reels Rio Verde 30/12: quadro 9.4 s do vídeo 4K + bloco com horário e local."""
 import subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-V='final/fincape-rioverde30-4k.mp4'; B='/tmp/capa_base.png'
-subprocess.run(['ffmpeg','-v','error','-y','-ss','9.4','-i',V,'-frames:v','1',B],check=True)
+# base: snapshot 4K do projeto trabalho/rv30capa (logo oficial com nomes, sem a linha de nomes) em 9.4 s
+B='/tmp/capa_base.png'
+subprocess.run(['node','.agents/skills/hyperframes/scripts/plugin-cli.mjs','snapshot','trabalho/rv30capa','--at','9.4','--no-end','--zoom','0,0,1080,1920','--zoom-scale','2','-o','/tmp/capa_snap'],check=True,capture_output=True)
+B='/tmp/capa_snap/frame-00-at-9.4s.png'
 im=Image.open(B).convert('RGBA'); W,H=im.size
 F='trabalho/rv30/assets/fonts/'
 anton=ImageFont.truetype(F+'anton.woff2',190); osw=ImageFont.truetype(F+'700-normal-80787391b94b.woff2',78)
