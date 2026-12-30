@@ -77,6 +77,7 @@ const E = {
   bv: ["20/12", "DOMINGO · A PARTIR DAS 14H", "BELA VISTA - MS", "TATERSAL · PARQUE DE EXPOSIÇÕES"] };
 const q = new URLSearchParams(location.search), d = q.get("d");
 const css = t => document.head.insertAdjacentHTML("beforeend", "<style>" + t + "</style>");
+if (d === "rv30a" || d === "rv30h") css(".um{top:246px} #ud{font-size:158px;line-height:1}");  // acento do É longe da faixa vermelha
 if (q.get("sem")) css("#ud{visibility:hidden}");
 if ((d === "cg19" || d === "bv") && q.get("st")) css("#uc{display:none} #us{display:table;margin:18px auto 4px;font-size:64px;letter-spacing:6px;color:#fff;background:#d0201b;padding:8px 34px 4px} #ul{font-size:84px;padding:10px 46px 8px;margin-top:20px;font-family:Anton;letter-spacing:4px}");
 if (d === "hoje") css("#uc{display:none} #us{font-size:96px;letter-spacing:6px;color:#111;margin-top:14px;font-family:Anton} #ul{font-size:84px;padding:10px 46px 8px;margin-top:18px;font-family:Anton;letter-spacing:4px}");
